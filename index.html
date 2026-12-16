@@ -113,6 +113,17 @@
   .subwrap { display:grid; grid-template-columns:1fr 230px; gap:20px; align-items:start; }
   #subPreview { width:230px; height:409px; background:#1b2030; display:block; touch-action:none; cursor:grab; user-select:none; border:3px solid var(--line); box-shadow:6px 6px 0 var(--sh); }
   #subPreview:active { cursor:grabbing; }
+  #followPreview { width:230px; height:409px; background:#1b2030; display:block; touch-action:none; cursor:grab; user-select:none; border:3px solid var(--line); box-shadow:6px 6px 0 var(--sh); }
+  #followPreview:active { cursor:grabbing; }
+  #followBox.locked #followPreview { cursor:not-allowed; touch-action:auto; border-color:var(--ok); }
+  #followBox.locked .rng input { opacity:.45; pointer-events:none; }
+  .fwrap { grid-column:1/-1; margin-top:6px; }
+  .fbtns { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  .fbtns button { font-size:13px; padding:6px 10px; }
+  #subBody.locked #subPreview { cursor:not-allowed; touch-action:auto; border-color:var(--ok); }
+  #subBody.locked .rng input { opacity:.45; pointer-events:none; }
+  #subBody.locked #subLock { background:var(--ok); color:#06140c; }
+  #followBox.locked #followLock { background:var(--ok); color:#06140c; }
   .prevcol p { font-size:12px; color:var(--mut); margin:10px 0 0; text-align:center; }
   #subChunks { font-size:13px; color:var(--mut); white-space:pre-wrap; background:#0b0e18; border:2px solid #1d2338; padding:8px 10px; max-height:110px; overflow:auto; margin-top:10px; }
   #subChunks:empty { display:none; }
@@ -242,8 +253,8 @@
       </div>
       <div class="prevcol">
         <canvas id="subPreview" width="540" height="960" title="ลากซับได้"></canvas>
-        <p>ลากซับบนภาพได้เลย · ถ่างสองนิ้ว/หมุนล้อเมาส์ = ย่อขยาย · เส้นชมพู = อยู่กึ่งกลาง</p>
-        <div style="text-align:center;margin-top:6px"><button id="subCenter" type="button" style="font-size:13px;padding:6px 12px">จัดกึ่งกลางแนวนอน</button></div>
+        <p>ลากซับบนภาพได้เลย · ถ่างสองนิ้ว/หมุนล้อเมาส์ = ย่อขยาย · เส้นชมพู = อยู่กึ่งกลาง · เว็บจำตำแหน่งไว้ในเครื่อง และล็อคให้เองตอนกดสร้างคลิป</p>
+        <div class="fbtns"><button id="subCenter" type="button">จัดกึ่งกลางแนวนอน</button><button id="subLock" type="button">🔓 ล็อค</button></div>
       </div>
     </div>
   </section>
@@ -260,19 +271,17 @@
       </div>
       <label>ชื่อเพจบนปุ่ม<input id="followName" type="text" value="นิทานเสื้อฟ้า Stories" maxlength="40"></label>
       <label>ข้อความใต้ชื่อเพจ<input id="followSub" type="text" value="นิทานใหม่ทุกคืน 1 ทุ่ม" maxlength="40"></label>
-      <label>ตำแหน่งปุ่ม
-        <select id="followPos">
-          <option value="tr" selected>บนขวา (แนะนำ)</option>
-          <option value="tc">บนกลาง</option>
-          <option value="mid">กลางจอ</option>
-          <option value="bc">ล่างกลาง</option>
-        </select></label>
-      <label>ขนาดปุ่ม
-        <select id="followSize">
-          <option value="s">เล็ก</option>
-          <option value="m" selected>กลาง (แนะนำ)</option>
-          <option value="l">ใหญ่</option>
-        </select></label>
+      <div class="subwrap fwrap">
+        <div>
+          <div class="rng">ตำแหน่ง (บน ↔ ล่าง) <input id="followY" type="range" min="6" max="92" value="14"><b id="followYV">14%</b></div>
+          <div class="rng">ขนาดปุ่ม <input id="followSz" type="range" min="40" max="110" value="72"><b id="followSzV">72%</b></div>
+          <p class="hint" style="margin-top:12px">ลากปุ่มบนภาพตัวอย่างได้เลย เหมือนลากซับ · ถ่างสองนิ้ว/หมุนล้อเมาส์ = ย่อขยาย · เส้นชมพู = อยู่กึ่งกลาง · กดล็อคแล้วจะลากหรือเลื่อนพลาดไม่ได้ · เว็บจำตำแหน่งไว้ในเครื่อง และล็อคให้เองตอนกดสร้างคลิป</p>
+        </div>
+        <div class="prevcol">
+          <canvas id="followPreview" width="540" height="960" title="ลากปุ่มติดตามได้"></canvas>
+          <div class="fbtns"><button id="followCenter" type="button">จัดกึ่งกลาง</button><button id="followReset" type="button">ค่าเริ่มต้น</button><button id="followLock" type="button">🔓 ล็อค</button></div>
+        </div>
+      </div>
     </div>
     <details><summary>ตั้งค่าเพิ่มเติม (ปกติไม่ต้องแก้)</summary>
       <div class="grid">
@@ -2572,12 +2581,11 @@ async function followCardCanvas(name, sub, page) {
   followCard = c; followCardKey = key;
   return c;
 }
-const FOLLOW_POS = { tr: [0.6, 0.14], tc: [0.5, 0.14], mid: [0.5, 0.45], bc: [0.5, 0.74] };
-const FOLLOW_SIZE = { s: 0.6, m: 0.72, l: 0.9 };
+const followState = { x: 0.6, guideX: false, guideY: false, dragging: false, locked: false };
 function followSettings() {
-  const sc = FOLLOW_SIZE[$('followSize').value] || 0.72, p = FOLLOW_POS[$('followPos').value] || FOLLOW_POS.tr;
-  const half = 470 * sc + 24, cx = Math.min(Math.max(W * p[0], half), W - half);
-  return { on: $('followOn').checked, page: $('followPage').value, name: $('followName').value.trim() || 'นิทานเสื้อฟ้า Stories', sub: $('followSub').value.trim(), cx, cy: H * p[1], sc };
+  const sc = num('followSz') / 100, half = 470 * sc + 20, hh = 160 * sc + 20;
+  const cx = Math.min(Math.max(W * followState.x, half), W - half), cy = Math.min(Math.max(H * num('followY') / 100, hh), H - hh);
+  return { on: $('followOn').checked, page: $('followPage').value, name: $('followName').value.trim() || 'นิทานเสื้อฟ้า Stories', sub: $('followSub').value.trim(), cx, cy, sc };
 }
 function drawFollow(ctx, i, card, I, fx, fy, fs) {
   ctx.save(); ctx.translate(fx, fy); ctx.scale(fs, fs);
@@ -2616,7 +2624,10 @@ function setFollowPage(p, fill) {
   try {
     const s = JSON.parse(localStorage.getItem(FKEY) || 'null');
     if (s) {
-      $('followOn').checked = !!s.on; if (s.pos) $('followPos').value = s.pos; if (s.size) $('followSize').value = s.size;
+      $('followOn').checked = !!s.on;
+      if (s.y != null) { $('followY').value = s.y; $('followSz').value = s.sz; followState.x = s.x ?? 0.6; }
+      else if (s.pos) { const P = { tr: [0.6, 14], tc: [0.5, 14], mid: [0.5, 45], bc: [0.5, 74] }[s.pos] || [0.6, 14]; followState.x = P[0]; $('followY').value = P[1]; $('followSz').value = { s: 60, m: 72, l: 90 }[s.size] || 72; }
+      followState.locked = !!s.lock;
       if (s.pages) { for (const k in FOLLOW_PAGES) if (s.pages[k]) followPagesTxt[k] = { ...followPagesTxt[k], ...s.pages[k] }; }
       else if (s.name) followPagesTxt.suefa = { name: s.name, sub: s.sub ?? FOLLOW_PAGES.suefa.sub };
       setFollowPage(s.page || 'suefa', true);
@@ -2626,10 +2637,15 @@ function setFollowPage(p, fill) {
     const p = $('followPage').value;
     followPagesTxt[p] = { name: $('followName').value, sub: $('followSub').value };
     $('followBox').classList.toggle('off', !$('followOn').checked);
-    try { localStorage.setItem(FKEY, JSON.stringify({ on: $('followOn').checked, page: p, pages: followPagesTxt, pos: $('followPos').value, size: $('followSize').value })); } catch (e) {}
+    $('followBox').classList.toggle('locked', followState.locked);
+    $('followLock').textContent = followState.locked ? '🔒 ล็อคแล้ว' : '🔓 ล็อค';
+    $('followYV').textContent = $('followY').value + '%'; $('followSzV').textContent = $('followSz').value + '%';
+    try { localStorage.setItem(FKEY, JSON.stringify({ on: $('followOn').checked, page: p, pages: followPagesTxt, x: followState.x, y: $('followY').value, sz: $('followSz').value, lock: followState.locked })); } catch (e) {}
+    if (window.__folPrev) window.__folPrev();
   };
+  window.__folSave = save;
   document.querySelectorAll('input[name=fpage]').forEach(r => r.addEventListener('change', () => { if (r.checked) { setFollowPage(r.value, true); save(); } }));
-  ['followOn', 'followName', 'followSub', 'followPos', 'followSize'].forEach(id => { $(id).addEventListener('input', save); $(id).addEventListener('change', save); });
+  ['followOn', 'followName', 'followSub', 'followY', 'followSz'].forEach(id => { $(id).addEventListener('input', save); $(id).addEventListener('change', save); });
   save();
 })();
 
@@ -2658,10 +2674,10 @@ const JOBDB = (() => {
     clearChunks: () => tx('chunks', 'readwrite', s => s.clear()),
   };
 })();
-const FIELDS = ['script', 'subTh', 'subEn', 'subMode', 'subPos', 'subSize', 'outName', 'followPage', 'followName', 'followSub', 'followPos', 'followSize', 'syncMode', 'openLines', 'minLen', 'zoom', 'pauseB', 'pauseW', 'tail', 'quality'];
+const FIELDS = ['script', 'subTh', 'subEn', 'subMode', 'subPos', 'subSize', 'outName', 'followPage', 'followName', 'followSub', 'followY', 'followSz', 'syncMode', 'openLines', 'minLen', 'zoom', 'pauseB', 'pauseW', 'tail', 'quality'];
 async function saveInputs() {
   const vals = {}; FIELDS.forEach(id => (vals[id] = $(id).value));
-  vals.subOn = $('subOn').checked; vals.subX = subState.x; vals.followOn = $('followOn').checked;
+  vals.subOn = $('subOn').checked; vals.subX = subState.x; vals.followOn = $('followOn').checked; vals.followX = followState.x;
   const blob = f => new Blob([f], { type: f.type || '' });
   await JOBDB.set('inputs', {
     vals, voice: blob(state.voice), voiceName: state.voice.name, open: blob(state.open), openName: state.open.name,
@@ -2671,6 +2687,7 @@ async function saveInputs() {
 async function restoreInputs(inp) {
   FIELDS.forEach(id => { if (inp.vals[id] !== undefined) $(id).value = inp.vals[id]; });
   if (inp.vals.followPage) setFollowPage(inp.vals.followPage, false);
+  if (inp.vals.followX != null) followState.x = inp.vals.followX;
   $('subOn').checked = !!inp.vals.subOn; subState.x = inp.vals.subX ?? 0.5;
   if (inp.vals.followOn !== undefined) { $('followOn').checked = !!inp.vals.followOn; $('followOn').dispatchEvent(new Event('change')); }
   state.voice = new File([inp.voice], inp.voiceName || 'voice', { type: inp.voice.type });
@@ -2886,10 +2903,16 @@ async function prepare() {
   window.__plan = { nsubs: (plan.subs || []).length, cuts: plan.cuts, openEnd: plan.openEnd, total: plan.total, warn: al.warn, db: al.db, ms: al.ms };
   return { plan, lines };
 }
+function lockPositions() {
+  subState.locked = true; followState.locked = true;
+  try { refreshSubPreview(); window.__folSave && window.__folSave(); } catch (e) {}
+}
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 async function runJob(resumeJob) {
   $('go').disabled = true; $('log').innerHTML = ''; $('result').hidden = true; progress(0, '');
   const t0 = performance.now();
   renderingNow = true; wentHidden = false; await keepAwake(true);
+  lockPositions();
   try {
     if (!('VideoEncoder' in window)) throw new Error('เบราว์เซอร์นี้ไม่รองรับ ใช้ Chrome (Android/คอม) หรือ Safari (iPhone) รุ่นล่าสุด และเปิดผ่านลิงก์เว็บ ไม่ใช่เปิดไฟล์ในแอปอื่น');
     const { plan, lines } = await prepare();
@@ -3010,7 +3033,7 @@ function buildSubs(plan, lines) {
   }
   return out;
 }
-const subState = { x: 0.5, guideX: false, guideY: false, box: null, dragging: false };
+const subState = { x: 0.5, guideX: false, guideY: false, box: null, dragging: false, locked: false };
 function subOpts() { return { x: subState.x, y: num('subPos') / 100, sc: num('subSize') / 100 }; }
 function fitRows(ctx, text, size, maxw) {
   ctx.font = `${size}px KanitXB, sans-serif`;
@@ -3087,7 +3110,7 @@ async function refreshSubPreview() {
   const k = cv.width / W;
   if (subState.box) {
     const b = subState.box;
-    x.save(); x.setLineDash([6, 4]); x.lineWidth = 1.5; x.strokeStyle = subState.dragging ? '#ffffff' : 'rgba(255,255,255,.7)';
+    x.save(); x.setLineDash([6, 4]); x.lineWidth = 1.5; x.strokeStyle = subState.locked ? '#3ee07a' : subState.dragging ? '#ffffff' : 'rgba(255,255,255,.7)';
     x.strokeRect(b.x0 * k - 6, b.y0 * k - 4, (b.x1 - b.x0) * k + 12, (b.y1 - b.y0) * k + 8); x.restore();
   }
   x.save(); x.lineWidth = 2; x.strokeStyle = '#ff2bd6';
@@ -3098,10 +3121,12 @@ async function refreshSubPreview() {
   $('subPosV').textContent = $('subPos').value + '%'; $('subSizeV').textContent = $('subSize').value + '%';
   $('subManualBox').hidden = $('subMode').value !== 'manual';
   $('subBody').classList.toggle('off', !$('subOn').checked);
-  try { localStorage.setItem(SUBKEY, JSON.stringify({ on: $('subOn').checked, mode: $('subMode').value, pos: $('subPos').value, size: $('subSize').value, x: subState.x })); } catch (e) {}
+  $('subBody').classList.toggle('locked', subState.locked);
+  $('subLock').textContent = subState.locked ? '🔒 ล็อคแล้ว' : '🔓 ล็อค';
+  try { localStorage.setItem(SUBKEY, JSON.stringify({ on: $('subOn').checked, mode: $('subMode').value, pos: $('subPos').value, size: $('subSize').value, x: subState.x, lock: subState.locked })); } catch (e) {}
 }
 (function initSubs() {
-  try { const s = JSON.parse(localStorage.getItem(SUBKEY) || 'null'); if (s) { $('subOn').checked = s.on; $('subMode').value = s.mode; $('subPos').value = s.pos; $('subSize').value = s.size; if (s.x != null) subState.x = s.x; } } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(SUBKEY) || 'null'); if (s) { $('subOn').checked = s.on; $('subMode').value = s.mode; $('subPos').value = s.pos; $('subSize').value = s.size; if (s.x != null) subState.x = s.x; subState.locked = !!s.lock; } } catch (e) {}
   ['subOn', 'subMode', 'subPos', 'subSize', 'subTh', 'subEn', 'script'].forEach(id => $(id).addEventListener('input', refreshSubPreview));
   ['subOn', 'subMode'].forEach(id => $(id).addEventListener('change', refreshSubPreview));
   const origDraw = drawSheet; drawSheet = async function () { await origDraw(); previewBg = null; refreshSubPreview(); };
@@ -3116,7 +3141,7 @@ async function refreshSubPreview() {
   const rel = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
   const SNAP = 0.03;
   cv.addEventListener('pointerdown', e => {
-    if (!$('subOn').checked) return;
+    if (!$('subOn').checked || subState.locked) return;
     cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, rel(e));
     if (pts.size === 1) { const p = rel(e); start = { p, x: subState.x, y: num('subPos') / 100 }; subState.dragging = true; }
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: num('subSize') }; }
@@ -3146,10 +3171,84 @@ async function refreshSubPreview() {
   };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
   cv.addEventListener('wheel', e => {
-    if (!$('subOn').checked) return;
+    if (!$('subOn').checked || subState.locked) return;
     e.preventDefault(); $('subSize').value = Math.min(160, Math.max(50, num('subSize') - Math.sign(e.deltaY) * 4)); redraw();
   }, { passive: false });
-  $('subCenter').addEventListener('click', () => { subState.x = 0.5; redraw(); });
+  $('subCenter').addEventListener('click', () => { if (subState.locked) return; subState.x = 0.5; redraw(); });
+  $('subLock').addEventListener('click', () => { subState.locked = !subState.locked; redraw(); });
+})();
+
+// ---- ตัวอย่างปุ่มติดตาม + ลากวาง + ล็อค ----
+(function initFollowPreview() {
+  const cv = $('followPreview'), x = cv.getContext('2d'), pts = new Map();
+  let bg = null, bgKey = '', raf = 0, start = null, pinch = null;
+  const k = cv.width / W;
+  async function paint() {
+    const key = (previewBg ? previewBg.k : '-') + '|' + $('subOn').checked + '|' + num('subPos') + '|' + num('subSize') + '|' + subState.x;
+    if (!bg || (bgKey !== key && !followState.dragging)) {
+      const big = document.createElement('canvas'); big.width = W; big.height = H; const bx = big.getContext('2d');
+      if (previewBg) drawCover(bx, previewBg.b, previewBg.b.width, previewBg.b.height, 1);
+      else { const g = bx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#9ec5ff'); g.addColorStop(1, '#f6d7a7'); bx.fillStyle = g; bx.fillRect(0, 0, W, H); }
+      if ($('subOn').checked) { try { await document.fonts.load('96px KanitXB'); } catch (e) {} drawSub(bx, 'ตัวอย่างซับ', 'Subtitle', subOpts()); }
+      bg = document.createElement('canvas'); bg.width = cv.width; bg.height = cv.height; bg.getContext('2d').drawImage(big, 0, 0, cv.width, cv.height); bgKey = key;
+    }
+    const f = followSettings(), card = await followCardCanvas(f.name, f.sub, f.page), I = await loadFollowImgs();
+    x.clearRect(0, 0, cv.width, cv.height); x.drawImage(bg, 0, 0);
+    x.save(); x.scale(k, k); drawFollow(x, 20, card, I, f.cx, f.cy, f.sc); x.restore();
+    const hw = 470 * f.sc * k, hh = 160 * f.sc * k;
+    x.save(); x.setLineDash([6, 4]); x.lineWidth = 1.5; x.strokeStyle = followState.locked ? '#3ee07a' : followState.dragging ? '#fff' : 'rgba(255,255,255,.7)';
+    x.strokeRect(f.cx * k - hw - 4, f.cy * k - hh - 4, hw * 2 + 8, hh * 2 + 8); x.restore();
+    if (followState.locked) { x.font = '600 20px KanitUI, sans-serif'; x.fillStyle = '#3ee07a'; x.textAlign = 'left'; x.textBaseline = 'bottom'; x.fillText('🔒', f.cx * k - hw - 4, f.cy * k - hh - 8); }
+    x.save(); x.lineWidth = 2; x.strokeStyle = '#ff2bd6';
+    if (followState.guideX) { x.beginPath(); x.moveTo(cv.width / 2, 0); x.lineTo(cv.width / 2, cv.height); x.stroke(); }
+    if (followState.guideY) { x.beginPath(); x.moveTo(0, cv.height / 2); x.lineTo(cv.width, cv.height / 2); x.stroke(); }
+    x.restore();
+  }
+  const redraw = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
+  window.__folPrev = redraw;
+  const rel = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+  const SNAP = 0.03, can = () => $('followOn').checked && !followState.locked;
+  cv.addEventListener('pointerdown', e => {
+    if (!can()) return;
+    cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, rel(e));
+    if (pts.size === 1) { const f = followSettings(); start = { p: rel(e), x: f.cx / W, y: f.cy / H }; followState.dragging = true; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: num('followSz') }; }
+    e.preventDefault(); redraw();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId) || !can()) return;
+    pts.set(e.pointerId, rel(e));
+    if (pts.size >= 2 && pinch) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      $('followSz').value = Math.round(Math.min(110, Math.max(40, pinch.s * d / Math.max(pinch.d, 0.01))));
+    } else if (start) {
+      const p = rel(e);
+      let nx = start.x + (p.x - start.p.x), ny = start.y + (p.y - start.p.y);
+      nx = Math.min(0.95, Math.max(0.05, nx)); ny = Math.min(0.92, Math.max(0.06, ny));
+      followState.guideX = Math.abs(nx - 0.5) < SNAP; if (followState.guideX) nx = 0.5;
+      followState.guideY = Math.abs(ny - 0.5) < SNAP * 0.7; if (followState.guideY) ny = 0.5;
+      followState.x = nx; $('followY').value = Math.round(ny * 100);
+    }
+    e.preventDefault(); window.__folSave();
+  });
+  const end = e => {
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (pts.size === 0) { start = null; followState.dragging = false; followState.guideX = followState.guideY = false; window.__folSave(); }
+    else if (pts.size === 1) { const f = followSettings(); start = { p: [...pts.values()][0], x: f.cx / W, y: f.cy / H }; }
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e => {
+    if (!can()) return;
+    e.preventDefault(); $('followSz').value = Math.min(110, Math.max(40, num('followSz') - Math.sign(e.deltaY) * 3)); window.__folSave();
+  }, { passive: false });
+  $('followCenter').addEventListener('click', () => { if (followState.locked) return; followState.x = 0.5; window.__folSave(); });
+  $('followReset').addEventListener('click', () => { if (followState.locked) return; followState.x = 0.6; $('followY').value = 14; $('followSz').value = 72; window.__folSave(); });
+  $('followLock').addEventListener('click', () => { followState.locked = !followState.locked; window.__folSave(); });
+  ['subOn', 'subPos', 'subSize', 'subMode'].forEach(id => $(id).addEventListener('input', redraw));
+  $('subPreview').addEventListener('pointerup', redraw);
+  const origDraw = drawSheet; drawSheet = async function () { await origDraw(); setTimeout(redraw, 300); };
+  window.__folSave();
 })();
 </script>
 <script>
