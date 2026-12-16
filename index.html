@@ -2249,6 +2249,7 @@ function progress(p, label) {
   if (label) $('barLabel').textContent = label;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const withTimeout = (p, ms, msg) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(msg || 'timeout')), ms))]);
 function fmtTime(s) { return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; }
 function fileTag(id, text, ok) { const el = $(id); el.textContent = text; el.className = 'tag ' + (ok ? 'ok' : 'bad'); }
 
@@ -2483,6 +2484,7 @@ function loadVideo(file) {
     const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.playsInline = true;
     v.src = URL.createObjectURL(file);
     v.onloadeddata = () => res(v); v.onerror = () => rej(new Error('เปิดคลิปเปิดไม่ได้'));
+    setTimeout(() => rej(new Error('เปิดคลิปเปิดไม่ได้ (ช้าเกิน) ลองแปลงคลิปเป็น mp4 ใหม่')), 20000);
   });
 }
 function seek(v, t) {
@@ -2556,14 +2558,14 @@ let followImgs = null, followCard = null, followCardKey = '';
 async function loadFollowImgs() {
   if (followImgs) return followImgs;
   const src = window.__FOLLOW || {}, out = {};
-  for (const k of Object.keys(src)) { const im = new Image(); im.src = src[k]; await im.decode(); out[k] = im; }
+  for (const k of Object.keys(src)) { const im = new Image(); await new Promise((res, rej) => { im.onload = res; im.onerror = () => rej(new Error('ภาพ ' + k)); im.src = src[k]; }); out[k] = im; }
   return (followImgs = out);
 }
 async function followCardCanvas(name, sub, page) {
   const key = page + '|' + name + '|' + sub;
   if (followCard && followCardKey === key) return followCard;
   const I = await loadFollowImgs();
-  try { await document.fonts.load('800 58px KanitXB'); await document.fonts.load('600 34px KanitUI'); } catch (e) {}
+  try { await withTimeout(Promise.all([document.fonts.load('800 58px KanitXB'), document.fonts.load('600 34px KanitUI')]), 4000); } catch (e) {}
   const c = document.createElement('canvas'); c.width = 940; c.height = 320; const x = c.getContext('2d');
   x.drawImage(I.card, 0, 0);
   const av = page === 'dam' ? I.avDam : I.avSuefa;
@@ -2657,20 +2659,20 @@ const JOBDB = (() => {
     r.onupgradeneeded = () => { r.result.createObjectStore('kv'); r.result.createObjectStore('chunks'); };
     r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
   }));
-  const tx = async (store, mode, fn) => {
-    const d = await open();
-    return new Promise((res, rej) => {
+  const tx = async (store, mode, fn, ms = 8000) => {
+    const d = await withTimeout(open(), 5000, 'เปิดที่เก็บในเครื่องไม่ได้');
+    return withTimeout(new Promise((res, rej) => {
       const t = d.transaction(store, mode), s = t.objectStore(store); let out;
       const q = fn(s); if (q) q.onsuccess = () => (out = q.result);
       t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('abort'));
-    });
+    }), ms, 'ที่เก็บในเครื่องไม่ตอบสนอง');
   };
   return {
-    get: k => tx('kv', 'readonly', s => s.get(k)),
-    set: (k, v) => tx('kv', 'readwrite', s => s.put(v, k)),
+    get: (k, ms) => tx('kv', 'readonly', s => s.get(k), ms),
+    set: (k, v, ms) => tx('kv', 'readwrite', s => s.put(v, k), ms),
     del: k => tx('kv', 'readwrite', s => s.delete(k)),
     putChunk: (i, v) => tx('chunks', 'readwrite', s => s.put(v, i)),
-    getChunk: i => tx('chunks', 'readonly', s => s.get(i)),
+    getChunk: i => tx('chunks', 'readonly', s => s.get(i), 20000),
     clearChunks: () => tx('chunks', 'readwrite', s => s.clear()),
   };
 })();
@@ -2678,22 +2680,22 @@ const FIELDS = ['script', 'subTh', 'subEn', 'subMode', 'subPos', 'subSize', 'out
 async function saveInputs() {
   const vals = {}; FIELDS.forEach(id => (vals[id] = $(id).value));
   vals.subOn = $('subOn').checked; vals.subX = subState.x; vals.followOn = $('followOn').checked; vals.followX = followState.x;
-  const blob = f => new Blob([f], { type: f.type || '' });
-  await JOBDB.set('inputs', {
-    vals, voice: blob(state.voice), voiceName: state.voice.name, open: blob(state.open), openName: state.open.name,
-    shots: [...state.shots.entries()].map(([n, b]) => [n, blob(b)]),
-  });
+  const buf = async f => ({ buf: await f.arrayBuffer(), type: f.type || '' });
+  const shots = [];
+  for (const [n, b] of state.shots.entries()) shots.push([n, await buf(b)]);
+  await JOBDB.set('inputs', { vals, voice: await buf(state.voice), voiceName: state.voice.name, open: await buf(state.open), openName: state.open.name, shots }, 30000);
 }
+const toBlob = x => (x instanceof Blob ? x : new Blob([x.buf], { type: x.type || '' }));
 async function restoreInputs(inp) {
   FIELDS.forEach(id => { if (inp.vals[id] !== undefined) $(id).value = inp.vals[id]; });
   if (inp.vals.followPage) setFollowPage(inp.vals.followPage, false);
   if (inp.vals.followX != null) followState.x = inp.vals.followX;
   $('subOn').checked = !!inp.vals.subOn; subState.x = inp.vals.subX ?? 0.5;
   if (inp.vals.followOn !== undefined) { $('followOn').checked = !!inp.vals.followOn; $('followOn').dispatchEvent(new Event('change')); }
-  state.voice = new File([inp.voice], inp.voiceName || 'voice', { type: inp.voice.type });
-  state.open = new File([inp.open], inp.openName || 'open.mp4', { type: inp.open.type });
+  state.voice = new File([toBlob(inp.voice)], inp.voiceName || 'voice', { type: toBlob(inp.voice).type });
+  state.open = new File([toBlob(inp.open)], inp.openName || 'open.mp4', { type: toBlob(inp.open).type });
   fileTag('voiceTag', state.voice.name, true); fileTag('openTag', state.open.name, true);
-  state.shots.clear(); inp.shots.forEach(([n, b]) => state.shots.set(n, b));
+  state.shots.clear(); inp.shots.forEach(([n, b]) => state.shots.set(n, toBlob(b)));
   ['script', 'subOn', 'subMode', 'subPos', 'subSize', 'subTh', 'subEn'].forEach(id => { $(id).dispatchEvent(new Event('input')); $(id).dispatchEvent(new Event('change')); });
   refreshScript(); await drawSheet(); refreshShotsInfo();
 }
@@ -2719,8 +2721,9 @@ async function render(plan, lines, resumeJob) {
   let useDB = true;
   if (!job) {
     job = { N, OW, OH, br, codec: vc.codec, mux: vc.mux, groups: 0, doneFrames: 0, cfg: null, name: $('outName').value.trim(), at: Date.now() };
+    progress(0.06, 'เตรียมเก็บงานกันหลุด');
     try { await JOBDB.clearChunks(); await saveInputs(); await JOBDB.set('job', job); }
-    catch (e) { useDB = false; log('เครื่องนี้เก็บงานค้างไม่ได้ ถ้าหลุดต้องเริ่มใหม่', 'warn'); }
+    catch (e) { useDB = false; try { JOBDB.del('job').catch(() => {}); } catch (e2) {} log('เครื่องนี้เก็บงานค้างไม่ได้ ถ้าหลุดต้องเริ่มใหม่ (' + (e.message || e) + ')', 'warn'); }
   } else log(`ทำต่อจากเฟรม ${job.doneFrames}/${N} (${Math.round(job.doneFrames / N * 100)}%)`, 'good');
   const saveJob = async () => { if (useDB) try { await JOBDB.set('job', job); } catch (e) {} };
   const putGroup = async g => {
@@ -2746,8 +2749,14 @@ async function render(plan, lines, resumeJob) {
     if (si < subs.length && subs[si].s <= t) ctx.drawImage(subCanvas(subs[si], si), 0, 0);
   };
   let v = null, vw = 0, vh = 0, vd = 0, baseOk = false;
-  const fol = plan.follow && plan.follow.on && N > FOLLOW_N + 30 ? plan.follow : null;
-  const folCard = fol ? await followCardCanvas(fol.name, fol.sub, fol.page) : null, folI = fol ? await loadFollowImgs() : null, folStart = N - FOLLOW_N;
+  let fol = plan.follow && plan.follow.on && N > FOLLOW_N + 30 ? plan.follow : null, folCard = null, folI = null;
+  const folStart = N - FOLLOW_N;
+  if (fol) {
+    progress(0.07, 'เตรียมปุ่มกดติดตาม');
+    try { folI = await withTimeout(loadFollowImgs(), 8000, 'โหลดภาพปุ่มไม่ได้'); folCard = await withTimeout(followCardCanvas(fol.name, fol.sub, fol.page), 8000, 'วาดการ์ดไม่ได้'); }
+    catch (e) { fol = null; log('ข้ามปุ่มกดติดตาม: ' + e.message, 'warn'); }
+  }
+  progress(0.08, 'เริ่มเรนเดอร์');
   const overlayFollow = k => { if (fol && k >= folStart) drawFollow(ctx, k - folStart, folCard, folI, fol.cx || W / 2, fol.cy, fol.sc || 1); };
   const { order, cuts, mot } = plan, zoom = num('zoom') / 100;
   const startIdx = []; // ช็อตที่เริ่มก่อนเวลา t
@@ -2950,7 +2959,7 @@ async function refreshResumeBox() {
 }
 $('resumeGo').addEventListener('click', async () => {
   try {
-    const job = await JOBDB.get('job'), inp = await JOBDB.get('inputs');
+    const job = await JOBDB.get('job'), inp = await JOBDB.get('inputs', 30000);
     if (!job || !inp) { log('ไม่พบงานค้าง', 'err'); refreshResumeBox(); return; }
     $('resumeBox').hidden = true;
     await restoreInputs(inp);
