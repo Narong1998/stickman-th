@@ -2910,15 +2910,17 @@ function drawSub(ctx, th, en, o) {
   let y = H * o.y - totalH / 2;
   let wmax = 0; rows.forEach(([txt, size]) => { ctx.font = `${size}px KanitXB, sans-serif`; wmax = Math.max(wmax, ctx.measureText(txt).width + size * 0.2); });
   const box = { x0: cx - wmax / 2, x1: cx + wmax / 2, y0: y, y1: y + totalH };
-  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  // จัดกึ่งกลางเอง ไม่พึ่ง textAlign='center' เพราะ Safari บน iPhone จัดภาษาไทยเพี้ยน
+  ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   rows.forEach(([txt, size, col], i) => {
     if (i === gapAt && i > 0) y += gap;
     const cy = y + hs[i] / 2;
     ctx.font = `${size}px KanitXB, sans-serif`;
+    const tx = cx - ctx.measureText(txt).width / 2;
     ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = size * 0.22; ctx.shadowOffsetY = size * 0.07;
-    ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#141414'; ctx.strokeText(txt, cx, cy);
-    ctx.shadowColor = 'transparent'; ctx.strokeText(txt, cx, cy);
-    ctx.fillStyle = col; ctx.fillText(txt, cx, cy);
+    ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#141414'; ctx.strokeText(txt, tx, cy);
+    ctx.shadowColor = 'transparent'; ctx.strokeText(txt, tx, cy);
+    ctx.fillStyle = col; ctx.fillText(txt, tx, cy);
     y += hs[i];
   });
   ctx.restore();
