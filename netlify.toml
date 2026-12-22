@@ -5,3 +5,10 @@
   for = "/*"
   [headers.values]
     Cache-Control = "no-cache, no-store, must-revalidate"
+
+# ลิงก์เดิมเด้งไปเว็บตัวล่าสุดบน GitHub Pages
+[[redirects]]
+  from = "/*"
+  to = "https://narong1998.github.io/stickman-th/"
+  status = 302
+  force = true
