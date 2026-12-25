@@ -155,6 +155,19 @@
   .gmore { margin-top:12px; } #s0 .gmore > summary { list-style:disclosure-closed inside; font-weight:600; } #s0 .gmore[open] > summary { list-style:disclosure-open inside; } #pBox { margin-top:14px; border-top:1px solid var(--line); padding-top:4px; }
   #pSteps { list-style:none; padding:0 !important; margin:14px 0 0 !important; } #pSteps li { display:grid; grid-template-columns:26px 1fr; gap:8px; padding:7px 0; font-size:15px; border-bottom:1px solid #e9edf4; } #pSteps li i { font-style:normal; font-weight:700; text-align:center; color:var(--mut); } #pSteps li span { display:block; font-size:13px; color:var(--mut); }
   #pSteps li.ok i { color:var(--ok); } #pSteps li.bad i, #pSteps li.bad span { color:var(--bad); } #pSteps li.run i { color:var(--blue); } #pSteps li.run { font-weight:600; } #pSteps li.run span { font-weight:400; }
+  #cfg [hidden], #w2 [hidden], #s7 [hidden], #old[hidden] { display:none !important; }
+  #cfg > summary { list-style:none; color:var(--ink); } #cfg > summary::-webkit-details-marker { display:none; } #cfg > summary h2 { margin:0; }
+  #cfg > summary h2::after { content:'แก้'; margin-left:auto; font-size:14px; font-weight:600; color:var(--blue); } #cfg[open] > summary h2::after { content:'ปิด'; }
+  #cfg input[type=text], #cfg input[type=password], #cfg select { width:100%; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:16px; background:#fff; color:var(--ink); }
+  #cfg .f { display:block; margin:12px 0 0; font-size:14px; color:var(--mut); } #cfg .f > * { margin-top:4px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; } @media (max-width:560px) { .two { grid-template-columns:1fr; } }
+  #wTitle { display:block; font-size:18px; line-height:1.4; margin-top:4px; }
+  #pGo, #pMore, #gIdeas { font-size:17px; padding:12px 22px; }
+  #made { margin-top:16px; border-top:1px solid var(--line); padding-top:14px; } .mh { display:flex; align-items:center; gap:10px; }
+  #made #sheet { grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); max-height:none; }
+  .mk { margin-top:12px; border-top:1px solid var(--line); padding-top:12px; } .mk > summary { font-weight:600; color:var(--ink); list-style:disclosure-closed inside; } .mk[open] > summary { list-style:disclosure-open inside; margin-bottom:10px; }
+  .mk audio { width:100%; margin-top:8px; display:block; } .ov { display:flex; gap:12px; flex-wrap:wrap; } .ov img, .ov video { width:150px !important; max-width:44%; aspect-ratio:9/16; object-fit:cover; border-radius:10px; background:#e4e8f0; margin:0 !important; }
+  #go:disabled { cursor:not-allowed; }
   #snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:50; }
 
 </style>
@@ -162,7 +175,7 @@
 <body>
 <header><div class="in"><div class="logo"><i></i></div><div>
   <h1>Stickman TH</h1>
-  <p>ใส่บท ใส่เสียง ได้คลิปเลย</p>
+  <p>เลือกเรื่อง กดทีเดียว ได้คลิปเลย</p>
 </div></div></header>
 <main>
   <section class="card" id="resumeBox" hidden>
@@ -171,16 +184,175 @@
     <div class="row"><button id="resumeGo" type="button">ทำต่อ</button><button id="resumeDrop" type="button">ทิ้ง เริ่มใหม่</button></div>
   </section>
   <section class="card" id="inApp" hidden style="background:#fff8e8;border-color:#f3c46b"><b>เปิดอยู่ในแอปแชท</b><p class="hint" style="margin:4px 0 0">โหลดคลิปอาจไม่ได้ กดจุดสามจุดมุมขวาบน แล้วเลือกเปิดใน Chrome หรือ Safari (ต้องใส่คีย์ใหม่อีกครั้ง)</p></section>
-  <details class="card" id="s0" open>
+  <details class="card" id="cfg">
+    <summary><h2>ตั้งค่า <span id="cfgTag" class="tag bad">ยังไม่ครบ</span></h2></summary>
+    <p class="hint">ใส่ครั้งเดียว เว็บจำไว้ในเครื่องนี้ อย่าส่งคีย์ให้ใครหรือแคปหน้าจอ</p>
+    <label class="f">คีย์ Meta (เขียนเรื่อง วาดภาพ ทำคลิปเปิด)<input id="gMKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
+    <p class="hint" style="margin:6px 0 0"><a href="https://dev.meta.ai" target="_blank" rel="noopener">สร้างคีย์ที่ dev.meta.ai</a> และใส่วิธีจ่ายเงินที่นั่นก่อน <button id="mKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p>
+    <label class="f">คีย์ ElevenLabs (เสียงพากย์)<input id="eKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
+    <p class="hint" style="margin:6px 0 0">สร้างใน ElevenLabs เมนู Developers แท็บ API Keys เปิดสิทธิ์ Text to Speech กับ Voices <button id="eKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p>
+    <div class="row" style="margin-top:10px"><button id="eLoad" type="button">โหลดรายชื่อเสียง</button></div>
+    <label class="f">เสียงพากย์<select id="eVoice"></select></label>
+    <div id="eMsg" class="gmsg" role="status"></div>
+    <label class="f">ชุดตัวเอกประจำเพจ<input id="gHero" type="text"></label>
+  </details>
+
+  <section class="card" id="s0">
+    <h2><span class="n">1</span> เลือกเรื่อง</h2>
+    <div class="f">เพจ<div class="seg"><label><input type="radio" name="gpage" value="suefa"> นิทานเสื้อฟ้า</label><label><input type="radio" name="gpage" value="dam"> Nana stories</label><label><input type="radio" name="gpage" value="pan"> ปั้นเล่าโลก</label></div></div>
+    <div class="f">สไตล์ภาพ<div class="seg"><label><input type="radio" name="gstyle" value="clay"> ดินปั้น</label><label><input type="radio" name="gstyle" value="2d"> การ์ตูน 2D</label></div></div>
+    <div class="two"><label class="f">แนวเรื่อง<select id="gGenre"></select></label><label class="f">ความยาว<select id="gLen"><option value="20">1.10 นาที (20 ภาพ)</option><option value="26">1.30 นาที (26 ภาพ)</option><option value="31">1.50 นาที (31 ภาพ)</option><option value="37">2.10 นาที (37 ภาพ)</option><option value="43">2.30 นาที (43 ภาพ)</option><option value="52">3.00 นาที (52 ภาพ)</option><option value="60">3.30 นาที (60 ภาพ)</option><option value="69">4.00 นาที (69 ภาพ)</option><option value="86">5.00 นาที (86 ภาพ)</option></select></label></div>
+    <label class="f">ไอเดีย (ไม่ใส่ก็ได้ เดี๋ยวคิดให้)<textarea id="gIdea" placeholder="เช่น ตาขายไอติม แต่แถมฟรีให้เด็กคนเดิมทุกวัน"></textarea></label>
+    <div class="row" style="margin-top:14px"><button id="gIdeas" class="gmain" type="button">คิด 3 เรื่องให้เลือก</button><button id="gStop" type="button" hidden>หยุด</button></div>
+    <div id="gMsg" class="gmsg"></div>
+    <div id="gPick" role="radiogroup" aria-label="เลือกเรื่อง"></div>
+  </section>
+
+  <section class="card" id="w2">
+    <h2><span class="n">2</span> ให้ Meta ทำให้ครบ</h2>
+    <p id="wNone" class="hint">ติ๊กเลือกเรื่องในขั้นที่ 1 ก่อน</p>
+    <b id="wTitle" hidden></b>
+    <p class="hint" id="pVoice" style="margin:10px 0 0"></p>
+    <div class="row" style="margin-top:12px"><button id="pGo" class="gmain" type="button"></button><button id="pMore" type="button" hidden>ทำต่อเฉพาะที่ขาด</button><button id="pStop" type="button" hidden>หยุด</button></div>
+    <div id="pMsg" class="gmsg" role="status"></div>
+    <ol id="pSteps" hidden></ol>
+    <div id="made" hidden>
+      <div class="mh"><b>ภาพทุกช็อต</b> <span id="shotsTag" class="tag bad">ยังไม่มีภาพ</span></div>
+      <div id="sheet"></div>
+      <p class="hint" style="margin-top:8px">ภาพไหนเพี้ยน แตะภาพนั้นแล้วกดวาดใหม่ หรือพิมพ์บอกว่าอยากแก้อะไร</p>
+      <p id="shotMsg" class="hint"></p>
+      <details class="mk"><summary>บทกับเสียง</summary>
+        <textarea id="script" placeholder="วางบทตรงนี้ บรรทัดละ 1 ประโยค"></textarea>
+        <p class="hint">แก้บทได้ บรรทัดละ 1 ประโยค ห้ามเพิ่มหรือลดบรรทัด แก้แล้วกดพากย์ใหม่</p>
+        <div class="row"><button id="eGo" class="gmain" type="button">พากย์ทั้งเรื่อง</button></div>
+        <div id="eMsg2" class="gmsg" role="status"></div>
+        <div id="eOut" hidden><audio id="ePlay" controls></audio><p class="hint" style="margin:6px 0 0"><a id="eSave">โหลดไฟล์เสียงเก็บไว้</a></p></div>
+        <div id="vChk"></div>
+      </details>
+      <details class="mk" id="mkOpen"><summary>คลิปเปิด</summary>
+        <div class="ov"><img id="oImg" alt="เฟรมแรก" hidden><video id="oPlay" controls playsinline muted hidden></video></div>
+        <div class="row" style="margin-top:10px"><button id="oFirst" class="gmain" type="button"></button><button id="oVid" class="gmain" type="button" hidden></button></div>
+        <div id="oMsg" class="gmsg" role="status"></div>
+      </details>
+      <details class="mk"><summary>ภาพอ้างอิงตัวละครกับฉาก</summary>
+        <div id="iRefs"></div>
+        <div id="iMsg" class="gmsg" role="status"></div>
+      </details>
+      <div class="row" style="margin-top:12px"><button id="iZip" type="button" hidden>โหลดภาพทั้งหมดเก็บไว้ (zip)</button></div>
+    </div>
+  </section>
+
+  <section class="card" id="s7">
+    <h2><span class="n">3</span> สร้างคลิป</h2>
+    <p id="goHint" class="hint">ทำขั้นที่ 2 ให้ครบก่อน ปุ่มนี้จะกดได้เอง</p>
+    <div class="row" style="margin-bottom:10px"><input id="outName" type="text" placeholder="ชื่อไฟล์คลิป เช่น กระป๋องสังกะสีของยาย v1"></div>
+    <div class="row"><button id="go" type="button">สร้างคลิป</button></div>
+    <div class="barw"><div id="bar"></div></div><div id="barLabel"></div>
+    <div id="log"></div>
+    <div id="result" hidden><video id="preview" controls playsinline></video>
+      <div class="row"><a id="dl" href="#">ดาวน์โหลด</a><button id="share" type="button" hidden>บันทึก / แชร์คลิป</button><a id="dlWav" href="#" hidden style="color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700">โหลดไฟล์เสียงแยก</a></div>
+      <p class="hint" style="margin-top:8px">iPhone: กด "บันทึก / แชร์คลิป" แล้วเลือก "บันทึกวิดีโอ" คลิปจะเข้าแอปรูปภาพ · Android: กดดาวน์โหลด คลิปจะอยู่ในโฟลเดอร์ Download</p></div>
+    <div id="capBox" class="gbox" hidden><div class="ghead"><div class="gh"><b>แคปชันโพสต์</b></div><button id="capCopy" type="button">ก็อป</button></div><pre id="capText"></pre></div>
+    <details class="mk"><summary>ปรับซับ</summary>
+    <label class="switch"><input id="subOn" type="checkbox"> ใส่ซับ (ไทยสีขาว + อังกฤษสีเหลือง ขึ้นทีละวรรคตามเสียง)</label>
+    <div id="subBody" class="subwrap" style="margin-top:12px">
+      <div class="subctl">
+        <div class="grid" style="margin-top:0">
+          <label>แบ่งวรรคซับไทย
+            <select id="subMode">
+              <option value="2">ทีละประมาณ 2 คำ</option>
+              <option value="3">ทีละประมาณ 3 คำ</option>
+              <option value="4" selected>ทีละประมาณ 4 คำ (แนะนำ)</option>
+              <option value="5">ทีละประมาณ 5 คำ</option>
+              <option value="6">ทีละประมาณ 6 คำ</option>
+              <option value="space">ตามช่องว่างในบท</option>
+              <option value="manual">แบ่งเอง (ใส่ / คั่นวรรค)</option>
+            </select></label>
+        </div>
+        <div class="rng">ตำแหน่ง (บน ↔ ล่าง) <input id="subPos" type="range" min="15" max="88" value="70"><b id="subPosV">70%</b></div>
+        <div class="rng">ขนาดตัวอักษร <input id="subSize" type="range" min="50" max="160" value="100"><b id="subSizeV">100%</b></div>
+        <div id="subChunks"></div>
+        <div id="subManualBox" hidden>
+          <p class="hint" style="margin:10px 0 4px">ซับไทยแบ่งเอง: 1 บรรทัดต่อ 1 ประโยค ใช้ / คั่นวรรค เช่น ลูกรวยขนาดนั้น / ปล่อยให้แม่ / เก็บขยะขาย</p>
+          <textarea id="subTh" class="subtxt" placeholder="ลูกรวยขนาดนั้น / ปล่อยให้แม่ / เก็บขยะขาย / ใจดำจริงๆ"></textarea>
+        </div>
+        <p class="hint" style="margin:10px 0 4px">ซับอังกฤษ (ไม่ใส่ก็ได้): 1 บรรทัดต่อ 1 ประโยค เรียงตามบท ใส่ / คั่นให้จำนวนวรรคเท่าซับไทยจะตรงที่สุด ถ้าไม่ใส่ / เว็บจะแบ่งให้เอง</p>
+        <textarea id="subEn" class="subtxt" placeholder="Such a rich son / yet he lets his mom / sell trash / how heartless"></textarea>
+      </div>
+      <div class="prevcol">
+        <canvas id="subPreview" width="540" height="960" title="ลากซับได้"></canvas>
+        <p>ลากซับบนภาพได้เลย · ถ่างสองนิ้ว/หมุนล้อเมาส์ = ย่อขยาย · เส้นชมพู = อยู่กึ่งกลาง · เว็บจำตำแหน่งไว้ในเครื่อง และล็อคให้เองตอนกดสร้างคลิป</p>
+        <div class="fbtns"><button id="subCenter" type="button">จัดกึ่งกลางแนวนอน</button><button id="subLock" type="button">🔓 ล็อค</button></div>
+      </div>
+    </div>
+  </details>
+    <details class="mk"><summary>ใส่เพลง <span id="musicTag" class="tag opt">ไม่ใส่ก็ได้</span></summary>
+    <p class="hint">เพลงจะวนให้เองจนจบคลิป เบาลงตอนมีเสียงพากย์ แล้วค่อยๆ จบ ใช้เพลงที่มีสิทธิ์ใช้เท่านั้น ไม่งั้นคลิปอาจโดนปิดเสียง</p>
+    <div class="row"><label class="btn">เลือกเพลง (mp3, wav, m4a)<input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a"></label></div>
+    <div id="musicBody" hidden>
+      <div class="rng">ความดังเพลง <input id="musicVol" type="range" min="0" max="100" step="5" value="50"><b id="musicVolV">พอดี</b></div>
+      <div class="rng"><label for="musicStart">เริ่มเพลงที่วินาที</label> <input id="musicStart" type="number" inputmode="numeric" min="0" value="0"></div>
+      <div class="row" style="margin-top:10px"><button id="musicTry" type="button">ฟังตัวอย่างกับเสียงพากย์</button><button id="musicDel" type="button">ลบเพลงออก</button></div>
+      <audio id="musicPrev" controls hidden></audio>
+      <p id="musicMsg" class="hint" style="margin:8px 0 0"></p>
+    </div>
+  </details>
+    <details class="mk"><summary>ปุ่มกดติดตาม</summary><label class="switch" style="margin:6px 0 4px"><input id="followOn" type="checkbox" checked> ใส่ปุ่มกดติดตามเพจ 4 วินาทีท้ายคลิป (จบพร้อมคลิป)</label><div class="grid" id="followBox" style="margin:6px 0 10px">
+      <div class="fpages"><span>ปุ่มติดตามของเพจ</span>
+        <label class="fpage"><input type="radio" name="fpage" value="suefa" checked><b>นิทานเสื้อฟ้า Stories</b></label>
+        <label class="fpage"><input type="radio" name="fpage" value="dam"><b>Nana stories</b></label>
+        <label class="fpage"><input type="radio" name="fpage" value="pan"><b>ปั้นเล่าโลก Stories</b></label>
+        <input type="hidden" id="followPage" value="suefa">
+      </div>
+      <label>ชื่อเพจบนปุ่ม<input id="followName" type="text" value="นิทานเสื้อฟ้า Stories" maxlength="40"></label>
+      <label>ข้อความใต้ชื่อเพจ<input id="followSub" type="text" value="นิทานใหม่ทุกคืน 1 ทุ่ม" maxlength="40"></label>
+      <div class="subwrap fwrap">
+        <div>
+          <div class="rng">ตำแหน่ง (บน ↔ ล่าง) <input id="followY" type="range" min="6" max="92" value="14"><b id="followYV">14%</b></div>
+          <div class="rng">ขนาดปุ่ม <input id="followSz" type="range" min="40" max="110" value="72"><b id="followSzV">72%</b></div>
+          <p class="hint" style="margin-top:12px">ลากปุ่มบนภาพตัวอย่างได้เลย เหมือนลากซับ · ถ่างสองนิ้ว/หมุนล้อเมาส์ = ย่อขยาย · เส้นชมพู = อยู่กึ่งกลาง · กดล็อคแล้วจะลากหรือเลื่อนพลาดไม่ได้ · เว็บจำตำแหน่งไว้ในเครื่อง และล็อคให้เองตอนกดสร้างคลิป</p>
+        </div>
+        <div class="prevcol">
+          <canvas id="followPreview" width="540" height="960" title="ลากปุ่มติดตามได้"></canvas>
+          <div class="fbtns"><button id="followCenter" type="button">จัดกึ่งกลาง</button><button id="followReset" type="button">ค่าเริ่มต้น</button><button id="followLock" type="button">🔓 ล็อค</button></div>
+        </div>
+      </div>
+    </div></details>
+    <details class="mk"><summary>ค่าละเอียด (ปกติไม่ต้องแก้)</summary>
+      <div class="grid">
+        <label>จับจังหวะเสียง
+          <select id="syncMode">
+            <option value="auto" selected>อัตโนมัติ (แนะนำ)</option>
+            <option value="normal">เสียงเว้นจังหวะชัด</option>
+            <option value="tight">เสียงอ่านติดกัน / มีเสียงหายใจ</option>
+          </select></label>
+        <label>คลิปเปิดอยู่ใต้กี่ประโยคแรก<input id="openLines" type="number" min="1" max="5" value="1"></label>
+        <label>ความยาวขั้นต่ำ (วินาที, 0 = ไม่บังคับ)<input id="minLen" type="number" min="0" value="240"></label>
+        <label>ระยะซูม (%)<input id="zoom" type="number" min="0" max="20" step="1" value="7"></label>
+        <label>เว้นระหว่างประโยคสูงสุด (วิ)<input id="pauseB" type="number" step="0.02" value="0.32"></label>
+        <label>เว้นในประโยคสูงสุด (วิ)<input id="pauseW" type="number" step="0.02" value="0.16"></label>
+        <label>ค้างภาพสุดท้ายหลังเสียงจบ (วิ)<input id="tail" type="number" step="0.1" value="1.5"></label>
+        <label>ความละเอียด
+          <select id="quality">
+            <option value="1080" selected>1080p (แนะนำ)</option>
+            <option value="720">720p (มือถือรุ่นเก่า / เครื่องค้าง)</option>
+          </select></label>
+      </div>
+    </details>
+    <div class="row" style="margin-top:12px"><button id="planOnly" type="button">เช็กจังหวะเสียงก่อน (ไม่เรนเดอร์)</button></div>
+  </section>
+
+  <div id="old" hidden>
+  <details class="card" id="s0old" open>
     <summary><h2><span class="n">+</span> สร้างเรื่อง</h2></summary>
     <p class="hint">เลือกแนว แล้วได้บทพากย์กับพรอมต์ภาพครบทั้งเรื่อง ถ้ามีบทอยู่แล้ว ข้ามไปข้อ 1 ได้เลย</p>
     <div id="gBody">
-      <div class="f">เพจ<div class="seg"><label><input type="radio" name="gpage" value="suefa"> นิทานเสื้อฟ้า</label><label><input type="radio" name="gpage" value="dam"> Nana stories</label><label><input type="radio" name="gpage" value="pan"> ปั้นเล่าโลก</label></div></div>
-      <div class="f">สไตล์ภาพ<div class="seg"><label><input type="radio" name="gstyle" value="clay"> ดินปั้น</label><label><input type="radio" name="gstyle" value="2d"> การ์ตูน 2D</label></div></div>
-      <label class="f">แนวเรื่อง<select id="gGenre"></select></label>
-      <label class="f">ความยาว<select id="gLen"><option value="20">1.10 นาที (20 ภาพ)</option><option value="26">1.30 นาที (26 ภาพ)</option><option value="31">1.50 นาที (31 ภาพ)</option><option value="37">2.10 นาที (37 ภาพ)</option><option value="43">2.30 นาที (43 ภาพ)</option><option value="52">3.00 นาที (52 ภาพ)</option><option value="60">3.30 นาที (60 ภาพ)</option><option value="69">4.00 นาที (69 ภาพ)</option><option value="86">5.00 นาที (86 ภาพ)</option></select></label>
-      <label class="f">ไอเดีย (ไม่ใส่ก็ได้ เดี๋ยวคิดให้)<textarea id="gIdea" placeholder="เช่น ตาขายไอติม แต่แถมฟรีให้เด็กคนเดิมทุกวัน"></textarea></label>
-      <label class="f">ชุดตัวเอกประจำเพจ<input id="gHero" type="text"></label>
+      
+      
+      
+      
+      
+      
       <div class="f">วิธีสร้าง<div class="seg"><label><input type="radio" name="gmode" value="copy"> ก็อปวางเอง</label><label><input type="radio" name="gmode" value="auto"> กดปุ่มเดียว</label></div></div>
       <div class="gpanel" id="gCopy">
         <ol><li>กด "ก็อปคำสั่ง"</li><li>วางใน Claude, Gemini หรือ ChatGPT แล้วกดส่ง</li><li>ก็อปคำตอบทั้งหมด มาวางในช่องนี้</li><li>กด "แยกใส่กล่องให้"</li></ol>
@@ -191,22 +363,22 @@
       </div>
       <div class="gpanel" id="gAuto">
         <div class="f" style="margin-top:0">ให้ใครเขียน<div class="seg"><label><input type="radio" name="gwr" value="meta"> Meta (คีย์เดียวทำได้ทั้งบท ภาพ คลิปเปิด)</label><label><input type="radio" name="gwr" value="gemini"> Gemini (มีโควตาฟรี)</label></div></div>
-        <div id="gwMeta"><label class="f">คีย์ Meta (ใส่ครั้งเดียว ใช้กับข้อ 3 และ 4 ด้วย)<input id="gMKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
+        <div id="gwMeta"><label class="f">คีย์ Meta (ใส่ครั้งเดียว ใช้กับข้อ 3 และ 4 ด้วย)</label>
           <p class="hint" style="margin:6px 0 10px"><a href="https://dev.meta.ai" target="_blank" rel="noopener">สร้างคีย์ที่ dev.meta.ai</a> และใส่วิธีจ่ายเงินที่นั่นก่อน เขียนเรื่องครั้งละราว 2 บาท คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใครหรือแคปหน้าจอ</p></div>
         <div id="gwGem"><label class="f">คีย์ Gemini (ใส่ครั้งเดียว)<input id="gKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
         <p class="hint" style="margin:6px 0 10px"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">กดตรงนี้เพื่อสร้างคีย์ฟรี</a> แล้วก็อปมาวาง คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใครหรือแคปหน้าจอ · แบบฟรี Google อาจเอาข้อความไปพัฒนาระบบ <button id="gKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p></div>
-        <div class="row"><button id="gIdeas" class="gmain" type="button">คิด 3 เรื่องให้เลือก</button><button id="gGo" type="button">เขียนบทให้เลย ไม่ต้องเลือก</button><button id="gStop" type="button" hidden>หยุด</button></div>
-        <div id="gPick" role="radiogroup" aria-label="เลือกเรื่อง"></div>
+        <div class="row"><button id="gGo" type="button">เขียนบทให้เลย ไม่ต้องเลือก</button></div>
+        
         <div id="pBox" hidden>
           <div class="f">ภาพกับคลิปเปิด<div class="seg"><label><input type="radio" name="pimg" value="web"> ให้เว็บทำให้ (ใช้คีย์ เสียเงิน)</label><label><input type="radio" name="pimg" value="self"> ทำเองในแอป Meta AI (ใช้โควตาในแอป)</label></div></div>
-          <p class="hint" id="pVoice" style="margin:10px 0 0"></p>
-          <div class="row" style="margin-top:12px"><button id="pGo" class="gmain" type="button"></button><button id="pStop" type="button" hidden>หยุด</button></div>
-          <ol id="pSteps" hidden></ol>
-          <div id="pMsg" class="gmsg" role="status"></div>
-          <div class="row"><button id="pMore" type="button" hidden>ทำต่อเฉพาะที่ขาด</button><button id="pClip" class="gmain" type="button" hidden>สร้างคลิป</button></div>
+          
+          <div class="row" style="margin-top:12px"></div>
+          
+          
+          <div class="row"><button id="pClip" class="gmain" type="button" hidden>สร้างคลิป</button></div>
         </div>
       </div>
-      <div id="gMsg" class="gmsg"></div>
+      
       <div id="gOut"></div>
     </div>
   </details>
@@ -214,24 +386,24 @@
   <section class="card" id="s1">
     <h2><span class="n">1</span> บทพากย์ <span id="scriptTag" class="tag bad">ยังไม่มีบท</span></h2>
     <p class="hint">วางบทเดียวกับที่ใช้ทำเสียงพากย์ 1 บรรทัด = 1 ประโยค = 1 ภาพ (บรรทัดที่ 1 คือคลิปเปิด)</p>
-    <textarea id="script" placeholder="วางบทตรงนี้ บรรทัดละ 1 ประโยค"></textarea>
+    
     <div class="row" style="margin-top:8px"><label class="btn">เปิดไฟล์บท .txt<input id="scriptFile" type="file" accept=".txt,text/plain"></label></div>
   </section>
 
   <section class="card" id="s2">
     <h2><span class="n">2</span> เสียงพากย์ <span id="voiceTag" class="tag bad">ยังไม่ได้เลือก</span></h2>
     <div class="row"><label class="btn">เลือกไฟล์เสียง (mp3, wav, m4a)<input id="voiceFile" type="file" accept="audio/*,.mp3,.wav,.m4a"></label><button id="vLast" type="button" hidden></button><button id="vCheck" type="button">เช็กเสียงกับบท (ยังไม่ต้องมีภาพ)</button></div>
-    <div id="vChk"></div>
+    
     <div class="f">หรือให้เว็บพากย์ให้<div class="seg"><label><input type="radio" name="vsrc" value="gemini"> Gemini (มีโควตาฟรี)</label><label><input type="radio" name="vsrc" value="eleven"> ElevenLabs (เสียงเดิมของเพจ)</label></div></div>
     <div class="gpanel" id="eBox" hidden>
       <b>พากย์ด้วย ElevenLabs</b>
-      <label class="f">คีย์ ElevenLabs (ใส่ครั้งเดียว)<input id="eKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
-      <p class="hint" style="margin:6px 0 0">สร้างคีย์ใน ElevenLabs ที่เมนู Developers แท็บ API keys ให้สิทธิ์แค่ Text to Speech กับ Voices ก็พอ คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใคร <button id="eKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p>
-      <label class="f">เสียง<select id="eVoice"></select></label>
+      <label class="f">คีย์ ElevenLabs (ใส่ครั้งเดียว)</label>
+      <p class="hint" style="margin:6px 0 0">สร้างคีย์ใน ElevenLabs ที่เมนู Developers แท็บ API keys ให้สิทธิ์แค่ Text to Speech กับ Voices ก็พอ คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใคร </p>
+      <label class="f">เสียง</label>
       <label class="f">รุ่นเสียง<select id="eModel"><option value="eleven_v4">v4 (แนะนำ)</option><option value="eleven_v3">v3</option></select></label>
-      <div class="row" style="margin-top:12px"><button id="eGo" class="gmain" type="button">พากย์ทั้งเรื่อง</button><button id="eLoad" type="button">โหลดรายชื่อเสียง</button></div>
-      <div id="eMsg" class="gmsg" role="status"></div>
-      <div id="eOut" hidden><audio id="ePlay" controls></audio><p class="hint" style="margin:6px 0 0"><a id="eSave">โหลดไฟล์เสียงเก็บไว้</a></p></div>
+      <div class="row" style="margin-top:12px"></div>
+      
+      
     </div>
     <div class="gpanel" id="vBox">
       <b>พากย์ด้วย Gemini</b>
@@ -267,14 +439,14 @@
     <div class="gpanel" id="oGen" hidden>
       <b>หรือให้เว็บทำคลิปเปิดให้</b>
       <p class="hint" style="margin:4px 0 0">ใช้ภาพอ้างอิงจากข้อ 4 วาดเฟรมแรกก่อน ชอบแล้วค่อยทำเป็นคลิป</p>
-      <img id="oImg" alt="เฟรมแรก" hidden><video id="oPlay" controls playsinline muted hidden></video>
-      <div class="row" style="margin-top:10px"><button id="oFirst" class="gmain" type="button"></button><button id="oVid" class="gmain" type="button" hidden></button><label class="btn">ใช้ภาพของตัวเอง<input id="oFile" type="file" accept="image/*"></label></div>
-      <div id="oMsg" class="gmsg" role="status"></div>
+      
+      <div class="row" style="margin-top:10px"><label class="btn">ใช้ภาพของตัวเอง<input id="oFile" type="file" accept="image/*"></label></div>
+      
     </div>
   </section>
 
   <section class="card" id="s4">
-    <h2><span class="n">4</span> ภาพทุกช็อต <span id="shotsTag" class="tag bad">ยังไม่มีภาพ</span></h2>
+    <h2><span class="n">4</span> ภาพทุกช็อต </h2>
     <p class="hint">ไฟล์ zip หรือเลือกภาพหลายไฟล์ ชื่อไฟล์ควรมีเลขช็อต เช่น shot_02 หรือ ช็อต 2 (webp, png, jpg) ถ้ามีภาพเลขเกินบท 1 ภาพ จะใช้เป็นภาพปิดท้าย</p>
     <div id="drop">ลาก zip หรือภาพมาวางตรงนี้<br>
       <label class="btn" style="margin-top:8px">เลือกไฟล์ zip<input id="zipFile" type="file"></label>
@@ -287,122 +459,37 @@
       <div id="iBody" hidden>
         <div class="f">วาดด้วย<div class="seg"><label><input type="radio" name="iprov" value="meta"> Meta (ถูกสุด ราว 0.3 บาทต่อภาพ)</label><label><input type="radio" name="iprov" value="gemini"> Gemini (ราว 1–2 บาทต่อภาพ)</label></div></div>
         <div id="iMeta"><label class="f">คีย์ Meta (ใส่ครั้งเดียว)<input id="mKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
-          <p class="hint" style="margin:6px 0 0"><a href="https://dev.meta.ai" target="_blank" rel="noopener">สร้างคีย์ที่ dev.meta.ai</a> และใส่วิธีจ่ายเงินที่นั่นก่อน คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใคร <button id="mKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p></div>
+          <p class="hint" style="margin:6px 0 0"><a href="https://dev.meta.ai" target="_blank" rel="noopener">สร้างคีย์ที่ dev.meta.ai</a> และใส่วิธีจ่ายเงินที่นั่นก่อน คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใคร </p></div>
         <div id="iGem"><label class="f">ความคมภาพ<select id="iSize"><option value="1K">ปกติ ราว 1 บาทต่อภาพ</option><option value="2K">คมกว่า ราว 2 บาทต่อภาพ</option></select></label>
           <p class="hint" style="margin:6px 0 0">ใช้คีย์ Gemini เดียวกับหัวข้อสร้างเรื่อง แต่ต้องเปิดการจ่ายเงินไว้ก่อน</p></div>
         <p class="hint" style="margin:8px 0 0">ภาพอ้างอิงใส่ภาพของตัวเองแทนได้ ไม่เสียเงิน ราคาเป็นค่าประมาณ</p>
-        <div id="iRefs"></div>
+        
         <div id="iStale" class="gwarn" hidden>ยังมีภาพของเรื่องเก่าอยู่ <b id="iStaleN"></b> ภาพ <button id="iStaleGo" type="button">ล้างภาพเก่า</button></div>
         <div class="row" style="margin-top:12px"><button id="iRefGo" class="gmain" type="button"></button><button id="iGo" class="gmain" type="button"></button><button id="iStop" type="button" hidden>หยุด</button></div>
-        <div id="iMsg" class="gmsg" role="status"></div>
-        <div class="row"><button id="iZip" type="button" hidden>โหลดภาพทั้งหมดเก็บไว้ (zip)</button></div>
+        
+        <div class="row"></div>
       </div>
     </details>
-    <p id="shotMsg" class="hint"></p>
-    <div id="sheet"></div>
+    
+    
     <p class="hint" style="margin-top:8px">แตะภาพเพื่อดูประโยคที่คู่กัน เปลี่ยนเฉพาะภาพนั้น หรือเติมช่องที่ขาด</p>
   </section>
 
-  <section class="card" id="s5">
-    <h2><span class="n">5</span> เพลงประกอบ <span id="musicTag" class="tag opt">ไม่ใส่ก็ได้</span></h2>
-    <p class="hint">เพลงจะวนให้เองจนจบคลิป เบาลงตอนมีเสียงพากย์ แล้วค่อยๆ จบ ใช้เพลงที่มีสิทธิ์ใช้เท่านั้น ไม่งั้นคลิปอาจโดนปิดเสียง</p>
-    <div class="row"><label class="btn">เลือกเพลง (mp3, wav, m4a)<input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a"></label></div>
-    <div id="musicBody" hidden>
-      <div class="rng">ความดังเพลง <input id="musicVol" type="range" min="0" max="100" step="5" value="50"><b id="musicVolV">พอดี</b></div>
-      <div class="rng"><label for="musicStart">เริ่มเพลงที่วินาที</label> <input id="musicStart" type="number" inputmode="numeric" min="0" value="0"></div>
-      <div class="row" style="margin-top:10px"><button id="musicTry" type="button">ฟังตัวอย่างกับเสียงพากย์</button><button id="musicDel" type="button">ลบเพลงออก</button></div>
-      <audio id="musicPrev" controls hidden></audio>
-      <p id="musicMsg" class="hint" style="margin:8px 0 0"></p>
-    </div>
-  </section>
-  <section class="card" id="s6sub">
-    <h2><span class="n">6</span> ซับสองภาษา</h2>
-    <label class="switch"><input id="subOn" type="checkbox"> ใส่ซับ (ไทยสีขาว + อังกฤษสีเหลือง ขึ้นทีละวรรคตามเสียง)</label>
-    <div id="subBody" class="subwrap" style="margin-top:12px">
-      <div class="subctl">
-        <div class="grid" style="margin-top:0">
-          <label>แบ่งวรรคซับไทย
-            <select id="subMode">
-              <option value="2">ทีละประมาณ 2 คำ</option>
-              <option value="3">ทีละประมาณ 3 คำ</option>
-              <option value="4" selected>ทีละประมาณ 4 คำ (แนะนำ)</option>
-              <option value="5">ทีละประมาณ 5 คำ</option>
-              <option value="6">ทีละประมาณ 6 คำ</option>
-              <option value="space">ตามช่องว่างในบท</option>
-              <option value="manual">แบ่งเอง (ใส่ / คั่นวรรค)</option>
-            </select></label>
-        </div>
-        <div class="rng">ตำแหน่ง (บน ↔ ล่าง) <input id="subPos" type="range" min="15" max="88" value="70"><b id="subPosV">70%</b></div>
-        <div class="rng">ขนาดตัวอักษร <input id="subSize" type="range" min="50" max="160" value="100"><b id="subSizeV">100%</b></div>
-        <div id="subChunks"></div>
-        <div id="subManualBox" hidden>
-          <p class="hint" style="margin:10px 0 4px">ซับไทยแบ่งเอง: 1 บรรทัดต่อ 1 ประโยค ใช้ / คั่นวรรค เช่น ลูกรวยขนาดนั้น / ปล่อยให้แม่ / เก็บขยะขาย</p>
-          <textarea id="subTh" class="subtxt" placeholder="ลูกรวยขนาดนั้น / ปล่อยให้แม่ / เก็บขยะขาย / ใจดำจริงๆ"></textarea>
-        </div>
-        <p class="hint" style="margin:10px 0 4px">ซับอังกฤษ (ไม่ใส่ก็ได้): 1 บรรทัดต่อ 1 ประโยค เรียงตามบท ใส่ / คั่นให้จำนวนวรรคเท่าซับไทยจะตรงที่สุด ถ้าไม่ใส่ / เว็บจะแบ่งให้เอง</p>
-        <textarea id="subEn" class="subtxt" placeholder="Such a rich son / yet he lets his mom / sell trash / how heartless"></textarea>
-      </div>
-      <div class="prevcol">
-        <canvas id="subPreview" width="540" height="960" title="ลากซับได้"></canvas>
-        <p>ลากซับบนภาพได้เลย · ถ่างสองนิ้ว/หมุนล้อเมาส์ = ย่อขยาย · เส้นชมพู = อยู่กึ่งกลาง · เว็บจำตำแหน่งไว้ในเครื่อง และล็อคให้เองตอนกดสร้างคลิป</p>
-        <div class="fbtns"><button id="subCenter" type="button">จัดกึ่งกลางแนวนอน</button><button id="subLock" type="button">🔓 ล็อค</button></div>
-      </div>
-    </div>
-  </section>
+  
+  
 
-  <section class="card" id="s7">
+  <section class="card" id="s7old">
     <h2><span class="n">7</span> สร้างคลิป</h2>
-    <div class="row" style="margin-bottom:10px"><input id="outName" type="text" placeholder="ชื่อไฟล์คลิป เช่น กระป๋องสังกะสีของยาย v1"></div>
-    <label class="switch" style="margin:6px 0 4px"><input id="followOn" type="checkbox" checked> ใส่ปุ่มกดติดตามเพจ 4 วินาทีท้ายคลิป (จบพร้อมคลิป)</label>
-    <div class="grid" id="followBox" style="margin:6px 0 10px">
-      <div class="fpages"><span>ปุ่มติดตามของเพจ</span>
-        <label class="fpage"><input type="radio" name="fpage" value="suefa" checked><b>นิทานเสื้อฟ้า Stories</b></label>
-        <label class="fpage"><input type="radio" name="fpage" value="dam"><b>Nana stories</b></label>
-        <label class="fpage"><input type="radio" name="fpage" value="pan"><b>ปั้นเล่าโลก Stories</b></label>
-        <input type="hidden" id="followPage" value="suefa">
-      </div>
-      <label>ชื่อเพจบนปุ่ม<input id="followName" type="text" value="นิทานเสื้อฟ้า Stories" maxlength="40"></label>
-      <label>ข้อความใต้ชื่อเพจ<input id="followSub" type="text" value="นิทานใหม่ทุกคืน 1 ทุ่ม" maxlength="40"></label>
-      <div class="subwrap fwrap">
-        <div>
-          <div class="rng">ตำแหน่ง (บน ↔ ล่าง) <input id="followY" type="range" min="6" max="92" value="14"><b id="followYV">14%</b></div>
-          <div class="rng">ขนาดปุ่ม <input id="followSz" type="range" min="40" max="110" value="72"><b id="followSzV">72%</b></div>
-          <p class="hint" style="margin-top:12px">ลากปุ่มบนภาพตัวอย่างได้เลย เหมือนลากซับ · ถ่างสองนิ้ว/หมุนล้อเมาส์ = ย่อขยาย · เส้นชมพู = อยู่กึ่งกลาง · กดล็อคแล้วจะลากหรือเลื่อนพลาดไม่ได้ · เว็บจำตำแหน่งไว้ในเครื่อง และล็อคให้เองตอนกดสร้างคลิป</p>
-        </div>
-        <div class="prevcol">
-          <canvas id="followPreview" width="540" height="960" title="ลากปุ่มติดตามได้"></canvas>
-          <div class="fbtns"><button id="followCenter" type="button">จัดกึ่งกลาง</button><button id="followReset" type="button">ค่าเริ่มต้น</button><button id="followLock" type="button">🔓 ล็อค</button></div>
-        </div>
-      </div>
-    </div>
-    <details><summary>ตั้งค่าเพิ่มเติม (ปกติไม่ต้องแก้)</summary>
-      <div class="grid">
-        <label>จับจังหวะเสียง
-          <select id="syncMode">
-            <option value="auto" selected>อัตโนมัติ (แนะนำ)</option>
-            <option value="normal">เสียงเว้นจังหวะชัด</option>
-            <option value="tight">เสียงอ่านติดกัน / มีเสียงหายใจ</option>
-          </select></label>
-        <label>คลิปเปิดอยู่ใต้กี่ประโยคแรก<input id="openLines" type="number" min="1" max="5" value="1"></label>
-        <label>ความยาวขั้นต่ำ (วินาที, 0 = ไม่บังคับ)<input id="minLen" type="number" min="0" value="240"></label>
-        <label>ระยะซูม (%)<input id="zoom" type="number" min="0" max="20" step="1" value="7"></label>
-        <label>เว้นระหว่างประโยคสูงสุด (วิ)<input id="pauseB" type="number" step="0.02" value="0.32"></label>
-        <label>เว้นในประโยคสูงสุด (วิ)<input id="pauseW" type="number" step="0.02" value="0.16"></label>
-        <label>ค้างภาพสุดท้ายหลังเสียงจบ (วิ)<input id="tail" type="number" step="0.1" value="1.5"></label>
-        <label>ความละเอียด
-          <select id="quality">
-            <option value="1080" selected>1080p (แนะนำ)</option>
-            <option value="720">720p (มือถือรุ่นเก่า / เครื่องค้าง)</option>
-          </select></label>
-      </div>
-    </details>
-    <div class="row" style="margin-top:14px"><button id="go" type="button">สร้างคลิป</button><button id="planOnly" type="button">เช็กจังหวะเสียงก่อน (ไม่เรนเดอร์)</button></div>
-    <div class="barw"><div id="bar"></div></div><div id="barLabel"></div>
-    <div id="log"></div>
-    <div id="result" hidden><video id="preview" controls playsinline></video>
-      <div class="row"><a id="dl" href="#">ดาวน์โหลด</a><button id="share" type="button" hidden>บันทึก / แชร์คลิป</button><a id="dlWav" href="#" hidden style="color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700">โหลดไฟล์เสียงแยก</a></div>
-      <p class="hint" style="margin-top:8px">iPhone: กด "บันทึก / แชร์คลิป" แล้วเลือก "บันทึกวิดีโอ" คลิปจะเข้าแอปรูปภาพ · Android: กดดาวน์โหลด คลิปจะอยู่ในโฟลเดอร์ Download</p></div>
+    <div class="row" style="margin-bottom:10px"></div>
+    
+    
+    
+    <div class="row" style="margin-top:14px"></div>
+    
+    
+    
   </section>
+  </div>
   <dialog id="shotDlg" aria-labelledby="sdTitle">
     <div class="sdh"><b id="sdTitle"></b><button id="sdClose" type="button">ปิด</button></div>
     <div class="sdb">
@@ -2705,7 +2792,7 @@ const musicVals = () => { $('musicVolV').textContent = num('musicVol') < 35 ? '�
 $('musicTry').addEventListener('click', async () => {
   const b = $('musicTry'); b.disabled = true; $('musicMsg').textContent = 'กำลังผสมเสียง...';
   try {
-    if (!state.voice) throw new Error('เลือกเสียงพากย์ในข้อ 2 ก่อน');
+    if (!state.voice) throw new Error('ยังไม่มีเสียงพากย์');
     const v = trimSilence(await decodeVoice(state.voice)), m = await decodeVoice(state.music), n = Math.min(v.length, 20 * SR), pad = new Float32Array(n + 3 * SR); pad.set(v.subarray(0, n));
     const a = $('musicPrev'); if (a.src) URL.revokeObjectURL(a.src); a.src = URL.createObjectURL(wavBlob(mixMusic(pad, m, num('musicVol'), num('musicStart'), 2.5))); a.hidden = false;
     $('musicMsg').textContent = 'กดเล่นฟังได้เลย ดังหรือเบาไปก็เลื่อนแล้วกดฟังใหม่'; a.play().catch(() => {});
@@ -2774,7 +2861,7 @@ async function openByDecoder(file) {
 // ทางสำรอง: ใช้ตัวเล่นวิดีโอ โดยปลุกไว้ตั้งแต่ตอนกดปุ่ม
 let primed = null;
 function primeVideo(file) {
-  unprime(); if (!file) return;
+  unprime(); if (!file || /^image\//.test(file.type)) return;
   const v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
   v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none';
@@ -2792,6 +2879,7 @@ async function openByElement(file) {
   return { dur: v.duration, note: 'ใช้ตัวเล่นวิดีโอ', close: unprime, async draw(c, t) { await seek(v, Math.min(t, Math.max(0, v.duration - 0.05))); drawCover(c, v, v.videoWidth, v.videoHeight, 1); } };
 }
 async function openClip(file) {
+  if (/^image\//.test(file.type)) { const b = await createImageBitmap(file); log('คลิปเปิด: ใช้ภาพนิ่งซูมช้าๆ'); return { dur: 1e6, note: 'ภาพนิ่ง', draw: async (c, t) => drawCover(c, b, b.width, b.height, 1 + 0.06 * Math.min(1, t / 5)), close: () => b.close() }; }
   let why = '';
   try { const o = await openByDecoder(file); log('คลิปเปิด: ' + o.note); return o; } catch (e) { why = e.message || String(e); console.warn('open/decoder', e); }
   try { const o = await openByElement(file); log(`คลิปเปิด: ${o.note} (${why})`); return o; }
@@ -3518,7 +3606,7 @@ async function refreshSubPreview() {
   if (subState.guideX) { x.beginPath(); x.moveTo(cv.width / 2, 0); x.lineTo(cv.width / 2, cv.height); x.stroke(); }
   if (subState.guideY) { x.beginPath(); x.moveTo(0, cv.height / 2); x.lineTo(cv.width, cv.height / 2); x.stroke(); }
   x.restore();
-  $('subChunks').textContent = lines.length ? th.map((c, i) => `${i + 1}) ` + c.join('  |  ')).join('\n') : 'วางบทในข้อ 1 แล้วจะเห็นว่าแบ่งวรรคยังไง';
+  $('subChunks').textContent = lines.length ? th.map((c, i) => `${i + 1}) ` + c.join('  |  ')).join('\n') : 'มีบทแล้วจะเห็นว่าแบ่งวรรคยังไง';
   $('subPosV').textContent = $('subPos').value + '%'; $('subSizeV').textContent = $('subSize').value + '%';
   $('subManualBox').hidden = $('subMode').value !== 'manual';
   $('subBody').classList.toggle('off', !$('subOn').checked);
@@ -3833,6 +3921,7 @@ window.__F = (() => {
   }
   function showWr() { $('gwMeta').hidden = S.wr !== 'meta'; $('gwGem').hidden = S.wr !== 'gemini'; document.querySelectorAll('input[name=gwr]').forEach(r => { r.checked = r.value === S.wr; }); }
   function showStyle() { const v = isClay() ? 'clay' : '2d'; document.querySelectorAll('input[name=gstyle]').forEach(r => { r.checked = r.value === v; }); }
+  S.mode = 'auto'; S.wr = 'meta'; S.img = 'web';
   function showMode() { $('gAuto').hidden = S.mode !== 'auto'; $('gCopy').hidden = S.mode !== 'copy'; }
 
   // ---- ประกอบคำสั่ง ----
@@ -4309,9 +4398,10 @@ window.__F = (() => {
 (function () {
   const API = 'https://generativelanguage.googleapis.com/v1beta/', LS = 'stk_ai_v1', THB = 33;
   // ราคาต่อภาพ (USD) เผื่อค่าส่งภาพอ้างอิงแล้ว
-  const PRICE = { '1K': 0.04, '2K': 0.057 }, isMeta = () => S.prov === 'meta', unit = () => (isMeta() ? 0.0107 : PRICE[S.size]), CLIP = () => (isMeta() ? 0.514 : 0.43) /* Meta รวม VAT 7% */, MURL = 'https://api.meta.ai/v1/', POOL = window.__aiPool || 3, WAIT = window.__aiWait || 150000;
+  const PRICE = { '1K': 0.04, '2K': 0.057 }, isMeta = () => S.prov === 'meta', unit = () => (isMeta() ? 0.0107 : PRICE[S.size]), CLIP = () => (isMeta() ? 0.514 : 0.43) /* Meta รวม VAT 7% */, MURL = 'https://api.meta.ai/v1/', POOL = window.__aiPool || 4, WAIT = window.__aiWait || 150000;
   let S = { prov: 'meta', mKey: '', job: null, size: '1K', eVoice: '', eModel: 'eleven_v4', eKey: '', eList: [], vsrc: 'eleven' };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+  S.prov = 'meta'; S.vsrc = 'eleven'; S.eModel = 'eleven_v4'; // หน้าใหม่ใช้ Meta กับ ElevenLabs ทางเดียว
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
   const P = { run: false, stop: false, st: {} };
   const G = { prev: {}, id: '', refs: new Map(), first: null, busy: false, stopped: false, ctls: new Set(), spent: 0 };
@@ -4434,9 +4524,11 @@ window.__F = (() => {
   const refItems = r => r.chars.map(c => ({ n: c.n, kind: 'char', c })).concat(r.scenes.map(s => ({ n: s.n, kind: 'scene', c: s })), r.prop ? [{ n: r.prop.n, kind: 'prop', c: r.prop }] : []);
   const T = () => window.__gen.tpl(), fill = (t, o) => window.__gen.fill(t, o);
   const makeRef = it => genImage([{ text: it.kind === 'char' ? fill(T().char, { desc: `${it.c.d} ใส่ ${it.c.tag}` }) : it.kind === 'prop' ? fill(T().prop, { desc: `${it.c.n} ${it.c.d}` }) : fill(T().scene, { desc: it.c.d }) }]);
-  async function makeFirst(r) { return genImage(await withRefs(fill(T().first, { who: window.__gen.tagWho(r.first.who, r.chars), desc: r.first.d }), r.first, r)); }
-  async function makeShot(r, n) {
-    const s = r.shots[n]; if (!s) throw new Error(`ช็อต ${n} ไม่มีคำบรรยายภาพ`);
+  async function makeFirst(r, easy) { const f = !r.first || easy ? plain(r, r.first || { who: r.chars[0].n, sc: (r.scenes[0] || {}).n, d: '' }) : r.first; return genImage(await withRefs(fill(/^ไม่มีคน/.test(f.who) ? T().shot0 : T().first, { who: window.__gen.tagWho(f.who, r.chars), desc: f.d }), f, r)); }
+  // Meta ไม่ยอมวาดภาพไหน รอบสุดท้ายใช้คำสั่งง่ายสุดแทน
+  function plain(r, s) { const c = window.__gen.needs(r, s).chars[0]; return c ? { who: c.n, sc: s.sc, d: `ครึ่งตัว ${c.n} ยืนหันหน้าเข้ากล้อง` } : { who: 'ไม่มีคน', sc: s.sc || (r.scenes[0] || {}).n || '', d: r.prop ? `ของใกล้ๆ ${r.prop.n} วางอยู่` : 'ฉากเปล่า ไม่มีคน' }; }
+  async function makeShot(r, n, easy) {
+    const s0 = r.shots[n]; if (!s0) throw new Error(`ช็อต ${n} ไม่มีคำบรรยายภาพ`); const s = easy ? plain(r, s0) : s0;
     const none = /^ไม่มีคน/.test(s.who);
     return genImage(await withRefs(fill(none ? window.__gen.noOne(s) : T().first, { who: window.__gen.tagWho(s.who, r.chars), desc: s.d }), s, r));
   }
@@ -4462,7 +4554,7 @@ window.__F = (() => {
       if (kind === 'ref') G.refs.set(name, blob); else if (kind === 'first') G.first = blob;
       else if (kind === 'shot' && !state.shots.has(+name)) { state.shots.set(+name, blob); n++; }
       else if (kind === 'voice' && !state.voice) { state.voice = new File([blob], name, { type: b.type }); fileTag('voiceTag', name, true); }
-      else if (kind === 'open' && !state.open) { state.open = new File([blob], 'คลิปเปิด AI.mp4', { type: 'video/mp4' }); fileTag('openTag', state.open.name, true); }
+      else if (kind === 'open' && !state.open) showOpen(blob);
     }
     if (n) { await drawSheet(); refreshShotsInfo(); }
     return n;
@@ -4474,7 +4566,7 @@ window.__F = (() => {
   const cost = k => k * unit();
   function ready() {
     const r = story(); if (!r) { say('iMsg', 'สร้างเรื่องจากหัวข้อบนสุดก่อน เว็บถึงจะรู้ว่าต้องวาดอะไร', 'err'); return null; }
-    if (scriptLines().length !== r.lines.length) { say('iMsg', `บทในข้อ 1 มี ${scriptLines().length} บรรทัด แต่เรื่องที่สร้างมี ${r.lines.length} บรรทัด กด "ใส่บทนี้ในข้อ 1" ก่อน ภาพจะได้ตรงประโยค`, 'err'); return null; }
+    if (scriptLines().length !== r.lines.length) { say('iMsg', `บทถูกแก้จนเหลือ ${scriptLines().length} บรรทัด แต่ภาพมี ${r.lines.length} บรรทัด ต้องเท่ากัน`, 'err'); return null; }
     if (window.renderingNow || G.busy || P.run) return null;
     try { pkey(); } catch (e) { say('iMsg', e.message, 'err'); return null; } return r;
   }
@@ -4540,9 +4632,9 @@ window.__F = (() => {
   });
 
   // ---- คลิปเปิด ----
-  paid($('oFirst'), () => (G.first ? 'วาดเฟรมแรกใหม่' : '1. วาดเฟรมแรก') + ` · ราว ${baht(cost(1))} บาท`,
-    () => { const r = ready(); if (!r) { say('oMsg', $('iMsg').textContent, 'err'); return ''; } if (!r.first) { say('oMsg', 'เรื่องนี้ไม่มีคำบรรยายเฟรมแรก', 'err'); return ''; } if (refMiss().length) { say('oMsg', 'ทำภาพอ้างอิงในข้อ 4 ให้ครบก่อน', 'err'); return ''; } return `กดอีกครั้งเพื่อยืนยัน ราว ${baht(cost(1))} บาท`; },
-    async () => { G.busy = true; G.stopped = false; paint(); say('oMsg', 'กำลังวาดเฟรมแรก'); try { G.first = await makeFirst(story()); keep('first', '1', G.first); say('oMsg', 'ได้เฟรมแรกแล้ว ถ้าชอบกดทำเป็นคลิป', 'good'); } catch (e) { say('oMsg', e.message, 'err'); } G.busy = false; paint(); });
+  paid($('oFirst'), () => 'วาดเฟรมแรกใหม่' + ` · ราว ${baht(cost(1))} บาท`,
+    () => { const r = ready(); if (!r) { say('oMsg', $('iMsg').textContent, 'err'); return ''; } if (!r.first) { say('oMsg', 'เรื่องนี้ไม่มีคำบรรยายเฟรมแรก', 'err'); return ''; } if (refMiss().length) { say('oMsg', 'กดปุ่มทำให้ครบด้านบนก่อน', 'err'); return ''; } return `กดอีกครั้งเพื่อยืนยัน ราว ${baht(cost(1))} บาท`; },
+    async () => { G.busy = true; G.stopped = false; paint(); say('oMsg', 'กำลังวาดเฟรมแรก'); try { G.first = await makeFirst(story()); keep('first', '1', G.first); say('oMsg', 'ได้เฟรมแรกแล้ว ถ้าชอบกดทำคลิปใหม่', 'good'); } catch (e) { say('oMsg', e.message, 'err'); } G.busy = false; paint(); });
   $('oFile').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { (await createImageBitmap(f)).close(); } catch (x) { say('oMsg', 'เปิดภาพนี้ไม่ได้ ลองไฟล์อื่น', 'err'); return; } G.first = f; keep('first', '1', f); say('oMsg', 'ใช้ภาพนี้เป็นเฟรมแรกแล้ว', 'good'); paint(); });
   function findVideo(j) {
     for (const s of j.steps || j.outputs || []) for (const c of s.content || [s]) if (c && c.type === 'video' && (c.data || c.uri)) return c;
@@ -4565,7 +4657,7 @@ window.__F = (() => {
       if (v.status === 'failed') { S.job = null; save(); const x = v.error || {}; throw new Error(/policy/i.test(x.code || '') ? 'Meta ไม่ยอมทำคลิปนี้ (ติดกฎเนื้อหา) ลองเปลี่ยนเฟรมแรก' : 'Meta ทำคลิปไม่สำเร็จ ' + (x.message || '').slice(0, 120)); }
       await pause(10);
     }
-    throw new Error('Meta ใช้เวลานานเกินไป เปิดหน้านี้ใหม่ทีหลัง เว็บจะไปเอาคลิปเดิมมาให้ ไม่ต้องจ่ายซ้ำ');
+    throw Object.assign(new Error('Meta ใช้เวลานานเกินไป กดทำต่อทีหลังได้ เว็บจะไปเอาคลิปเดิมมาให้ ไม่ต้องจ่ายซ้ำ'), { slow: true });
   }
   async function clipStart(r) {
       const p = fill(T().open, { act: r.open ? r.open.a : 'ตัวละครขยับเล็กน้อย กะพริบตา', env: r.open ? r.open.e : 'ลมพัดเบาๆ' });
@@ -4579,9 +4671,10 @@ window.__F = (() => {
     const v = findVideo(j); if (!v) throw new Error('Gemini ไม่ส่งคลิปกลับมา ลองใหม่ หรือแก้เฟรมแรก');
     return v.data ? new Blob([unb64(v.data)], { type: 'video/mp4' }) : new Blob([await fetchFile(v.uri)], { type: 'video/mp4' });
   }
-  paid($('oVid'), () => `2. ทำเป็นคลิป 6 วินาที · ราว ${baht(CLIP())} บาท`, () => { if (!ready()) { say('oMsg', $('iMsg').textContent, 'err'); return ''; } return `กดอีกครั้งเพื่อยืนยัน ราว ${baht(CLIP())} บาท`; },
+  paid($('oVid'), () => `ทำคลิปใหม่จากเฟรมนี้ · ราว ${baht(CLIP())} บาท`, () => { if (!ready()) { say('oMsg', $('iMsg').textContent, 'err'); return ''; } return `กดอีกครั้งเพื่อยืนยัน ราว ${baht(CLIP())} บาท`; },
     () => clipJob(() => makeClip(story())));
-  function setOpen(b) { state.open = new File([b], 'คลิปเปิด AI.mp4', { type: 'video/mp4' }); fileTag('openTag', state.open.name, true); keep('open', '1', b); $('oPlay').src = URL.createObjectURL(b); $('oPlay').hidden = false; }
+  function showOpen(b) { const still = /^image\//.test(b.type); state.open = new File([b], still ? 'ภาพนิ่งซูมช้าๆ.png' : 'คลิปเปิด AI.mp4', { type: b.type || 'video/mp4' }); fileTag('openTag', state.open.name, true); $('oPlay').hidden = still; if (!still) $('oPlay').src = URL.createObjectURL(b); }
+  function setOpen(b) { showOpen(b); keep('open', '1', b); }
   async function clipJob(fn) {
       G.busy = true; G.stopped = false; paint(); const t0 = Date.now(), tk = setInterval(() => say('oMsg', `กำลังทำคลิป ${Math.round((Date.now() - t0) / 1000)} วิ อย่าเพิ่งปิดหน้านี้`), 500); keepAwake(true);
       try { const b = await fn(); clearInterval(tk); setOpen(b); say('oMsg', 'ได้คลิปเปิดแล้ว ใส่ให้เรียบร้อย', 'good'); } catch (e) { clearInterval(tk); say('oMsg', e.message, 'err'); }
@@ -4610,7 +4703,7 @@ window.__F = (() => {
   $('vCheck').addEventListener('click', () => voiceCheck());
   async function voiceCheck() {
     window.__chk = null; const box = $('vChk'); box.replaceChildren(); const lines = scriptLines();
-    if (!lines.length || !state.voice) { box.appendChild(el('div', 'gwarn', lines.length ? 'ใส่เสียงพากย์ก่อน' : 'ใส่บทในข้อ 1 ก่อน')); return; }
+    if (!lines.length || !state.voice) { box.appendChild(el('div', 'gwarn', lines.length ? 'ใส่เสียงพากย์ก่อน' : 'ยังไม่มีบท')); return; }
     $('vCheck').disabled = true; box.appendChild(el('p', 'hint', 'กำลังฟังเสียงเทียบกับบท'));
     try {
       const au = await decodeVoice(state.voice); await nap(0); const al = bestAlign(lines, au, $('syncMode').value); box.replaceChildren();
@@ -4629,7 +4722,7 @@ window.__F = (() => {
   }
 
   // ---- ElevenLabs ----
-  const EL = 'https://api.elevenlabs.io/', esay = (t, c) => say('eMsg', t, c);
+  const EL = 'https://api.elevenlabs.io/', esay = (t, c) => { say('eMsg', t, c); say('eMsg2', t, c); };
   const ekey = () => { const k = $('eKey').value.trim(); if (!k) throw new Error('ใส่คีย์ ElevenLabs ก่อน'); S.eKey = k; save(); return k; };
   async function eErr(r) {
     const t = await r.text().catch(() => ''); let m = '', c = ''; try { const d = JSON.parse(t).detail; m = typeof d === 'string' ? d : d.message || ''; c = (d.status || '') + ' ' + (d.code || ''); } catch (e) {}
@@ -4647,13 +4740,13 @@ window.__F = (() => {
       for (let i = 0; i < 5; i++) { const r = await fetch(`${EL}v2/voices?page_size=100${tok ? '&next_page_token=' + encodeURIComponent(tok) : ''}`, { headers: { 'xi-api-key': k } }); if (!r.ok) throw await eErr(r); const j = await r.json(); (j.voices || []).forEach(v => L.push({ id: v.voice_id, name: v.name })); if (!j.has_more || !j.next_page_token) break; tok = j.next_page_token; }
       S.eList = L; save(); eFill(); save(); esay(`มี ${L.length} เสียง เลือกเสียงประจำเพจได้เลย`, 'good');
     } catch (e) { esay(e instanceof TypeError ? 'ต่อ ElevenLabs ไม่ได้ เช็กอินเทอร์เน็ต' : e.message, 'err'); }
-    $('eLoad').disabled = false;
+    $('eLoad').disabled = false; paintP();
   });
   paid($('eGo'), () => `พากย์ทั้งเรื่อง${chars() ? ` · ${chars().toLocaleString()} ตัวอักษร` : ''}`,
-    () => { try { ekey(); } catch (e) { esay(e.message, 'err'); return ''; } if (!scriptLines().length) { esay('ใส่บทในข้อ 1 ก่อน', 'err'); return ''; } if (!$('eVoice').value) { esay('โหลดรายชื่อเสียง แล้วเลือกเสียงก่อน', 'err'); return ''; } return 'กดอีกครั้งเพื่อยืนยัน ใช้เครดิต ElevenLabs'; },
-    () => elevenMake());
+    () => { try { ekey(); } catch (e) { esay(e.message, 'err'); return ''; } if (!scriptLines().length) { esay('ยังไม่มีบท', 'err'); return ''; } if (!$('eVoice').value) { esay('โหลดรายชื่อเสียง แล้วเลือกเสียงก่อน', 'err'); return ''; } return 'กดอีกครั้งเพื่อยืนยัน ใช้เครดิต ElevenLabs'; },
+    async () => { if (!(await elevenMake())) voiceCheck(); });
   async function elevenMake() {
-      if (window.renderingNow) return; $('eGo').disabled = true; esay('กำลังพากย์'); keepAwake(true);
+      if (window.renderingNow) return; let why = ''; $('eGo').disabled = true; esay('กำลังพากย์'); keepAwake(true);
       try {
         const lines = scriptLines(), max = S.eModel === 'eleven_v3' ? 4500 : 1e5, groups = [[]]; let n = 0;
         for (const l of lines) { if (n + l.length > max) { groups.push([]); n = 0; } groups[groups.length - 1].push(l); n += l.length + 2; }
@@ -4661,9 +4754,9 @@ window.__F = (() => {
         for (const g of groups) { const r = await fetch(`${EL}v1/text-to-speech/${encodeURIComponent($('eVoice').value)}?output_format=mp3_44100_128`, { method: 'POST', headers: { 'xi-api-key': ekey(), 'Content-Type': 'application/json' }, body: JSON.stringify({ text: g.join('\n\n'), model_id: S.eModel }) }); if (!r.ok) throw await eErr(r); bufs.push(await r.arrayBuffer()); }
         const name = `${($('outName').value.trim() || 'เสียงพากย์').replace(/[\\/:*"<>|?]/g, '')} - ${$('eVoice').selectedOptions[0].textContent}.mp3`, b = new Blob(bufs, { type: 'audio/mpeg' }), buf = await b.arrayBuffer();
         state.voice = new File([buf], name, { type: 'audio/mpeg' }); fileTag('voiceTag', name, true); JOBDB.set('tts', { buf, name }, 30000).catch(() => {});
-        const u = URL.createObjectURL(b); $('ePlay').src = u; $('eOut').hidden = false; $('eSave').href = u; $('eSave').download = name; esay('เสร็จแล้ว ใส่ในข้อ 2 ให้แล้ว ฟังก่อน แล้วกดเช็กเสียงกับบท', 'good');
-      } catch (e) { esay(e instanceof TypeError ? 'ต่อ ElevenLabs ไม่ได้ เช็กอินเทอร์เน็ต' : e.message, 'err'); }
-      keepAwake(false); $('eGo').disabled = false;
+        keep('voice', name, state.voice); paintP(); esay('พากย์เสร็จแล้ว กดฟังได้', 'good');
+      } catch (e) { why = e instanceof TypeError ? 'ต่อ ElevenLabs ไม่ได้ เช็กอินเทอร์เน็ต' : e.message; esay(why, 'err'); }
+      if (!P.run) keepAwake(false); $('eGo').disabled = false; return why;
   }
   $('eKey').value = S.eKey; $('eModel').value = S.eModel; eFill();
   $('eKey').addEventListener('change', e => { S.eKey = e.target.value.trim(); save(); });
@@ -4673,34 +4766,44 @@ window.__F = (() => {
   document.querySelectorAll('input[name=vsrc]').forEach(r => r.addEventListener('change', () => { S.vsrc = r.value; save(); src2(); paintP(); })); src2();
   $('script').addEventListener('input', () => { $('eGo')._reset(); paint(); });
 
-  // ---- ปุ่มเดียวครบชุด ----
-  const NAMES = [['story', 'เขียนบทกับซับอังกฤษ'], ['voice', 'เสียงพากย์'], ['ref', 'ภาพอ้างอิง'], ['open', 'เฟรมแรกกับคลิปเปิด'], ['shot', 'ภาพทุกช็อต'], ['chk', 'เช็กเสียงกับบท']];
+  // ---- กดครั้งเดียว ทำให้ครบ: บท > เสียง > ตัวละครกับฉาก > คลิปเปิด > ทุกช็อต ----
+  const NAMES = [['story', 'เขียนบทกับซับอังกฤษ'], ['voice', 'พากย์เสียง'], ['ref', 'วาดตัวละครกับฉาก'], ['open', 'วาดเฟรมแรก แล้วทำคลิปเปิด'], ['shot', 'วาดภาพทุกช็อต']];
   const setP = (k, s, t) => { P.st[k] = { s, t: t || '' }; paintP(); };
-  const voiceReady = () => (S.vsrc === 'eleven' ? !!($('eKey').value.trim() && $('eVoice').value) : !!($('vKey').value.trim() || window.__gen.getKey()));
-  const selfImg = () => window.__gen.imgMode() === 'self';
-  const total = () => (window.__gen.usesMeta() ? 0.06 : 0) + (selfImg() ? 0 : cost(window.__gen.len() + 5) + CLIP());
+  const hasKey = () => !!$('gMKey').value.trim(), voiceReady = () => !!($('eKey').value.trim() && $('eVoice').value);
+  const openOk = () => !!state.open && state.open !== G.prev.open, voiceOk = () => !!state.voice && state.voice !== G.prev.voice;
+  const isFull = () => scriptLines().length > 0 && voiceOk() && openOk() && !G.stale && !missing().length;
+  const newPick = () => { const k = window.__gen.picked(); return k && k.t !== S.made ? k : null; }; // เรื่องที่ติ๊กไว้แต่ยังไม่ได้ทำ
+  // ราคาของที่ยังขาด
+  const need = () => (G.stale && story() ? story().lines.length - openLines() : missing().length);
+  const left = () => { const r = story(); return !r ? 0 : cost(refMiss().length + (G.first || openOk() ? 0 : 1) + need()) + (openOk() || (S.job && S.job.sid === G.id) ? 0 : CLIP()); };
+  const total = () => 0.06 + cost(window.__gen.len() + 5) + CLIP();
+  function once(btn, label, fn) { btn._reset = () => { btn.textContent = label(); }; btn.addEventListener('click', fn); btn._reset(); }
   function paintP() {
-    if (!$('pGo') || !window.__gen || !$('pGo')._reset) return; const pk = window.__gen.picked(), r = story();
-    document.querySelectorAll('input[name=pimg]').forEach(x => { x.checked = x.value === window.__gen.imgMode(); x.disabled = P.run; });
-    $('pVoice').textContent = voiceReady() ? 'เสียงพากย์: ' + (S.vsrc === 'eleven' ? 'ElevenLabs · ' + ($('eVoice').selectedOptions[0] || {}).textContent : 'Gemini · ' + $('vVoice').value) : 'เสียงพากย์: ยังไม่ได้ตั้งในข้อ 2 จะข้ามไปก่อน แล้วค่อยใส่ไฟล์เสียงเองได้';
-    $('pBox').hidden = !(pk || r || P.run); $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = !pk; $('pGo').disabled = P.run || !pk; $('pStop').hidden = !P.run; const on = Object.keys(P.st).length > 0; $('pSteps').hidden = !on;
-    $('pSteps').replaceChildren(...(on ? NAMES.map(([k, n]) => { const x = P.st[k] || { s: 'wait', t: '' }, li = el('li', x.s), d = el('div', '', n); if (x.t) d.appendChild(el('span', '', x.t)); li.append(el('i', '', { ok: '✓', bad: '!', run: '…', skip: '–', wait: '·' }[x.s]), d); return li; }) : []));
-    const full = !!r && voiceOk() && openOk() && !G.stale && scriptLines().length > 0 && !missing().length; $('pClip').hidden = P.run || !full; $('pMore').hidden = P.run || !r || full || (selfImg() && voiceOk()); $('pMore').classList.toggle('gmain', !pk); paintBar();
+    if (!$('pGo')._reset || !window.__gen) return; const pk = newPick(), r = story(), full = isFull(), on = Object.keys(P.st).length > 0, okCfg = hasKey() && voiceReady();
+    $('cfgTag').textContent = okCfg ? `พร้อม · เสียง ${$('eVoice').selectedOptions[0].textContent}` : !hasKey() ? 'ยังไม่ได้ใส่คีย์ Meta' : 'ยังไม่ได้ตั้งเสียงพากย์'; $('cfgTag').className = 'tag ' + (okCfg ? 'ok' : 'bad');
+    const title = P.run && P.t ? P.t : pk && !P.run ? pk.t : r ? r.title : ''; $('wTitle').textContent = title; $('wTitle').hidden = !title; $('wNone').hidden = !!title;
+    const old = pk && !P.run && (state.shots.size || state.open || state.voice); $('pVoice').textContent = P.run ? 'อย่าปิดหน้านี้ ถ้าหลุดไป กลับมากดทำต่อได้ ของที่ได้แล้วไม่หายและไม่เสียเงินซ้ำ' : old ? 'ภาพ เสียง และคลิปเปิดของเรื่องเดิมจะถูกแทนที่' : full ? 'ครบทุกอย่างแล้ว' : 'กดครั้งเดียว เว็บทำเรียงให้เองจนครบ'; $('pVoice').hidden = !title;
+    $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = P.run || !pk; $('pMore').hidden = P.run || !!pk || !r || full; $('pMore').classList.add('gmain'); $('pStop').hidden = !P.run; ['gIdeas'].forEach(i => { if (P.run) $(i).disabled = true; });
+    $('pSteps').hidden = !on; $('pSteps').replaceChildren(...(on ? NAMES.map(([k, n]) => { const x = P.st[k] || { s: 'wait', t: '' }, li = el('li', x.s), d = el('div', '', n); if (x.t) d.appendChild(el('span', '', x.t)); li.append(el('i', '', { ok: '✓', bad: '!', run: '…', wait: '·' }[x.s]), d); return li; }) : []));
+    $('made').hidden = !r; if (!window.renderingNow) { $('go').disabled = !full || P.run; $('goHint').hidden = full && !P.run; }
+    const cap = r && window.__gen.compose(r).find(x => x.h === 'แคปชันโพสต์'); $('capBox').hidden = !cap; if (cap) $('capText').textContent = cap.t;
+    if (state.voice && $('ePlay')._f !== state.voice) { $('ePlay')._f = state.voice; const u = URL.createObjectURL(state.voice); $('ePlay').src = u; $('eSave').href = u; $('eSave').download = state.voice.name; } $('eOut').hidden = !state.voice;
+    paintBar();
   }
+  $('capCopy').addEventListener('click', () => window.__gen.copy($('capText').textContent, $('capCopy')));
+
   // ---- แถบบอกขั้นต่อไป ติดล่างจอ ซ่อนเองเมื่อปุ่มจริงอยู่ในจอแล้ว ----
   const bar = el('div', ''), barT = el('span', ''), barB = el('button', 'gmain'); bar.id = 'nextBar'; barB.type = 'button'; bar.hidden = true; bar.append(barT, barB); document.body.appendChild(bar); let aim = null, seenAim = false;
   const eye = new IntersectionObserver(l => { seenAim = l[l.length - 1].isIntersecting; bar.hidden = !aim || seenAim; }, { threshold: 0.9 });
   function next() {
-    if (!window.__gen || document.querySelector('input[name=gmode]:checked')?.value === 'copy' || window.renderingNow) return null; const pk = window.__gen.picked(), r = story(), on = i => $(i) && !$(i).hidden;
-    if (!window.__gen.textKey()) return [window.__gen.usesMeta() ? 'gMKey' : 'gKey', 'ใส่คีย์ก่อน', 'ไปที่ช่องคีย์'];
-    if (P.run) return ['pSteps', 'กำลังทำให้อยู่ อย่าปิดหน้านี้', 'ดูความคืบหน้า'];
+    if (!window.__gen || window.renderingNow || !$('result').hidden) return null; const on = i => !$(i).hidden;
+    if (!hasKey()) return ['gMKey', 'ใส่คีย์ Meta', 'ไปที่ตั้งค่า'];
+    if (!voiceReady()) return [$('eKey').value.trim() ? 'eLoad' : 'eKey', 'ตั้งเสียงพากย์', 'ไปที่ตั้งค่า'];
+    if (P.run) return ['pSteps', 'กำลังทำให้อยู่', 'ดูความคืบหน้า'];
     if ($('gIdeas').disabled) return null;
-    if (pk && pk.t !== S.made) return ['pGo', 'เลือกเรื่องแล้ว', 'ไปที่ปุ่มทำครบชุด'];
-    if (r && on('pClip')) return ['pClip', 'ครบทุกอย่างแล้ว', 'ไปที่ปุ่มสร้างคลิป'];
-    if (r && selfImg() && voiceOk() && !state.shots.size) return ['gMoreS', 'ก็อปพรอมต์ไปทำภาพในแอป Meta', 'ไปที่พรอมต์'];
-    if (r && selfImg() && voiceOk() && missing().length) return ['shotsTag', 'ใส่ภาพที่ยังขาด', 'ไปข้อ 4'];
-    if (r && selfImg() && voiceOk() && !openOk()) return ['openTag', 'ใส่คลิปเปิด', 'ไปข้อ 3'];
-    if (r && on('pMore')) return ['pMore', fresh() ? 'บทพร้อมแล้ว' : 'ยังขาดบางอย่าง', fresh() ? 'ไปที่ปุ่มทำครบชุด' : 'ไปที่ปุ่มทำต่อ'];
+    if (on('pGo')) return ['pGo', 'เลือกเรื่องแล้ว', 'ไปที่ปุ่มทำให้ครบ'];
+    if (isFull()) return ['go', 'ครบทุกอย่างแล้ว', 'ไปสร้างคลิป'];
+    if (on('pMore')) return ['pMore', 'เรื่องนี้ยังไม่ครบ', 'ไปที่ปุ่มทำต่อ'];
     if (document.querySelector('label.gidea')) return ['gPick', 'มี 3 เรื่องรออยู่', 'ไปติ๊กเลือกเรื่อง'];
     return ['gIdeas', 'เริ่มจากตรงนี้', 'ไปที่ปุ่มคิด 3 เรื่อง'];
   }
@@ -4708,64 +4811,70 @@ window.__F = (() => {
     const n = next(), e = n && $(n[0]); if (n && barB.textContent !== n[2]) barB.textContent = n[2]; if (n && barT.textContent !== 'ขั้นต่อไป: ' + n[1]) barT.textContent = 'ขั้นต่อไป: ' + n[1];
     if (e === aim) { bar.hidden = !aim || seenAim; return; } if (aim) eye.unobserve(aim); aim = e || null; seenAim = false; if (aim) eye.observe(aim); else bar.hidden = true;
   }
-  let sig = ''; setInterval(() => { const q = [!!state.open, !!state.voice, state.shots.size, scriptLines().length].join(); if (q !== sig) { sig = q; paintP(); } else paintBar(); }, 700); // คีย์ที่เพิ่งพิมพ์ หรืองานที่เพิ่งเขียนเสร็จ ให้แถบตามทัน
-  barB.addEventListener('click', () => { if (!aim) return; const e = aim; $('s0').open = true; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('aim'); setTimeout(() => e.classList.remove('aim'), 4000); if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); });
-  // เรียงเสียงก่อนภาพ: ถ้าเสียงมีปัญหาจะรู้ก่อนเสียค่าภาพ
+  let sig = ''; setInterval(() => { const q = [!!state.open, !!state.voice, state.shots.size, scriptLines().length, hasKey(), voiceReady(), window.renderingNow].join(); if (q !== sig) { sig = q; paintP(); } else paintBar(); }, 700);
+  function goTo(e) { const d = e.closest('details'); if (d) d.open = true; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('aim'); setTimeout(() => e.classList.remove('aim'), 4000); if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); }
+  barB.addEventListener('click', () => { if (aim) goTo(aim); });
+
+  // ---- ทำจริง ----
   async function runAll(pick) {
-    if (P.run || G.busy || window.renderingNow) return; P.run = true; P.stop = false; P.st = {}; NAMES.forEach(([k]) => { P.st[k] = { s: 'wait', t: '' }; }); say('pMsg', ''); keepAwake(true); let cur = 'story';
-    const go = (k, t) => { if (P.stop) throw Object.assign(new Error('หยุดแล้ว กดทำต่อเฉพาะที่ขาดได้'), { halt: true }); cur = k; setP(k, 'run', t); };
+    if (P.run || G.busy || window.renderingNow) return; P.run = true; P.stop = false; P.t = pick ? pick.t : ''; P.st = {}; NAMES.forEach(([k]) => { P.st[k] = { s: 'wait', t: '' }; }); say('pMsg', ''); keepAwake(true); let cur = 'story';
+    const go = (k, t) => { if (P.stop) throw new Error('หยุดแล้ว กดทำต่อได้'); cur = k; setP(k, 'run', t); };
+    const dropOpen = () => { state.open = null; fileTag('openTag', 'ยังไม่ได้เลือก', false); $('oPlay').hidden = true; }, dropVoice = () => { state.voice = null; fileTag('voiceTag', 'ยังไม่ได้เลือก', false); $('vChk').replaceChildren(); };
+    // ทำซ้ำเฉพาะที่ขาด รอบสุดท้ายใช้คำสั่งง่ายสุด
+    const rounds = async (k, miss, make, put, label, max) => {
+      for (let i = 0; i < max && miss().length; i++) {
+        const all = miss(); go(k, `เหลือ ${all.length} ภาพ`); const w = await work(all, x => make(x, i === 2), async (x, b) => { await put(x, b); setP(k, 'run', `เหลือ ${miss().length} ภาพ`); }, label);
+        if (w.stop) throw w.stop; if (P.stop) throw new Error('หยุดแล้ว กดทำต่อได้'); if (!w.done && w.bad.length > 3) throw new Error(w.bad[0][1]); // พลาดทุกภาพ แปลว่าไม่ใช่ปัญหาของภาพ
+        P.why = w.bad.length ? w.bad[0][1] : '';
+      }
+      return miss();
+    };
     try {
       if (pick) {
-        go('story'); S.made = pick.t; save(); state.shots.clear(); state.open = null; state.voice = null; fileTag('openTag', 'ยังไม่ได้เลือก', false); fileTag('voiceTag', 'ยังไม่ได้เลือก', false); $('oPlay').hidden = true; $('vChk').replaceChildren(); await drawSheet(); refreshShotsInfo();
-        await window.__gen.writeStory(pick, t => setP('story', 'run', t)); await onStory.last;
+        go('story', 'กำลังวางเรื่อง'); state.shots.clear(); G.stale = false; dropOpen(); dropVoice(); await drawSheet(); refreshShotsInfo();
+        await window.__gen.writeStory(pick, t => setP('story', 'run', t)); S.made = pick.t; save(); await onStory.last;
+      } else { // ทำต่อจากเรื่องที่มีอยู่ ล้างเฉพาะของเรื่องเก่า
+        if (G.stale) { state.shots.clear(); G.stale = false; await drawSheet(); refreshShotsInfo(); } if (state.open && !openOk()) dropOpen(); if (state.voice && !voiceOk()) dropVoice();
       }
-      if (!pick) { // ทำต่อจากบทที่มีอยู่ ล้างเฉพาะของที่เป็นของเรื่องเก่า
-        if (G.stale) { state.shots.clear(); G.stale = false; await drawSheet(); refreshShotsInfo(); }
-        if (state.open && !openOk()) { state.open = null; fileTag('openTag', 'ยังไม่ได้เลือก', false); $('oPlay').hidden = true; }
-        if (state.voice && !voiceOk()) { state.voice = null; fileTag('voiceTag', 'ยังไม่ได้เลือก', false); $('vChk').replaceChildren(); }
+      const r = story(); if (!r) throw new Error('ยังไม่มีเรื่อง'); const sl = scriptLines(); if (sl.length !== r.lines.length || sl.filter((x, i) => x !== r.lines[i]).length > sl.length / 2) window.__gen.useScript(r); // แก้บางบรรทัดได้ แต่บทคนละเรื่องต้องเปลี่ยนให้ตรงภาพ
+      setP('story', 'ok', `${r.lines.length} บรรทัด`);
+      // เสียงมาก่อนภาพ ถ้าเสียงมีปัญหาจะรู้ก่อนเสียค่าภาพ
+      if (!state.voice) { go('voice', 'กำลังพากย์'); const m = await elevenMake(); if (!state.voice) throw new Error(m || 'พากย์ไม่สำเร็จ'); }
+      go('voice', 'กำลังเช็กกับบท'); const c = await voiceCheck(); setP('voice', 'ok', c ? `ยาว ${fmtTime(c.total)} นาที` + (c.warn.length ? ` · ควรฟังประโยคที่ ${c.warn.slice(0, 6).join(', ')}` : '') : 'ได้เสียงแล้ว แต่จับจังหวะกับบทไม่ได้ ลองกดพากย์ใหม่ในหัวข้อบทกับเสียง');
+      const rm = await rounds('ref', refMiss, x => makeRef(x), (it, b) => { G.refs.set(it.n, b); keep('ref', it.n, b); }, 'ภาพอ้างอิง', 3);
+      if (rm.length) throw new Error(`วาดไม่สำเร็จ: ${rm.map(x => x.n).join(', ')} (${P.why})`);
+      setP('ref', 'ok', `${refItems(r).length} ภาพ`);
+      // เฟรมแรก แล้วสั่งคลิปทิ้งไว้ ระหว่างรอวาดช็อตอื่นต่อ
+      let job = null, clipWhy = '';
+      if (!openOk()) {
+        go('open', 'กำลังวาดเฟรมแรก'); G.busy = true; G.stopped = false;
+        try {
+          for (let i = 0; i < 3 && !G.first; i++) try { G.first = await makeFirst(r, i === 2); keep('first', '1', G.first); } catch (e) { if (e.final || i === 2) throw e; }
+          paint(); setP('open', 'run', 'Meta กำลังทำคลิป ระหว่างนี้วาดภาพต่อ');
+          for (let i = 0; i < 2 && !job; i++) try { job = S.job && S.job.sid === G.id ? S.job.id : await clipStart(r); } catch (e) { if (e.final) throw e; clipWhy = e.message; }
+        } finally { G.busy = false; } paint();
+      } else setP('open', 'ok');
+      const sm = await rounds('shot', missing, (n, easy) => makeShot(r, n, easy), putShot, 'ภาพ', 3);
+      setP('shot', sm.length ? 'bad' : 'ok', sm.length ? `ขาดช็อต ${sm.join(', ')} (${P.why}) แตะช่องว่างเพื่อแก้ หรือกดทำต่อ` : `${r.lines.length - openLines()} ภาพ`);
+      if (!openOk()) {
+        go('open', 'รอคลิปจาก Meta'); G.busy = true; G.stopped = false; const t0 = Date.now(), tk = setInterval(() => setP('open', 'run', `รอคลิปจาก Meta ${Math.round((Date.now() - t0) / 1000)} วิ`), 1000);
+        try { for (let i = 0; i < 2 && !openOk(); i++) try { if (!job) job = await clipStart(r); setOpen(await metaWait(job)); } catch (e) { if (e.final || e.slow) throw e; job = null; clipWhy = e.message; } } finally { clearInterval(tk); G.busy = false; }
+        if (openOk()) setP('open', 'ok', 'ได้คลิป 6 วินาที'); else { setOpen(G.first); setP('open', 'ok', `Meta ทำคลิปไม่ได้ (${clipWhy}) ใช้ภาพเฟรมแรกซูมช้าๆ แทน ลองทำใหม่ได้ในหัวข้อคลิปเปิด`); }
       }
-      const r = story(); if (!r) throw Object.assign(new Error('ยังไม่มีเรื่อง'), { halt: true }); const sl = scriptLines(); if (sl.length !== r.lines.length || sl.filter((x, i) => x !== r.lines[i]).length > sl.length / 2) window.__gen.useScript(r); // แก้บางบรรทัดได้ แต่บทคนละเรื่องต้องเปลี่ยนให้ตรงภาพ
-      setP('story', 'ok', `${r.title} · ${r.lines.length} บรรทัด`);
-      if (state.voice) setP('voice', 'ok', state.voice.name);
-      else if (!voiceReady()) setP('voice', 'skip', 'ยังไม่ได้ตั้งเสียง ใส่ไฟล์เสียงเองในข้อ 2 ได้');
-      else { go('voice', 'กำลังพากย์'); if (S.vsrc === 'eleven') await elevenMake(); else await window.__voiceRun(true); if (state.voice) { keep('voice', state.voice.name, state.voice); setP('voice', 'ok', state.voice.name); } else setP('voice', 'bad', $(S.vsrc === 'eleven' ? 'eMsg' : 'vMsg').textContent || 'พากย์ไม่สำเร็จ'); }
-      if (state.voice) { go('chk'); const c = await voiceCheck(); setP('chk', c && !c.warn.length ? 'ok' : 'bad', c ? `ยาว ${fmtTime(c.total)} นาที` + (c.warn.length ? ` · น่าสงสัย ${c.warn.length} ประโยค ฟังได้ในข้อ 2` : '') : $('vChk').textContent); } else setP('chk', 'skip', 'รอเสียงก่อน');
-      if (selfImg()) { ['ref', 'open', 'shot'].forEach(k => setP(k, 'skip', { ref: 'ทำเองในแอป Meta AI พรอมต์อยู่ด้านล่าง', open: 'ทำเสร็จแล้วใส่ในข้อ 3', shot: `ทำเสร็จแล้วลาก zip ใส่ข้อ 4 (ช็อต 2 ถึง ${r.lines.length})` }[k])); }
-      else {
-        const twiceWork = async (k, miss, make, put, label) => { for (let i = 0; i < 2 && miss().length; i++) { go(k, `เหลือ ${miss().length} ภาพ`); const w = await work(miss(), make, async (x, b) => { await put(x, b); setP(k, 'run', `เหลือ ${miss().length} ภาพ`); }, label); if (w.stop) throw w.stop; } return miss(); };
-        const rm = await twiceWork('ref', refMiss, makeRef, (it, b) => { G.refs.set(it.n, b); keep('ref', it.n, b); }, 'ภาพอ้างอิง');
-        if (rm.length) { setP('ref', 'bad', 'ขาด ' + rm.map(x => x.n).join(', ')); throw Object.assign(new Error('ภาพอ้างอิงยังไม่ครบ กดทำต่อ หรือใส่ภาพเองในข้อ 4'), { halt: true }); }
-        setP('ref', 'ok', `${refItems(r).length} ภาพ`); let job = null;
-        if (!state.open) { go('open', 'กำลังวาดเฟรมแรก'); G.busy = true; G.stopped = false; try { if (!G.first) { G.first = await makeFirst(r); keep('first', '1', G.first); } if (isMeta()) { job = S.job && S.job.sid === G.id ? S.job.id : await clipStart(r); setP('open', 'run', 'Meta กำลังทำคลิป ระหว่างนี้วาดภาพต่อ'); } } catch (e) { if (e.final) throw e; setP('open', 'bad', e.message); } finally { G.busy = false; } paint(); }
-        const wasOpen = P.st.open, sm = await twiceWork('shot', missing, n => makeShot(r, n), putShot, 'ภาพ');
-        setP('shot', sm.length ? 'bad' : 'ok', sm.length ? `ขาดช็อต ${sm.join(', ')} แตะช่องว่างในข้อ 4 เพื่อแก้` : `${r.lines.length - openLines()} ภาพ`);
-        if (state.open) setP('open', 'ok', state.open.name);
-        else if (G.first && wasOpen.s !== 'bad') { go('open', 'รอคลิปจาก AI'); G.busy = true; G.stopped = false; try { setOpen(job ? await metaWait(job) : await makeClip(r)); setP('open', 'ok', state.open.name); } catch (e) { if (e.final) throw e; setP('open', 'bad', e.message); } finally { G.busy = false; } }
-      }
-    } catch (e) { setP(cur, 'bad', e.message); say('pMsg', e.message, 'err'); P.run = false; keepAwake(false); paint(); return; }
-    P.run = false; keepAwake(false); paint();
-    if (!$('pClip').hidden) say('pMsg', 'ครบทุกอย่างแล้ว เลื่อนดูภาพในข้อ 4 ก่อนก็ได้ หรือกดสร้างคลิปเลย', 'good'); else say('pMsg', selfImg() ? 'บทพร้อมแล้ว เหลือเอาภาพกับคลิปเปิดจากแอปมาใส่' : 'ยังขาดบางอย่าง ดูรายการด้านบน');
+    } catch (e) { setP(cur, 'bad', e.message); say('pMsg', e.message, 'err'); P.run = false; $('gIdeas').disabled = false; keepAwake(false); paint(); return; }
+    P.run = false; $('gIdeas').disabled = false; keepAwake(false); paint();
+    if (isFull()) { say('pMsg', 'ครบทุกอย่างแล้ว กดสร้างคลิปได้เลย', 'good'); goTo($('go')); } else say('pMsg', 'ยังขาดบางอย่าง ดูรายการด้านล่าง แล้วกดทำต่อ', 'err');
   }
-  paid($('pGo'), () => `ทำเรื่องนี้ครบชุด · ราว ${baht(total())} บาท`, () => {
-    if (!window.__gen.picked()) { say('pMsg', 'ติ๊กเลือกเรื่องก่อน', 'err'); return ''; } if (G.busy || window.renderingNow) return '';
-    if (!window.__gen.textKey()) { say('pMsg', 'ใส่คีย์ก่อน', 'err'); return ''; } if (!selfImg()) try { pkey(); } catch (e) { say('pMsg', e.message, 'err'); return ''; }
-    const old = state.shots.size || state.open || state.voice; say('pMsg', old ? 'ภาพ เสียง และคลิปเปิดของเรื่องเก่าในหน้านี้จะถูกล้าง โหลดเก็บไว้ก่อนได้ที่ข้อ 4' : ''); return `กดอีกครั้งเพื่อยืนยัน ราว ${baht(total())} บาท`;
-  }, () => runAll(window.__gen.picked()));
-  // เงินที่ต้องจ่ายเพิ่มสำหรับของที่ยังขาด
-  const openOk = () => !!state.open && state.open !== G.prev.open, voiceOk = () => !!state.voice && state.voice !== G.prev.voice;
-  const need = () => (G.stale && story() ? story().lines.length - openLines() : missing().length);
-  const older = () => G.stale || (state.open && !openOk()) || (state.voice && !voiceOk());
-  const left = () => { const r = story(); return !r || selfImg() ? 0 : cost(refMiss().length + (G.first || openOk() ? 0 : 1) + need()) + (openOk() || (S.job && S.job.sid === G.id) ? 0 : CLIP()); };
-  const fresh = () => (G.stale || !state.shots.size) && !openOk() && !G.refs.size;
-  const leftTxt = () => { const c = left(); return c > 0 ? ` · ราว ${baht(c)} บาท` : ''; };
-  paid($('pMore'), () => (story() && fresh() ? 'ทำบทนี้ต่อให้ครบชุด' : 'ทำต่อเฉพาะที่ขาด') + (story() ? leftTxt() : ''), () => {
-    if (G.busy || P.run || window.renderingNow) return ''; if (!selfImg() && left() > 0) try { pkey(); } catch (e) { say('pMsg', e.message, 'err'); return ''; }
-    say('pMsg', older() ? 'ภาพ เสียง และคลิปเปิดของเรื่องเก่าในหน้านี้จะถูกล้าง โหลดเก็บไว้ก่อนได้ที่ข้อ 4' : '');
-    return left() > 0 || older() ? `กดอีกครั้งเพื่อยืนยัน ราว ${baht(left())} บาท` : true;
-  }, () => runAll(null));
+  function start(pick) {
+    if (P.run || G.busy || window.renderingNow || $('gIdeas').disabled) return;
+    if (!hasKey()) { say('pMsg', 'ใส่คีย์ Meta ในตั้งค่าก่อน', 'err'); return goTo($('gMKey')); }
+    if (!voiceReady()) { say('pMsg', 'ตั้งเสียงพากย์ในตั้งค่าก่อน', 'err'); return goTo($('eKey').value.trim() ? $('eLoad') : $('eKey')); }
+    setMKey($('gMKey').value.trim()); $('cfg').open = false; runAll(pick);
+  }
+  once($('pGo'), () => `ทำเรื่องนี้ให้ครบ · ราว ${baht(total())} บาท`, () => start(newPick()));
+  once($('pMore'), () => 'ทำเรื่องนี้ต่อให้ครบ' + (left() > 0 ? ` · ราว ${baht(left())} บาท` : ''), () => start(null));
   $('pStop').addEventListener('click', () => { P.stop = true; G.stopped = true; G.ctls.forEach(c => c.abort()); $('gStop').click(); say('pMsg', 'กำลังหยุด'); });
-  $('pClip').addEventListener('click', () => { $('s7').scrollIntoView({ behavior: 'smooth' }); $('go').click(); });
-  document.querySelectorAll('input[name=pimg]').forEach(x => x.addEventListener('change', () => { window.__gen.imgMode(x.value); paintP(); }));
+  if (!hasKey() || !voiceReady()) $('cfg').open = true;
 
   // ---- เรื่องเปลี่ยน ----
   function onStory() { return (onStory.last = onStory2()); }
@@ -4774,10 +4883,10 @@ window.__F = (() => {
     G.id = id; G.refs = new Map(); G.first = null; $('oPlay').hidden = true; say('oMsg', ''); say('iMsg', '');
     if (!P.run) { P.st = {}; say('pMsg', ''); }
     G.stale = state.shots.size > 0; G.prev = { open: state.open, voice: state.voice }; // ของเรื่องก่อนหน้า ห้ามเอามาปนกับเรื่องใหม่
+    if (!scriptLines().length) window.__gen.useScript(r); // เปิดหน้าใหม่: เอาบทกับซับกลับมาคู่กับภาพ
     const n = await restore(id); if (G.id !== id) return;
-    if ((n || G.refs.size) && !scriptLines().length) window.__gen.useScript(r); // เปิดหน้าใหม่: เอาบทกับซับกลับมาคู่กับภาพ
     if (n) say('iMsg', `เอาภาพที่วาดไว้กลับมาให้แล้ว ${n} ภาพ`, 'good'); paint();
-    if (S.job && S.job.sid === id && !state.open && !G.busy && $('mKey').value.trim()) clipJob(() => metaWait(S.job.id));
+    if (S.job && S.job.sid === id && !state.open && !G.busy && !P.run && $('mKey').value.trim()) clipJob(() => metaWait(S.job.id));
   }
   window.__ai = { onStory, G, paint, missing, metaErr, setMKey: k => setMKey(k) };
   ['voiceFile', 'openFile'].forEach(i => $(i).addEventListener('change', () => setTimeout(paintP, 0)));
