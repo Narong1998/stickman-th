@@ -155,6 +155,8 @@
   .gmore { margin-top:12px; } #s0 .gmore > summary { list-style:disclosure-closed inside; font-weight:600; } #s0 .gmore[open] > summary { list-style:disclosure-open inside; } #pBox { margin-top:14px; border-top:1px solid var(--line); padding-top:4px; }
   #pSteps { list-style:none; padding:0 !important; margin:14px 0 0 !important; } #pSteps li { display:grid; grid-template-columns:26px 1fr; gap:8px; padding:7px 0; font-size:15px; border-bottom:1px solid #e9edf4; } #pSteps li i { font-style:normal; font-weight:700; text-align:center; color:var(--mut); } #pSteps li span { display:block; font-size:13px; color:var(--mut); }
   #pSteps li.ok i { color:var(--ok); } #pSteps li.bad i, #pSteps li.bad span { color:var(--bad); } #pSteps li.run i { color:var(--blue); } #pSteps li.run { font-weight:600; } #pSteps li.run span { font-weight:400; }
+  body.free .onlyauto, body.free .redo, body.free #sdRe, body.free #sdHow, body.free #sdEdit, body:not(.free) .onlyfree, body:not(.free) #sdCopy, body:not(.free) #sdAttach { display:none !important; }
+  .fr { display:grid; grid-template-columns:34px 1fr auto; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); } .fr i { font-style:normal; font-weight:700; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; background:#e8f1fe; color:var(--blue); } .fr.ok i { background:#e6f4ea; color:var(--ok); } .fr b { display:block; line-height:1.4; } .fr span { font-size:14px; color:var(--mut); } #freeBox { margin-top:14px; border-radius:12px; } #freeBox.hot { background:#eef5ff; outline:2px dashed var(--blue); outline-offset:6px; } @media (max-width:560px) { .fr { grid-template-columns:34px 1fr; } .fr > .gmain, .fr > button { grid-column:2; justify-self:start; } }
   #cfg [hidden], #w2 [hidden], #s7 [hidden], #old[hidden] { display:none !important; }
   #cfg > summary { list-style:none; color:var(--ink); } #cfg > summary::-webkit-details-marker { display:none; } #cfg > summary h2 { margin:0; }
   #cfg > summary h2::after { content:'แก้'; margin-left:auto; font-size:14px; font-weight:600; color:var(--blue); } #cfg[open] > summary h2::after { content:'ปิด'; }
@@ -170,7 +172,7 @@
   .tw { position:relative; } .tw .th { width:100%; display:block; } .redo { position:absolute; right:4px; bottom:4px; width:34px; height:34px; padding:0; border-radius:50%; border:none; justify-content:center; background:rgba(255,255,255,.94); color:var(--blue); font-size:19px; font-weight:700; box-shadow:0 1px 5px rgba(0,0,0,.35); } .redo:hover { background:var(--blue); color:#fff; } .tw.ing::after { content:'กำลังวาด'; position:absolute; inset:0; display:grid; place-items:center; background:rgba(255,255,255,.78); color:var(--blue); font-size:13px; font-weight:700; border-radius:6px; } .tw.ing .redo { display:none; } .tw.new .th { outline:3px solid var(--ok); outline-offset:-3px; }
   .splay { width:44px; height:44px; padding:0; border-radius:50%; justify-content:center; background:var(--blue); color:#fff; border:none; font-size:15px; } .splay:hover { background:#1466d6; } .sdel { width:34px; height:34px; padding:0; justify-content:center; background:none; border:none; color:var(--mut); font-size:20px; }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; } @media (max-width:560px) { .two { grid-template-columns:1fr; } }
-  #wTitle { display:block; font-size:18px; line-height:1.4; margin-top:4px; }
+  #wTitle { display:block; font-size:18px; line-height:1.4; margin-top:16px; }
   #pGo, #pMore, #gIdeas { font-size:17px; padding:12px 22px; }
   #made { margin-top:16px; border-top:1px solid var(--line); padding-top:14px; } .mh { display:flex; align-items:center; gap:10px; }
   #made #sheet { grid-template-columns:repeat(auto-fill, minmax(84px, 1fr)); max-height:none; }
@@ -204,8 +206,11 @@
   <details class="card" id="cfg">
     <summary><h2>ตั้งค่า <span id="cfgTag" class="tag bad">ยังไม่ครบ</span></h2></summary>
     <p class="hint">ใส่ครั้งเดียว เว็บจำไว้ในเครื่องนี้ อย่าส่งคีย์ให้ใครหรือแคปหน้าจอ</p>
-    <label class="f">คีย์ Meta (เขียนเรื่อง วาดภาพ ทำคลิปเปิด)<input id="gMKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
-    <p class="hint" style="margin:6px 0 0"><a href="https://dev.meta.ai" target="_blank" rel="noopener">สร้างคีย์ที่ dev.meta.ai</a> และใส่วิธีจ่ายเงินที่นั่นก่อน <button id="mKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p>
+    <div class="f">ใครเขียนบท<div class="seg"><label><input type="radio" name="gwr" value="gemini"> Gemini (ฟรี)</label><label><input type="radio" name="gwr" value="meta"> Meta (ราว 1-2 บาทต่อเรื่อง)</label></div></div>
+    <div id="cG"><label class="f">คีย์ Gemini (ฟรี)<input id="gKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
+    <p class="hint" style="margin:6px 0 0"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">กดตรงนี้เพื่อสร้างคีย์ฟรี</a> แล้วก็อปมาวาง ไม่ต้องใส่บัตร · แบบฟรี Google อาจเอาข้อความไปพัฒนาระบบ <button id="gKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p></div>
+    <div id="cM"><label class="f">คีย์ Meta (เสียเงินตามที่ใช้)<input id="gMKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
+    <p class="hint" style="margin:6px 0 0"><a href="https://dev.meta.ai" target="_blank" rel="noopener">สร้างคีย์ที่ dev.meta.ai</a> ตัดเงินจากบัตรที่ผูกไว้ที่นั่น ไม่ใช่แพ็กในแอป Meta AI <button id="mKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p></div>
     <label class="f">คีย์ ElevenLabs (เสียงพากย์)<input id="eKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
     <p class="hint" style="margin:6px 0 0">สร้างใน ElevenLabs เมนู Developers แท็บ API Keys เปิดสิทธิ์ Text to Speech กับ Voices <button id="eKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p>
     <div class="row" style="margin-top:10px"><button id="eLoad" type="button">โหลดรายชื่อเสียง</button></div>
@@ -227,17 +232,25 @@
   </section>
 
   <section class="card" id="w2">
-    <h2><span class="n">2</span> ให้ Meta ทำให้ครบ</h2>
+    <h2><span class="n">2</span> ทำให้ครบ</h2>
+    <div class="f2">วิธีทำภาพ<div class="seg"><label><input type="radio" name="pfree" value="1"> ฟรี · ทำภาพในแอป Meta AI</label><label><input type="radio" name="pfree" value="0"> อัตโนมัติ · เว็บวาดให้ เสียเงิน</label></div></div>
     <p id="wNone" class="hint">ติ๊กเลือกเรื่องในขั้นที่ 1 ก่อน</p>
     <b id="wTitle" hidden></b>
     <p class="hint" id="pVoice" style="margin:10px 0 0"></p>
     <div class="row" style="margin-top:12px"><button id="pGo" class="gmain" type="button"></button><button id="pMore" type="button" hidden>ทำต่อเฉพาะที่ขาด</button><button id="pStop" type="button" hidden>หยุด</button></div>
     <div id="pMsg" class="gmsg" role="status"></div>
     <ol id="pSteps" hidden></ol>
+    <div id="freeBox" hidden>
+      <div class="fr"><i>1</i><div><b id="fT1"></b><span>ก็อปไปวางใน <a href="https://www.meta.ai/" target="_blank" rel="noopener">Meta AI</a> แล้วเซฟภาพไว้</span></div><button id="fC1" class="gmain" type="button">ก็อปคำสั่งที่ 1</button></div>
+      <div class="fr"><i>2</i><div><b id="fT2"></b><span id="fA2"></span></div><button id="fC2" class="gmain" type="button">ก็อปคำสั่งที่ 2</button></div>
+      <div class="fr"><i>3</i><div><b>ลากไฟล์มาวางตรงนี้</b><span>zip หรือภาพจากข้อ 2 เว็บเรียงให้เอง</span></div><label class="btn gmain">เลือกไฟล์<input id="fFile" type="file" multiple accept=".zip,image/*,video/mp4,video/quicktime"></label></div>
+      <details class="mk"><summary>อยากให้ภาพแรกขยับ (ไม่ทำก็ได้)</summary><p class="hint">ไม่ทำ เว็บจะซูมภาพที่ 1 ช้าๆ ให้แทน ถ้าอยากได้ ให้แนบภาพที่ 1 แล้ววางคำสั่งนี้ใน Meta AI ได้คลิปแล้วลากมาวางช่องเดียวกัน</p><div class="row"><button id="fC3" type="button">ก็อปคำสั่งคลิปเปิด</button></div></details>
+    </div>
     <div id="made" hidden>
       <div class="mh"><b>ภาพทุกช็อต</b> <span id="shotsTag" class="tag bad">ยังไม่มีภาพ</span></div>
       <div id="sheet"></div>
-      <p class="hint" style="margin-top:8px">ภาพไหนเพี้ยนหรือไม่เข้าพวก กด ↻ วาดใหม่ได้ทันที ภาพละราว 0.4 บาท กดหลายภาพพร้อมกันได้ แตะที่ภาพเพื่อดูใหญ่ พิมพ์บอกจุดที่อยากแก้ หรือเอาภาพเดิมกลับ</p>
+      <p class="hint onlyfree" style="margin-top:8px">ภาพไหนเพี้ยน แตะภาพนั้น กดก็อปพรอมต์ไปทำใหม่ใน Meta AI แล้วกดเปลี่ยนภาพ</p>
+      <p class="hint onlyauto" style="margin-top:8px">ภาพไหนเพี้ยนหรือไม่เข้าพวก กด ↻ วาดใหม่ได้ทันที ภาพละราว 0.4 บาท กดหลายภาพพร้อมกันได้ แตะที่ภาพเพื่อดูใหญ่ พิมพ์บอกจุดที่อยากแก้ หรือเอาภาพเดิมกลับ</p>
       <p id="shotMsg" class="hint"></p>
       <div id="iNote" class="gmsg" role="status"></div>
       <details class="mk"><summary>บทกับเสียง</summary>
@@ -250,10 +263,10 @@
       </details>
       <details class="mk" id="mkOpen"><summary>คลิปเปิด</summary>
         <div class="ov"><img id="oImg" alt="เฟรมแรก" hidden><video id="oPlay" controls playsinline muted hidden></video></div>
-        <div class="row" style="margin-top:10px"><button id="oFirst" class="gmain" type="button"></button><button id="oVid" class="gmain" type="button" hidden></button></div>
+        <div class="row onlyauto" style="margin-top:10px"><button id="oFirst" class="gmain" type="button"></button><button id="oVid" class="gmain" type="button" hidden></button></div>
         <div id="oMsg" class="gmsg" role="status"></div>
       </details>
-      <details class="mk"><summary>ภาพอ้างอิงตัวละครกับฉาก</summary>
+      <details class="mk onlyauto"><summary>ภาพอ้างอิงตัวละครกับฉาก</summary>
         <div id="iRefs"></div>
         <div id="iMsg" class="gmsg" role="status"></div>
       </details>
@@ -381,11 +394,11 @@
         <p class="hint" style="margin:8px 0 0">ถ้าคำตอบมาไม่ครบ พิมพ์ในแชทนั้นว่า "ต่อ" แล้วก็อปมาวางต่อท้ายได้</p>
       </div>
       <div class="gpanel" id="gAuto">
-        <div class="f" style="margin-top:0">ให้ใครเขียน<div class="seg"><label><input type="radio" name="gwr" value="meta"> Meta (คีย์เดียวทำได้ทั้งบท ภาพ คลิปเปิด)</label><label><input type="radio" name="gwr" value="gemini"> Gemini (มีโควตาฟรี)</label></div></div>
+        
         <div id="gwMeta"><label class="f">คีย์ Meta (ใส่ครั้งเดียว ใช้กับข้อ 3 และ 4 ด้วย)</label>
           <p class="hint" style="margin:6px 0 10px"><a href="https://dev.meta.ai" target="_blank" rel="noopener">สร้างคีย์ที่ dev.meta.ai</a> และใส่วิธีจ่ายเงินที่นั่นก่อน เขียนเรื่องครั้งละราว 2 บาท คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใครหรือแคปหน้าจอ</p></div>
-        <div id="gwGem"><label class="f">คีย์ Gemini (ใส่ครั้งเดียว)<input id="gKey" type="password" autocomplete="off" placeholder="วางคีย์ตรงนี้"></label>
-        <p class="hint" style="margin:6px 0 10px"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">กดตรงนี้เพื่อสร้างคีย์ฟรี</a> แล้วก็อปมาวาง คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใครหรือแคปหน้าจอ · แบบฟรี Google อาจเอาข้อความไปพัฒนาระบบ <button id="gKeyDel" type="button" style="font-size:13px;padding:3px 10px">ลบคีย์</button></p></div>
+        <div id="gwGem"><label class="f">คีย์ Gemini (ใส่ครั้งเดียว)</label>
+        <p class="hint" style="margin:6px 0 10px"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">กดตรงนี้เพื่อสร้างคีย์ฟรี</a> แล้วก็อปมาวาง คีย์เก็บในเครื่องนี้เท่านั้น อย่าส่งให้ใครหรือแคปหน้าจอ · แบบฟรี Google อาจเอาข้อความไปพัฒนาระบบ </p></div>
         <div class="row"><button id="gGo" type="button">เขียนบทให้เลย ไม่ต้องเลือก</button></div>
         
         <div id="pBox" hidden>
@@ -514,7 +527,7 @@
     <div class="sdb">
       <div class="sdv"><button id="sdPrev" type="button" aria-label="ภาพก่อนหน้า">‹</button><div><img id="sdImg" alt=""><div id="sdEmpty">ยังไม่มีภาพ</div></div><button id="sdNext" type="button" aria-label="ภาพถัดไป">›</button></div>
       <p id="sdLine"></p>
-      <div class="row"><button id="sdRe" class="gmain" type="button"></button><button id="sdBack" type="button" hidden>เอาภาพเดิมกลับ</button><label class="btn" id="sdPick">ใส่ภาพเอง<input id="sdFile" type="file" accept="image/*"></label><button id="sdCopy" type="button" hidden>ก็อป</button><button id="sdDel" type="button">ลบภาพ</button></div>
+      <div class="row"><button id="sdRe" class="gmain" type="button"></button><button id="sdBack" type="button" hidden>เอาภาพเดิมกลับ</button><label class="btn" id="sdPick">ใส่ภาพเอง<input id="sdFile" type="file" accept="image/*"></label><button id="sdCopy" class="gmain" type="button" hidden>ก็อปพรอมต์ภาพนี้</button><button id="sdDel" type="button">ลบภาพ</button></div>
       <textarea id="sdHow" placeholder="อยากแก้อะไร เช่น เอาคนข้างหลังออก หรือ เปลี่ยนเสื้อลุงเป็นสีฟ้า"></textarea>
       <div class="row"><button id="sdEdit" type="button"></button></div>
       <p id="sdAttach"></p><p id="sdMsg" role="status"></p>
@@ -2531,7 +2544,7 @@ async function addImageFiles(files) {
   if (skipped.length) log(`ข้ามไฟล์ที่ไม่มีเลขช็อต: ${skipped.join(', ')}`, 'warn');
   if (unnamed.length) {
     // iPhone เลือกจากคลังรูปภาพจะเปลี่ยนชื่อไฟล์ เลยเรียงตามลำดับที่เลือกแทน
-    let n = openLines() + 1;
+    let n = window.__from1 && window.__from1(unnamed.length) ? 1 : openLines() + 1;
     for (const f of unnamed) { while (state.shots.has(n)) n++; state.shots.set(n, f); added++; n++; }
     log(`มี ${unnamed.length} ภาพที่ชื่อไฟล์ไม่มีเลขช็อต เรียงให้ตามลำดับที่เลือกแล้ว กรุณาตรวจภาพรวมให้ตรงบท`);
   }
@@ -2571,6 +2584,7 @@ async function thumbOf(blob) {
 function sheetNums() {
   const n = scriptLines().length, set = new Set(state.shots.keys());
   if (state.shots.size) for (let i = openLines() + 1; i <= n; i++) set.add(i);
+  if (window.__need1 && window.__need1()) set.add(1);
   return [...set].sort((a, b) => a - b);
 }
 async function drawSheet() {
@@ -3973,7 +3987,7 @@ window.__F = (() => {
   }
   function showWr() { $('gwMeta').hidden = S.wr !== 'meta'; $('gwGem').hidden = S.wr !== 'gemini'; document.querySelectorAll('input[name=gwr]').forEach(r => { r.checked = r.value === S.wr; }); }
   function showStyle() { const v = isClay() ? 'clay' : '2d'; document.querySelectorAll('input[name=gstyle]').forEach(r => { r.checked = r.value === v; }); }
-  S.mode = 'auto'; S.wr = 'meta'; S.img = 'web';
+  S.mode = 'auto'; S.img = 'web'; if (!S.v3) { S.v3 = 1; S.wr = 'gemini'; } // เน้นฟรีเป็นค่าเริ่มต้น
   function showMode() { $('gAuto').hidden = S.mode !== 'auto'; $('gCopy').hidden = S.mode !== 'copy'; }
 
   // ---- ประกอบคำสั่ง ----
@@ -4266,11 +4280,11 @@ window.__F = (() => {
   if (/FBAN|FBAV|FB_IAB|Messenger|Line\//i.test(navigator.userAgent)) $('inApp').hidden = false;
   // พรอมต์เฉพาะช็อตเดียว ใช้ได้เมื่อบทในข้อ 1 ตรงกับเรื่องที่สร้างในเว็บ
   function shotPrompt(n, line) {
-    const s = story && F && story.shots[n]; if (!s || !line || clean(line) !== story.lines[n - 1]) return null;
+    const s = story && F && (n === 1 ? story.first : story.shots[n]); if (!s || !line) return null;
     const none = /^ไม่มีคน/.test(s.who);
     return { attach: attach(story, s), text: fill(none ? noOne(s) : tpl().first, { who: tagWho(s.who, story.chars), desc: s.d }) };
   }
-  window.__gen = { pack: () => ({ raw: S.raw, rawLen: S.rawLen, page: S.page, style: isClay() ? 'clay' : '2d' }), clear: () => { S.raw = ''; S.ideas = []; S.pickI = -1; S.idea = ''; story = null; $('gIdea').value = ''; $('gPaste').value = ''; $('gOut').innerHTML = ''; save(); cards(); msg(''); }, load: e => { if (F.pages[e.page]) { S.page = e.page; document.querySelectorAll('input[name=gpage]').forEach(r => { r.checked = r.value === S.page; }); $('gHero').value = S.hero[S.page] || F.pages[S.page].hero; } S.style[S.page] = e.style; showStyle(); S.raw = e.raw; S.rawLen = e.rawLen; $('gPaste').value = e.raw; const r = parse(e.raw); useScript(r); show(r, false); save(); }, noOne, picked: () => S.ideas[S.pickI] || null, writeStory, needs, imgMode: v => { if (v) { S.img = v; save(); const d = document.querySelector('.gmore'); if (d) d.open = v === 'self'; } return S.img || 'web'; }, usesMeta: () => S.wr === 'meta', textKey: () => (S.wr === 'meta' ? $('gMKey') : $('gKey')).value.trim(), len: () => +$('gLen').value, story: () => (F ? story : null), useScript, tpl, tagWho, fill, parse, compose, check, buildPrompt, shotPrompt, copy, getKey: () => S.key, setKey: k => { S.key = k; $('gKey').value = k; save(); } };
+  window.__gen = { tagWho, attach, wr: () => S.wr, pack: () => ({ raw: S.raw, rawLen: S.rawLen, page: S.page, style: isClay() ? 'clay' : '2d' }), clear: () => { S.raw = ''; S.ideas = []; S.pickI = -1; S.idea = ''; story = null; $('gIdea').value = ''; $('gPaste').value = ''; $('gOut').innerHTML = ''; save(); cards(); msg(''); }, load: e => { if (F.pages[e.page]) { S.page = e.page; document.querySelectorAll('input[name=gpage]').forEach(r => { r.checked = r.value === S.page; }); $('gHero').value = S.hero[S.page] || F.pages[S.page].hero; } S.style[S.page] = e.style; showStyle(); S.raw = e.raw; S.rawLen = e.rawLen; $('gPaste').value = e.raw; const r = parse(e.raw); useScript(r); show(r, false); save(); }, noOne, picked: () => S.ideas[S.pickI] || null, writeStory, needs, imgMode: v => { if (v) { S.img = v; save(); const d = document.querySelector('.gmore'); if (d) d.open = v === 'self'; } return S.img || 'web'; }, usesMeta: () => S.wr === 'meta', textKey: () => (S.wr === 'meta' ? $('gMKey') : $('gKey')).value.trim(), len: () => +$('gLen').value, story: () => (F ? story : null), useScript, tpl, tagWho, fill, parse, compose, check, buildPrompt, shotPrompt, copy, getKey: () => S.key, setKey: k => { S.key = k; $('gKey').value = k; save(); } };
 })();
 </script>
 <script>// ---------- พากย์ในเว็บ (Gemini TTS) + โคลนเสียงตัวเอง ----------
@@ -4454,6 +4468,7 @@ window.__F = (() => {
   const PRICE = { '1K': 0.04, '2K': 0.057 }, isMeta = () => S.prov === 'meta', unit = () => (isMeta() ? 0.0107 : PRICE[S.size]), CLIP = () => (isMeta() ? 0.514 : 0.43) /* Meta รวม VAT 7% */, MURL = 'https://api.meta.ai/v1/', POOL = window.__aiPool || 8, WAIT = window.__aiWait || 150000;
   let S = { prov: 'meta', mKey: '', job: null, size: '1K', eVoice: '', eModel: 'eleven_v4', eKey: '', eList: [], vsrc: 'eleven' };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
+  if (S.free === undefined) S.free = true; // เน้นฟรี: ทำภาพในแอป เว็บเขียนบท พากย์ และตัดให้
   S.prov = 'meta'; S.vsrc = 'eleven'; S.eModel = 'eleven_v4'; // หน้าใหม่ใช้ Meta กับ ElevenLabs ทางเดียว
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
   const P = { run: false, stop: false, st: {} };
@@ -4632,7 +4647,7 @@ window.__F = (() => {
       const b = await JOBDB.get(kk(id, k), 20000).catch(() => null); if (G.id !== id) return n; if (!b) continue;
       const blob = new Blob([b.buf], { type: b.type }), [kind, ...rest] = k.split(':'), name = rest.join(':');
       if (kind === 'ref') G.refs.set(name, blob); else if (kind === 'first') G.first = blob;
-      else if (kind === 'shot' && !state.shots.has(+name)) { state.shots.set(+name, blob); n++; }
+      else if (kind === 'shot' && !state.shots.has(+name)) { state.shots.set(+name, blob); kept.add(blob); if (+name === 1) G.o1 = blob; n++; }
       else if (kind === 'voice' && !state.voice) { state.voice = new File([blob], name, { type: b.type }); fileTag('voiceTag', name, true); }
       else if (kind === 'open' && !state.open) showOpen(blob);
       else if (kind === 'clip' && !e.old) showClip(new File([blob], e.clip || 'คลิป.mp4', { type: 'video/mp4' }));
@@ -4667,7 +4682,7 @@ window.__F = (() => {
   }
   // ล้างหน้างาน คีย์ เสียง เพจ สไตล์ และคลังเพลงยังอยู่
   function clearAll() {
-    prev.clear(); fresh2.clear(); say('iNote', ''); G.id = ''; G.refs = new Map(); G.first = null; G.stale = false; G.prev = {}; P.st = {}; P.t = ''; S.made = ''; save();
+    prev.clear(); fresh2.clear(); G.c1 = G.c2 = false; G.o1 = null; say('iNote', ''); G.id = ''; G.refs = new Map(); G.first = null; G.stale = false; G.prev = {}; P.st = {}; P.t = ''; S.made = ''; save();
     state.shots.clear(); state.open = state.voice = state.file = null; if (state.result) URL.revokeObjectURL(state.result); state.result = null; window.__done = null;
     fileTag('voiceTag', 'ยังไม่ได้เลือก', false); fileTag('openTag', 'ยังไม่ได้เลือก', false); ['preview', 'oPlay', 'ePlay'].forEach(i => { $(i).removeAttribute('src'); $(i).load(); }); $('ePlay')._f = null; $('oPlay').hidden = true;
     $('result').hidden = true; $('log').innerHTML = ''; progress(0, ''); $('vChk').replaceChildren(); ['script', 'subEn', 'subTh'].forEach(i => { $(i).value = ''; $(i).dispatchEvent(new Event('input')); }); $('outName').value = ''; ['pMsg', 'iMsg', 'oMsg', 'eMsg2'].forEach(i => say(i, ''));
@@ -4902,27 +4917,59 @@ window.__F = (() => {
   // ---- กดครั้งเดียว ทำให้ครบ: บท > เสียง > ตัวละครกับฉาก > คลิปเปิด > ทุกช็อต ----
   const NAMES = [['story', 'เขียนบทกับซับอังกฤษ'], ['voice', 'พากย์เสียง'], ['ref', 'วาดตัวละครกับฉาก'], ['open', 'วาดเฟรมแรก แล้วทำคลิปเปิด'], ['shot', 'วาดภาพทุกช็อต']];
   const setP = (k, s, t) => { P.st[k] = { s, t: t || '' }; paintP(); };
-  const hasKey = () => !!$('gMKey').value.trim(), voiceReady = () => !!($('eKey').value.trim() && $('eVoice').value);
+  const writer = () => window.__gen.wr(), needKey = () => (writer() === 'gemini' && !$('gKey').value.trim() ? 'gKey' : (writer() === 'meta' || !S.free) && !$('gMKey').value.trim() ? 'gMKey' : ''), hasKey = () => !needKey(), voiceReady = () => !!($('eKey').value.trim() && $('eVoice').value);
   const openOk = () => !!state.open && state.open !== G.prev.open, voiceOk = () => !!state.voice && state.voice !== G.prev.voice;
   const isFull = () => scriptLines().length > 0 && voiceOk() && openOk() && !G.stale && !missing().length;
   const newPick = () => { const k = window.__gen.picked(); return k && k.t !== S.made ? k : null; }; // เรื่องที่ติ๊กไว้แต่ยังไม่ได้ทำ
   // ราคาของที่ยังขาด
   const need = () => (G.stale && story() ? story().lines.length - openLines() : missing().length);
   const left = () => { const r = story(); return !r ? 0 : cost(refMiss().length + (G.first || openOk() ? 0 : 1) + need()) + (openOk() || (S.job && S.job.sid === G.id) ? 0 : CLIP()); };
-  const total = () => 0.06 + cost(window.__gen.len() + 5) + CLIP();
+  const wCost = () => (writer() === 'meta' ? 0.06 : 0);
+  const total = () => wCost() + cost(window.__gen.len() + 5) + CLIP();
   function once(btn, label, fn) { btn._reset = () => { btn.textContent = label(); }; btn.addEventListener('click', fn); btn._reset(); }
   function paintP() {
     if (!$('pGo')._reset || !window.__gen) return; const pk = newPick(), r = story(), full = isFull(), on = Object.keys(P.st).length > 0, okCfg = hasKey() && voiceReady();
-    $('cfgTag').textContent = okCfg ? `พร้อม · เสียง ${$('eVoice').selectedOptions[0].textContent}` : !hasKey() ? 'ยังไม่ได้ใส่คีย์ Meta' : 'ยังไม่ได้ตั้งเสียงพากย์'; $('cfgTag').className = 'tag ' + (okCfg ? 'ok' : 'bad');
+    $('cfgTag').textContent = okCfg ? `พร้อม · เสียง ${$('eVoice').selectedOptions[0].textContent}` : !hasKey() ? 'ยังไม่ได้ใส่คีย์ ' + (needKey() === 'gKey' ? 'Gemini' : 'Meta') : 'ยังไม่ได้ตั้งเสียงพากย์'; $('cfgTag').className = 'tag ' + (okCfg ? 'ok' : 'bad');
     const title = P.run && P.t ? P.t : pk && !P.run ? pk.t : r ? r.title : ''; $('wTitle').textContent = title; $('wTitle').hidden = !title; $('wNone').hidden = !!title;
-    const old = pk && !P.run && (state.shots.size || state.open || state.voice); $('pVoice').textContent = P.run ? 'อย่าปิดหน้านี้ ถ้าหลุดไป กลับมากดทำต่อได้ ของที่ได้แล้วไม่หายและไม่เสียเงินซ้ำ' : old ? 'ภาพ เสียง และคลิปเปิดของเรื่องเดิมจะถูกแทนที่' : full ? 'ครบทุกอย่างแล้ว' : 'กดครั้งเดียว เว็บทำเรียงให้เองจนครบ'; $('pVoice').hidden = !title;
-    $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = P.run || !pk; $('pMore').hidden = P.run || !!pk || !r || full; $('pMore').classList.add('gmain'); $('pStop').hidden = !P.run; ['gIdeas'].forEach(i => { if (P.run) $(i).disabled = true; });
-    $('pSteps').hidden = !on; $('pSteps').replaceChildren(...(on ? NAMES.map(([k, n]) => { const x = P.st[k] || { s: 'wait', t: '' }, li = el('li', x.s), d = el('div', '', n); if (x.t) d.appendChild(el('span', '', x.t)); li.append(el('i', '', { ok: '✓', bad: '!', run: '…', wait: '·' }[x.s]), d); return li; }) : []));
-    $('made').hidden = !r; if (!window.renderingNow) { $('go').disabled = !full || P.run || ing.size > 0; $('goHint').hidden = full && !P.run && !ing.size; $('goHint').textContent = ing.size ? 'รอภาพที่กำลังวาดใหม่ให้เสร็จก่อน' : 'ทำขั้นที่ 2 ให้ครบก่อน ปุ่มนี้จะกดได้เอง'; }
+    const old = pk && !P.run && (state.shots.size || state.open || state.voice); $('pVoice').textContent = P.run ? 'อย่าปิดหน้านี้ ถ้าหลุดไป กลับมากดทำต่อได้ ของที่ได้แล้วไม่หายและไม่เสียเงินซ้ำ' : old ? 'ภาพ เสียง และคลิปเปิดของเรื่องเดิมจะถูกแทนที่' : full ? 'ครบทุกอย่างแล้ว' : S.free ? 'เสียแค่เครดิตเสียง ElevenLabs ภาพทำในแอป Meta AI ด้วยโควตาของคุณ' : 'กดครั้งเดียว เว็บทำเรียงให้เองจนครบ เสียเงินจากคีย์ Meta'; $('pVoice').hidden = !title;
+    $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = P.run || !pk; $('pMore').hidden = P.run || !!pk || !r || full || (S.free && voiceOk()); $('pMore').classList.add('gmain'); $('pStop').hidden = !P.run; ['gIdeas'].forEach(i => { if (P.run) $(i).disabled = true; });
+    $('pSteps').hidden = !on; $('pSteps').replaceChildren(...(on ? NAMES.filter(x => !S.free || P.st[x[0]]).map(([k, n]) => { const x = P.st[k] || { s: 'wait', t: '' }, li = el('li', x.s), d = el('div', '', n); if (x.t) d.appendChild(el('span', '', x.t)); li.append(el('i', '', { ok: '✓', bad: '!', run: '…', wait: '·' }[x.s]), d); return li; }) : []));
+    document.body.classList.toggle('free', !!S.free); document.querySelectorAll('input[name=pfree]').forEach(x => { x.checked = (x.value === '1') === !!S.free; x.disabled = P.run; }); $('cG').hidden = writer() !== 'gemini'; $('cM').hidden = writer() !== 'meta' && !!S.free; paintFree(r); $('made').hidden = !r || (S.free && !state.shots.size && !voiceOk()); if (!window.renderingNow) { $('go').disabled = !full || P.run || ing.size > 0; $('goHint').hidden = full && !P.run && !ing.size; $('goHint').textContent = ing.size ? 'รอภาพที่กำลังวาดใหม่ให้เสร็จก่อน' : 'ทำขั้นที่ 2 ให้ครบก่อน ปุ่มนี้จะกดได้เอง'; }
     const cap = r && window.__gen.compose(r).find(x => x.h === 'แคปชันโพสต์'); $('capBox').hidden = !cap; if (cap) $('capText').textContent = cap.t;
     if (state.voice && $('ePlay')._f !== state.voice) { $('ePlay')._f = state.voice; const u = URL.createObjectURL(state.voice); $('ePlay').src = u; $('eSave').href = u; $('eSave').download = state.voice.name; } $('eOut').hidden = !state.voice;
     paintBar();
   }
+  // ---- โหมดฟรี: ก็อปคำสั่งไปทำในแอป แล้วลากไฟล์กลับมา ----
+  const okShots = () => state.shots.size > 0 && !missing().length && !G.stale;
+  function paintFree(r) {
+    const on = S.free && r && !P.run && (voiceOk() || state.shots.size); $('freeBox').hidden = !on; if (!on) return; const k = refItems(r).length, n = r.lines.length;
+    $('fT1').textContent = `ทำภาพตัวละครกับฉาก ${k} ภาพ`; $('fT2').textContent = `ทำภาพทั้งเรื่อง ${n} ภาพ`; $('fA2').textContent = `แนบ ${k} ภาพจากข้อ 1 วางคำสั่งนี้ แล้วโหลดทั้งหมดเป็น zip`; const F3 = document.querySelectorAll('.fr'); F3.forEach((x, i) => x.classList.toggle('ok', i === 0 ? !!G.c1 || okShots() : i === 1 ? !!G.c2 || okShots() : okShots() && openOk()));
+  }
+  // รวมภาพอ้างอิงเป็นคำสั่งเดียว บอกสไตล์ครั้งเดียว
+  function refText(r) {
+    const L = t => t.split('\n'), c = L(T().char), one = it => (it.kind === 'char' ? fill(c[2], { desc: `${it.c.d} ใส่ ${it.c.tag}` }) : it.kind === 'prop' ? fill(L(T().prop)[1], { desc: `${it.c.n} ${it.c.d}` }) : fill(L(T().scene)[1], { desc: it.c.d })), I = refItems(r);
+    return [`สร้างภาพแยกกัน ${I.length} ภาพ ทีละภาพ แนวตั้ง 9:16 ห้ามรวมหลายอย่างในภาพเดียว`, 'สไตล์ทุกภาพ: ' + c[0], 'ตัวละครทุกตัว: ' + c[1].replace(/^ตัวละคร\s*/, ''), '', ...I.map((it, i) => `ภาพ ${i + 1} ${it.n}: ${one(it)}`), '', c[3]].join('\n');
+  }
+  // ภาพที่ 1 รวมมาด้วย จะได้ไม่ต้องทำแยก
+  function shotText(r) {
+    const n = r.lines.length, f = r.first || { who: r.chars[0].n, sc: '', d: 'ยืนหันหน้าเข้ากล้อง' }, t = window.__gen.compose(r).find(x => /^ภาพช็อต/.test(x.h)).t, one = `ช็อต 1: ${window.__gen.tagWho(f.who, r.chars)}${f.sc ? ' | ฉาก' + f.sc.replace(/^ฉาก/, '') : ''} | ${f.d}`;
+    return t.replace(/ช็อต 2 ถึง \d+ รวม \d+ ภาพ/, `ช็อต 1 ถึง ${n} รวม ${n} ภาพ`).replace(/\nช็อต 2:/, `\n${one}\nช็อต 2:`);
+  }
+  $('fC1').addEventListener('click', () => { const r = story(); if (r) { window.__gen.copy(refText(r), $('fC1')); G.c1 = true; setTimeout(paintP, 1800); } });
+  $('fC2').addEventListener('click', () => { const r = story(); if (r) { window.__gen.copy(shotText(r), $('fC2')); G.c2 = true; setTimeout(paintP, 1800); } });
+  $('fC3').addEventListener('click', () => { const r = story(); if (r) window.__gen.copy(fill(T().open, { act: r.open ? r.open.a : 'ตัวละครกะพริบตา', env: r.open ? r.open.e : 'ลมพัดเบาๆ' }), $('fC3')); });
+  window.__need1 = () => S.free && state.shots.size > 0 && !openOk(); window.__from1 = c => S.free && c >= scriptLines().length && !state.shots.has(1); const kept = new WeakSet();
+  // ภาพที่ 1 เป็นภาพเปิด ถ้าไม่มีคลิปเปิดใส่มา
+  function syncOpen() { const b = state.shots.get(1); if (!S.free || !b || G.stale || (openOk() && !/^image/.test(state.open.type)) || G.o1 === b) return; G.o1 = b; const im = /^image\//.test(b.type) ? b : new Blob([b], { type: 'image/png' }); setOpen(im); }
+  async function takeFiles(files) {
+    if (window.renderingNow || P.run || !story()) return say('pMsg', story() ? 'กำลังทำงานอยู่ รอให้เสร็จก่อน' : 'เลือกเรื่องก่อน', 'err'); files = [...files]; if (!files.length) return; say('pMsg', 'กำลังอ่านไฟล์');
+    if (G.stale) { state.shots.clear(); G.stale = false; } const isV = f => /^video\//.test(f.type) || /\.(mp4|mov|webm)$/i.test(f.name), v = files.find(isV), im = files.filter(f => !isV(f)); if (im.length) await addImageFiles(im); if (v) setOpen(new Blob([await v.arrayBuffer()], { type: v.type || 'video/mp4' }));
+    syncOpen(); for (const [n, b] of state.shots) if (!kept.has(b)) { kept.add(b); keep('shot', n, b); } await drawSheet(); refreshShotsInfo(); paint(); const m = missing(), lack = [...(openOk() ? [] : [1]), ...m];
+    if (isFull()) { say('pMsg', 'ครบแล้ว ดูภาพให้ตรงกับบท แล้วกดสร้างคลิปได้เลย', 'good'); } else say('pMsg', lack.length ? `ยังขาดภาพที่ ${lack.join(', ')} ลากมาเพิ่มได้ หรือแตะช่องว่างเพื่อใส่ทีละภาพ` : 'ยังไม่มีเสียงพากย์', 'err');
+  }
+  $('fFile').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; takeFiles(f); });
+  ['dragover', 'dragleave', 'drop'].forEach(k => $('freeBox').addEventListener(k, e => { e.preventDefault(); $('freeBox').classList.toggle('hot', k === 'dragover'); if (k === 'drop') takeFiles(e.dataTransfer.files); }));
+  document.querySelectorAll('input[name=pfree]').forEach(x => x.addEventListener('change', () => { S.free = x.value === '1'; save(); paint(); drawSheet(); }));
   $('capCopy').addEventListener('click', () => window.__gen.copy($('capText').textContent, $('capCopy')));
 
   // ---- แถบบอกขั้นต่อไป ติดล่างจอ ซ่อนเองเมื่อปุ่มจริงอยู่ในจอแล้ว ----
@@ -4930,21 +4977,25 @@ window.__F = (() => {
   const eye = new IntersectionObserver(l => { seenAim = l[l.length - 1].isIntersecting; bar.hidden = !aim || seenAim; }, { threshold: 0.9 });
   function next() {
     if (!window.__gen || window.renderingNow || !$('result').hidden) return null; const on = i => !$(i).hidden;
-    if (!hasKey()) return ['gMKey', 'ใส่คีย์ Meta', 'ไปที่ตั้งค่า'];
+    if (!hasKey()) return [needKey(), 'ใส่คีย์ ' + (needKey() === 'gKey' ? 'Gemini (ฟรี)' : 'Meta'), 'ไปที่ตั้งค่า'];
     if (!voiceReady()) return [$('eKey').value.trim() ? 'eLoad' : 'eKey', 'ตั้งเสียงพากย์', 'ไปที่ตั้งค่า'];
     if (P.run) return ['pSteps', 'กำลังทำให้อยู่', 'ดูความคืบหน้า'];
     if ($('gIdeas').disabled) return null;
-    if (on('pGo')) return ['pGo', 'เลือกเรื่องแล้ว', 'ไปที่ปุ่มทำให้ครบ'];
+    if (on('pGo')) return ['pGo', 'เลือกเรื่องแล้ว', 'ไปที่ปุ่มทำต่อ'];
     if (isFull()) return ['go', 'ครบทุกอย่างแล้ว', 'ไปสร้างคลิป'];
+    if (on('freeBox')) return okShots() ? ['sheet', 'ดูว่าขาดภาพไหน', 'ไปที่ภาพ'] : G.c2 ? ['fFile', 'ได้ภาพแล้วลากมาวาง', 'ไปที่ช่องใส่ไฟล์'] : G.c1 ? ['fC2', 'ทำภาพทั้งเรื่องในแอป', 'ไปที่คำสั่งที่ 2'] : ['fC1', 'ทำภาพในแอป Meta AI', 'ไปที่คำสั่งที่ 1'];
     if (on('pMore')) return ['pMore', 'เรื่องนี้ยังไม่ครบ', 'ไปที่ปุ่มทำต่อ'];
     if (document.querySelector('label.gidea')) return ['gPick', 'มี 3 เรื่องรออยู่', 'ไปติ๊กเลือกเรื่อง'];
     return ['gIdeas', 'เริ่มจากตรงนี้', 'ไปที่ปุ่มคิด 3 เรื่อง'];
   }
   function paintBar() {
     const n = next(), e = n && $(n[0]); if (n && barB.textContent !== n[2]) barB.textContent = n[2]; if (n && barT.textContent !== 'ขั้นต่อไป: ' + n[1]) barT.textContent = 'ขั้นต่อไป: ' + n[1];
+    if (e && e.id === 'fFile') { const l = e.closest('label'); l.id = 'fFileL'; return aimAt(l); } aimAt(e);
+  }
+  function aimAt(e) {
     if (e === aim) { bar.hidden = !aim || seenAim; return; } if (aim) eye.unobserve(aim); aim = e || null; seenAim = false; if (aim) eye.observe(aim); else bar.hidden = true;
   }
-  let sig = ''; setInterval(() => { const q = [!!state.open, !!state.voice, state.shots.size, scriptLines().length, hasKey(), voiceReady(), window.renderingNow].join(); if (q !== sig) { sig = q; paintP(); } else paintBar(); }, 700);
+  let sig = ''; setInterval(() => { const q = [!!state.open, !!state.voice, state.shots.size, scriptLines().length, hasKey(), voiceReady(), window.renderingNow, writer(), !!$('gKey').value].join(); syncOpen(); if (q !== sig) { sig = q; paintP(); } else paintBar(); }, 700);
   function goTo(e) { const d = e.closest('details'); if (d) d.open = true; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('aim'); setTimeout(() => e.classList.remove('aim'), 4000); if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); }
   barB.addEventListener('click', () => { if (aim) goTo(aim); });
 
@@ -4958,7 +5009,7 @@ window.__F = (() => {
     pre.firstP = pre.refsP.then(async () => { if (P.stop || refs.size < refItems(r0).length) return; try { const b = await makeFirst(r0, false, refs); if (pre.key === key) pre.first = b; } catch (e) {} });
   }
   async function runAll(pick) {
-    if (P.run || G.busy || window.renderingNow) return; P.run = true; P.stop = false; G.stopped = false; G.cap = 0; pre.key = ''; P.t = pick ? pick.t : ''; P.st = {}; NAMES.forEach(([k]) => { P.st[k] = { s: 'wait', t: '' }; }); say('pMsg', ''); keepAwake(true);
+    if (P.run || G.busy || window.renderingNow) return; P.run = true; P.stop = false; G.stopped = false; G.cap = 0; pre.key = ''; P.t = pick ? pick.t : ''; P.st = {}; NAMES.forEach(([k]) => { if (!S.free || k === 'story' || k === 'voice') P.st[k] = { s: 'wait', t: '' }; }); G.c1 = G.c2 = false; say('pMsg', ''); keepAwake(true);
     const t0 = Date.now(), errs = [], tasks = [], halt = () => { if (P.stop) throw new Error('หยุดแล้ว กดทำต่อได้'); }, go = (k, t) => { halt(); setP(k, 'run', t); };
     const task = (k, f) => { const p = f().catch(e => { errs.push(e); setP(k, 'bad', e.message); }); tasks.push(p); return p; };
     const dropOpen = () => { state.open = null; fileTag('openTag', 'ยังไม่ได้เลือก', false); $('oPlay').hidden = true; }, dropVoice = () => { state.voice = null; fileTag('voiceTag', 'ยังไม่ได้เลือก', false); $('vChk').replaceChildren(); };
@@ -4991,7 +5042,7 @@ window.__F = (() => {
     await task('story', async () => {
       if (pick) {
         go('story', 'กำลังวางเรื่อง'); state.shots.clear(); G.stale = false; dropOpen(); dropVoice(); await drawSheet(); refreshShotsInfo();
-        await window.__gen.writeStory(pick, t => setP('story', 'run', t), early); S.made = pick.t; save(); await onStory.last;
+        await window.__gen.writeStory(pick, t => setP('story', 'run', t), S.free ? null : early); S.made = pick.t; save(); await onStory.last;
       } else { // ทำต่อจากเรื่องที่มีอยู่ ล้างเฉพาะของเรื่องเก่า
         if (G.stale) { state.shots.clear(); G.stale = false; await drawSheet(); refreshShotsInfo(); } if (state.open && !openOk()) dropOpen(); if (state.voice && !voiceOk()) dropVoice();
       }
@@ -5001,24 +5052,25 @@ window.__F = (() => {
     const r = !errs.length && story();
     if (r) {
       task('voice', doVoice);
-      await task('ref', async () => {
+      if (!S.free) await task('ref', async () => {
         if (pre.key && pre.key === headKey(r)) { go('ref', P.st.ref.t); await pre.refsP; for (const [n, b] of pre.refs) if (!G.refs.has(n)) addRef(n, b); paint(); }
         const rm = await rounds('ref', refMiss, x => makeRef(x), (it, b) => addRef(it.n, b), 'ภาพอ้างอิง', 3); if (rm.length) throw new Error(`วาดไม่สำเร็จ: ${rm.map(x => x.n).join(', ')} (${P.why})`);
         setP('ref', 'ok', `${refItems(r).length} ภาพ`);
       });
-      if (!refMiss().length && !P.stop) { task('open', () => doOpen(r)); task('shot', () => doShots(r)); }
+      if (!S.free && !refMiss().length && !P.stop) { task('open', () => doOpen(r)); task('shot', () => doShots(r)); }
     }
     await Promise.all(tasks); P.run = false; $('gIdeas').disabled = false; keepAwake(false); paint(); const sec = Math.round((Date.now() - t0) / 1000);
-    if (isFull()) { say('pMsg', `ครบทุกอย่างแล้ว ใช้เวลา ${sec >= 60 ? Math.floor(sec / 60) + ' นาที ' : ''}${sec % 60} วิ เลือกซับแล้วกดสร้างคลิปได้เลย`, 'good'); goTo($('go')); } else say('pMsg', P.stop ? 'หยุดแล้ว กดทำต่อได้' : (errs[0] && errs[0].message) || 'ยังขาดบางอย่าง ดูรายการด้านล่าง แล้วกดทำต่อ', 'err');
+    if (S.free && voiceOk() && !P.stop && !isFull()) { say('pMsg', 'บทกับเสียงเสร็จแล้ว ทำภาพต่อ 3 ข้อด้านล่าง', 'good'); goTo($('fC1')); }
+    else if (isFull()) { say('pMsg', `ครบทุกอย่างแล้ว ใช้เวลา ${sec >= 60 ? Math.floor(sec / 60) + ' นาที ' : ''}${sec % 60} วิ เลือกซับแล้วกดสร้างคลิปได้เลย`, 'good'); goTo($('go')); } else say('pMsg', P.stop ? 'หยุดแล้ว กดทำต่อได้' : (errs[0] && errs[0].message) || 'ยังขาดบางอย่าง ดูรายการด้านล่าง แล้วกดทำต่อ', 'err');
   }
   function start(pick) {
     if (P.run || G.busy || ing.size || window.renderingNow || $('gIdeas').disabled) return;
-    if (!hasKey()) { say('pMsg', 'ใส่คีย์ Meta ในตั้งค่าก่อน', 'err'); return goTo($('gMKey')); }
+    if (!hasKey()) { const k = needKey(); say('pMsg', `ใส่คีย์ ${k === 'gKey' ? 'Gemini' : 'Meta'} ในตั้งค่าก่อน`, 'err'); return goTo($(k)); }
     if (!voiceReady()) { say('pMsg', 'ตั้งเสียงพากย์ในตั้งค่าก่อน', 'err'); return goTo($('eKey').value.trim() ? $('eLoad') : $('eKey')); }
-    setMKey($('gMKey').value.trim()); $('cfg').open = false; runAll(pick);
+    if ($('gMKey').value.trim()) setMKey($('gMKey').value.trim()); $('cfg').open = false; runAll(pick);
   }
-  once($('pGo'), () => `ทำเรื่องนี้ให้ครบ · ราว ${baht(total())} บาท`, () => start(newPick()));
-  once($('pMore'), () => 'ทำเรื่องนี้ต่อให้ครบ' + (left() > 0 ? ` · ราว ${baht(left())} บาท` : ''), () => start(null));
+  once($('pGo'), () => (S.free ? `เขียนบทกับพากย์เสียง · ${wCost() ? 'ราว 2 บาท' : 'ฟรี'}` : `ทำเรื่องนี้ให้ครบ · ราว ${baht(total())} บาท`), () => start(newPick()));
+  once($('pMore'), () => (S.free ? 'พากย์เสียงต่อ' : 'ทำเรื่องนี้ต่อให้ครบ') + (!S.free && left() > 0 ? ` · ราว ${baht(left())} บาท` : ''), () => start(null));
   $('pStop').addEventListener('click', () => { P.stop = true; G.stopped = true; G.ctls.forEach(c => c.abort()); $('gStop').click(); say('pMsg', 'กำลังหยุด'); });
   if (!hasKey() || !voiceReady()) $('cfg').open = true;
   // ---- คลังเพลง: ใส่ครั้งเดียว เก็บในเครื่องนี้ กดฟังได้ทันที ----
