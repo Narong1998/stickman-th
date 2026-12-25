@@ -3474,7 +3474,7 @@ async function runJob(resumeJob) {
     const { plan, lines } = await prepare();
     const out = await render(plan, lines, resumeJob);
     const blob = out.video;
-    const name = ($('outName').value.trim() || 'คลิป Stickman TH').replace(/[\\/:*?"<>|]/g, '') + '.mp4';
+    const name = ($('outName').value.trim() || (window.__gen.story() || {}).title || 'คลิป Stickman TH').replace(/[\\/:*?"<>|]/g, '') + '.mp4';
     if (state.result) URL.revokeObjectURL(state.result);
     state.result = URL.createObjectURL(blob);
     state.file = new File([blob], name, { type: 'video/mp4' });
@@ -3840,6 +3840,8 @@ window.__F = (() => {
 - ห้ามบอกนิสัยหรือความรู้สึกตรงๆ เช่น ใจดี ขยัน เสียใจ ให้เขียนเป็นการกระทำที่วาดเป็นภาพได้
 - คนช่างว่าไม่เลวจนให้อภัยไม่ได้ ตอนท้ายเปลี่ยนด้วยการกระทำเล็กๆ หนึ่งอย่าง ไม่ต้องกล่าวขอโทษยาว
 - เหตุการณ์ห้ามขัดกันเองระหว่างบรรทัด เช่น บอกว่าคลองแห้งแล้ว ห้ามมีใครสูบน้ำจากคลองนั้นอีก ของเสียแล้วห้ามกลับมาใช้ได้เอง ลำดับวันต้องต่อกัน
+- เรียกของให้ถูกตามจริง เช่น คนหว่านข้าวเปลือก ไม่ใช่ข้าวสาร และบรรทัดที่ 1 ห้ามลอกชื่อคลิปมาทั้งประโยค
+- เว้นวรรคเฉพาะจุดที่คนหยุดหายใจ ห้ามเว้นคั่นคำที่พูดติดกัน เช่น เพียงแค่ นิดเดียว
 - ทุกตัวเลขต้องบอกว่าเป็นของอะไร เช่น น้ำมันห้าลิตร ไม่ใช่แค่ ห้าลิตร
 - เขียนเหมือนคนเล่าให้เพื่อนฟัง ห้ามซ้ำคำให้ครบจังหวะ เช่น เงียบเงียบ เปล่าเปล่า ใช้คำเดียวพอ
 - ก่อนตอบให้ตรวจเองเงียบๆ: อ่านทวนหาบรรทัดที่ขัดกันแล้วแก้ จากนั้นดูว่า บรรทัดไหนลบแล้วเรื่องยังรู้เรื่อง ให้เปลี่ยนเป็นข้อมูลใหม่หรือการกระทำใหม่ และคิดประโยคแรกกับประโยคสุดท้ายอย่างละ 5 แบบ แล้วเลือกแบบที่คมที่สุด
@@ -3904,7 +3906,7 @@ window.__F = (() => {
     done: ['พ่อค้าตอกไข่ทิ้งทุกเช้าเพื่อเช็กคุณภาพ', 'กรีดยางคืนละครึ่งสวน คว่ำถ้วยฝั่งที่พัก', 'ทั้งหมู่บ้านแห่ปลูกมะนาว มีคนเดียวที่ไม่ปลูก', 'ช่างถมหลุมหน้าร้านที่ทำเงินให้ตัวเอง', 'พ่อรวยให้ลูกวันละห้าบาท แอบฝากส่วนที่เหลือไว้ให้', 'แจกข้าวสารพร้อมนกหวีดในซอยซอมบี้', 'ยายเก็บขวดขาย เก็บเงินลูกไว้ช่วยลูก', 'แม่ห่อข้าวให้ลูกวันละสองกล่อง ทั้งที่ลูกกินกล่องเดียว', 'ขายทุเรียนแต่บอกลูกค้าว่าวันนี้อย่าซื้อ', 'ลุงเก็บข้าวไว้ในโอ่ง ไม่ยอมขายตอนราคาดี', 'ผักบ้านอื่นกำละสิบบาท แต่ลุงขายกำละยี่สิบ', 'ช่างเย็บผ้าเกินให้เด็กทุกคน ทั้งที่ร้านกำลังจะเจ๊ง', 'สวนสองแปลง คนหนึ่งได้ผลดีกว่า', 'ติดเกาะ 30 วัน', 'ติดป่าคนเดียว 30 วัน', 'ร้านข้าวขายไม่ออก ปิดร้านไปยืนนับคนหน้าโรงงาน', 'คนขายหมูปิ้งไม่รับหมูสำเร็จรูปจากโรงงาน', 'หัวหน้าต่อว่าคนงานที่นั่งพัก แล้วเขาเลิกทำงานเกินเวลา', 'ชาวสวนไม่เชื่อผู้เชี่ยวชาญที่ให้รีบตัดผลไม้ขาย', 'ช่างฝึกหัดจดอาการรถยากไว้ในสมุด', 'ชาวนาซื้อเครื่องสูบน้ำพังมาหัดซ่อม', 'คนขายบะหมี่เป็นหนี้แต่ปิดร้านสามทุ่ม', 'ร้านหมูกรอบแปะสูตรให้ลอกฟรี', 'ยายปูที่นอนเผื่อคนตกรถเที่ยวสุดท้าย'],
     sample: ['ลูกส่งเงินให้เดือนละหมื่น แต่ยายยังเดินเก็บขวดขายทุกเช้า', 'และทุกเย็น ยายจะหยอดเหรียญลงกระป๋องสังกะสีใบเดิม ไม่เคยขาดสักวัน', 'คนในหมู่บ้านเริ่มซุบซิบ', 'ลูกรวยขนาดนั้น ปล่อยให้แม่เก็บขยะขาย ใจดำจริงๆ', 'คืนนั้น ลูกชายเดินไปหาแม่ หน้าแดงก่ำ', 'แม่ หยุดเก็บขวดได้แล้ว คนเขาด่าผมทั้งอำเภอ', 'ยายไม่ได้เถียง', 'ยายแค่ยิ้ม แล้วบอกว่า แม่ชอบเดิน เดินแล้วนอนหลับดี', 'สิบปีผ่านไป'],
     fmt: `ตอบเป็นข้อความล้วนตามรูปแบบนี้เท่านั้น ไม่ต้องมีคำอธิบายอื่น ไม่ต้องใส่ตัวหนาหรือกล่องโค้ด
-[ชื่อคลิป] ชื่อแบบย้อนแย้ง ลงท้ายด้วย ?
+[ชื่อคลิป] ชื่อแบบย้อนแย้ง ลงท้ายด้วย ? (คงคำว่า [ชื่อคลิป] ไว้หน้าบรรทัด แล้วเขียนชื่อต่อท้าย)
 [เรื่องย่อ] 2-3 ประโยค ไม่เฉลยตอนจบ
 [แก่น] กลไกหักมุมและหลักฐาน ในประโยคเดียว
 [ตัวละคร] ชื่อเรียกตัวเอก | เสื้อสีเดียว กับของประจำตัวอย่างเดียว | อายุ รูปร่าง
@@ -3921,6 +3923,7 @@ window.__F = (() => {
 [2] วรรคหน้าของประโยค วรรคหลังของประโยค || ตัวละคร | ชื่อฉาก | ภาพที่เห็น
 ทำแบบเดียวกันจนถึง [{n}] ต้องครบทุกเลข ห้ามข้าม ห้ามรวมบรรทัด
 กฎของภาพ ต้องง่ายที่สุด เพราะ AI วาดภาพเพี้ยนง่าย
+- คำบรรยายภาพเป็นภาษาไทยล้วน
 - 1 ภาพ = 1 การกระทำ เขียนไม่เกิน 15 คำ บอกแค่ ใคร ทำอะไร กับของอะไร กลางวันหรือกลางคืน
 - คนไม่เกิน 2 คนต่อภาพ รวมคนประกอบฉากแล้ว บทที่พูดถึงคนเยอะให้ใช้ของแทน เช่น รองเท้าหลายคู่วางเรียงกัน
 - ราว 1 ใน 3 ของภาพเป็นของใกล้ๆ ไม่มีคน และใช้มุมแค่ 3 แบบ: เต็มตัว ครึ่งตัว ของใกล้ๆ
@@ -4034,6 +4037,10 @@ window.__F = (() => {
       const m = t.match(/^\\?\[\s*([^\]]{1,20}?)\s*\\?\]\s*[:：]?\s*(.*)$/);
       const L = items[items.length - 1]; if (m) items.push([m[1].replace(/\s+/g, '').replace(/^(ตัวละคร|ฉาก)[\d.]+$/, '$1'), m[2]]); else if (L && /^(ตัวละคร|ฉาก)$/.test(L[0]) && /^[^|]{1,40}\|/.test(t)) items.push([L[0], t]); else if (items.length && t.trim() && !/^```|^\(/.test(t)) items[items.length - 1][1] += ' ' + t;
     });
+    if (!items.some(x => x[0] === 'ชื่อคลิป')) {
+      const at = raw.search(/\[\s*(เรื่องย่อ|แก่น|ตัวละคร)/), top = (at > 0 ? raw.slice(0, at) : '').split('\n').map(l => clean(l).replace(/^[\[\s]+|[\]\s]+$/g, '').replace(/^(ชื่อคลิป|ชื่อเรื่อง)\s*[:：\]]?\s*/, '')).filter(l => l.length > 5 && l.length < 140 && !/^```/.test(l));
+      if (top.length) items.push(['ชื่อคลิป', top.find(l => /[?？]$/.test(l)) || top[top.length - 1]]);
+    }
     const sp = s => s.split('|').map(clean);
     for (let [k, v] of items) {
       if (/^\d+$/.test(k)) {
@@ -4191,9 +4198,11 @@ window.__F = (() => {
     if (S.wr === 'meta') return askMeta(prompt, onText, eff);
     const key = $('gKey').value.trim(); if (!key) throw new Error('ยังไม่ได้ใส่คีย์ Gemini');
     S.key = key; save(); if (window.__voiceKey) window.__voiceKey(key); stopped = false; let last = '';
-    for (const [m, lv] of MODELS) for (const think of [true, false]) {
+    const deep = !eff && S.eff !== 'low';
+    for (const [m, lv0] of MODELS) for (const think of [true, false]) {
+      const lv = deep && lv0 === 'low' ? 'high' : lv0;
       let txt = '', fin = '', timer; ctl = new AbortController(); const c = ctl;
-      const arm = () => { clearTimeout(timer); timer = setTimeout(() => c.abort(), WAIT); };
+      const arm = () => { clearTimeout(timer); timer = setTimeout(() => c.abort(), deep && think ? WAIT * 5 : WAIT); };
       const cfg = { maxOutputTokens: 40000 }; if (think) cfg.thinkingConfig = { thinkingLevel: lv };
       try {
         arm(); if (onText) onText('');
@@ -4233,7 +4242,7 @@ window.__F = (() => {
   }));
   $('gIdeas').addEventListener('click', () => busy(async () => {
     const raw = await ask(buildIdeas(), null, 'low'), gk = $('gGenre').value;
-    const L = raw.split('\n').map(l => l.match(/\[\s*ไอเดีย[^\]]*\]\s*(.+)/)).filter(Boolean).map(m => m[1].split('|').map(clean)).filter(x => x[0]).slice(0, 3);
+    const L = raw.split('\n').map(l => l.match(/\[\s*ไอเดีย[^\]]*\]\s*(.+)/)).filter(Boolean).map(m => m[1].split('|').map(x => clean(x).replace(/^(ชื่อคลิป|แนว|เรื่องย่อ|จุดพลิก)\s*[:：]\s*/, ''))).filter(x => x[0]).slice(0, 3);
     if (!L.length) throw new Error('อ่านไอเดียไม่ได้ ลองกดใหม่');
     return () => {
       S.ideas = L.map(([t, g, y, x]) => { const f = F.genres.find(q => q.l === g) || F.genres.find(q => g && g.length > 3 && (q.l.includes(g) || g.includes(q.l))); return y ? { t, g: f ? f.l : g, k: f ? f.k : gk, s: y, x: x || '' } : { t, g: '', k: gk, s: g || '', x: '' }; });
@@ -4258,6 +4267,7 @@ window.__F = (() => {
       let sent = false; raw = await ask(buildPrompt(pick), t => { if (early && !sent && /^\W*\[\s*2\s*\]/m.test(t)) { sent = true; try { early(parse(t.slice(0, t.search(/^\W*\[\s*1\s*\]/m)) + [1, 2, 3, 4, 5].map(i => `[${i}] ก`).join('\n'))); } catch (e) {} } const c = (t.match(/^\W*\[\s*\d+\s*\]/gm) || []).length; note(c ? `บรรทัด ${c}/${n}` : 'กำลังวางเรื่อง'); live(t); });
       try { r = parse(raw); } catch (e) { r = null; if (k) throw e; continue; }
       const m = r.lines.length, holes = r.lines.filter(x => !x).length + Array.from({ length: Math.max(0, m - 1) }, (_, i) => r.shots[i + 2]).filter(x => !x || !x.d).length;
+      if (!r.title && pick) { raw = `[ชื่อคลิป] ${pick.t}\n` + raw; r.title = pick.t; }
       if (m >= n * 0.85 && holes < 3 && r.chars.length && r.scenes.length && r.first) break;
       if (!k) note('มาไม่ครบ กำลังเขียนใหม่');
     }
@@ -4618,7 +4628,7 @@ window.__F = (() => {
   addEventListener('beforeunload', e => { if (waiting || mods.length || P.run || window.renderingNow) { e.preventDefault(); e.returnValue = ''; } }); // กำลังทำหรือกำลังเก็บงาน ถามก่อนปิด
   // แก้รายการงานทีเดียวหลายอย่าง ไม่เขียนดิสก์ถี่
   const flush = () => { clearTimeout(ft); ft = 0; if (!mods.length) return chain; const m = mods; mods = []; return inChain(async () => {
-    const h = await hist(); for (const q of m) { let e = h.find(x => x.id === q.id); if (!e) { if (!q.base) continue; e = { ...q.base, keys: [] }; h.unshift(e); } if (q.fn) await q.fn(e); e.t = q.t; }
+    const h = await hist(); for (const q of m) { let e = h.find(x => x.id === q.id); if (!e) { if (!q.base) continue; e = { ...q.base, keys: [] }; h.unshift(e); } if (!e.title && q.base) e.title = q.base.title; if (q.fn) await q.fn(e); e.t = q.t; }
     h.sort((a, b) => b.t - a.t); while (h.length > HMAX) await dropJob(h.pop()); await JOBDB.set(HK, h); H = h; paintH();
   }); };
   function touch(id, fn) { const r = story(); mods.push({ id, fn, t: Date.now(), base: r && id === G.id ? { id, title: r.title, n: r.lines.length, ...window.__gen.pack() } : null }); if (!ft) ft = setTimeout(flush, 200); }
@@ -4675,7 +4685,7 @@ window.__F = (() => {
       d.append(el('b', '', e.title || 'ไม่มีชื่อ'), el('span', '', `${when(e.t)} · ภาพ ${n}/${Math.max(0, e.n - 1)}${e.keys.some(k => k.startsWith('voice:')) ? ' · มีเสียง' : ''}${has ? (e.old ? ' · แก้ภาพหลังทำคลิป' : ' · มีคลิปแล้ว') : ''}`));
       const bt = (t, f, cls) => { const x = el('button', cls || '', t); x.type = 'button'; x.addEventListener('click', f); b.appendChild(x); return x; };
       if (e.id === G.id) b.appendChild(el('span', 'tag ok', 'เปิดอยู่')); else bt('เปิด', () => openJob(e.id));
-      if (has) bt('โหลดคลิป', async () => { const x = await JOBDB.get(kk(e.id, 'clip:1'), 30000).catch(() => null); if (x) saveAs(new Blob([x.buf], { type: 'video/mp4' }), e.clip || 'คลิป.mp4'); else say('hMsg', 'ไม่เจอไฟล์คลิป เปิดงานแล้วสร้างใหม่ได้', 'err'); });
+      if (has) bt('โหลดคลิป', async () => { const x = await JOBDB.get(kk(e.id, 'clip:1'), 30000).catch(() => null); if (x) saveAs(new Blob([x.buf], { type: 'video/mp4' }), (!e.clip || /^คลิป( Stickman TH)?\.mp4$/.test(e.clip)) && e.title ? e.title.replace(/[?？\\/:*"<>|]/g, '').trim() + '.mp4' : e.clip || 'คลิป.mp4'); else say('hMsg', 'ไม่เจอไฟล์คลิป เปิดงานแล้วสร้างใหม่ได้', 'err'); });
       const del = bt('ลบ', async () => { if (e.id === G.id && !free()) return; if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'ลบเลย'; setTimeout(() => { del.classList.remove('sure'); del.textContent = 'ลบ'; }, 4000); return; } await inChain(async () => { const h = await hist(), i = h.findIndex(x => x.id === e.id); if (i >= 0) { await dropJob(h[i]); h.splice(i, 1); await JOBDB.set(HK, h); H = h; } }); if (e.id === G.id) clearAll(); paintH(); });
       c.append(v, d, b); return c;
     }));
@@ -4930,6 +4940,7 @@ window.__F = (() => {
   function paintP() {
     if (!$('pGo')._reset || !window.__gen) return; const pk = newPick(), r = story(), full = isFull(), on = Object.keys(P.st).length > 0, okCfg = hasKey() && voiceReady();
     $('cfgTag').textContent = okCfg ? `พร้อม · เสียง ${$('eVoice').selectedOptions[0].textContent}` : !hasKey() ? 'ยังไม่ได้ใส่คีย์ ' + (needKey() === 'gKey' ? 'Gemini' : 'Meta') : 'ยังไม่ได้ตั้งเสียงพากย์'; $('cfgTag').className = 'tag ' + (okCfg ? 'ok' : 'bad');
+    if (r && r.title && !$('outName').value.trim() && document.activeElement !== $('outName')) $('outName').value = r.title.replace(/[?？\\/:*"<>|]/g, '').trim(); // ตั้งชื่อไฟล์ให้เสมอ
     const title = P.run && P.t ? P.t : pk && !P.run ? pk.t : r ? r.title : ''; $('wTitle').textContent = title; $('wTitle').hidden = !title; $('wNone').hidden = !!title;
     const old = pk && !P.run && (state.shots.size || state.open || state.voice); $('pVoice').textContent = P.run ? 'อย่าปิดหน้านี้ ถ้าหลุดไป กลับมากดทำต่อได้ ของที่ได้แล้วไม่หายและไม่เสียเงินซ้ำ' : old ? 'ภาพ เสียง และคลิปเปิดของเรื่องเดิมจะถูกแทนที่' : full ? 'ครบทุกอย่างแล้ว' : S.free ? 'เสียแค่เครดิตเสียง ElevenLabs ภาพทำในแอป Meta AI ด้วยโควตาของคุณ' : 'กดครั้งเดียว เว็บทำเรียงให้เองจนครบ เสียเงินจากคีย์ Meta'; $('pVoice').hidden = !title;
     $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = P.run || !pk; $('pMore').hidden = P.run || !!pk || !r || full || (S.free && voiceOk()); $('pMore').classList.add('gmain'); $('pStop').hidden = !P.run; ['gIdeas'].forEach(i => { if (P.run) $(i).disabled = true; });
@@ -4995,6 +5006,7 @@ window.__F = (() => {
   function aimAt(e) {
     if (e === aim) { bar.hidden = !aim || seenAim; return; } if (aim) eye.unobserve(aim); aim = e || null; seenAim = false; if (aim) eye.observe(aim); else bar.hidden = true;
   }
+  $('outName').addEventListener('blur', () => setTimeout(paintP, 0));
   let sig = ''; setInterval(() => { const q = [!!state.open, !!state.voice, state.shots.size, scriptLines().length, hasKey(), voiceReady(), window.renderingNow, writer(), !!$('gKey').value].join(); syncOpen(); if (q !== sig) { sig = q; paintP(); } else paintBar(); }, 700);
   function goTo(e) { const d = e.closest('details'); if (d) d.open = true; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('aim'); setTimeout(() => e.classList.remove('aim'), 4000); if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); }
   barB.addEventListener('click', () => { if (aim) goTo(aim); });
