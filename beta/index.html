@@ -150,6 +150,8 @@
   #sdHow { min-height:62px; margin:12px 0 8px; font-size:16px; } #vChk { margin-top:10px; } .vline { display:flex; gap:10px; align-items:center; font-size:15px; margin-top:8px; } .vline button { padding:6px 12px; flex:none; }
   label.gidea { display:flex !important; gap:12px; align-items:flex-start; border:1px solid var(--line); border-radius:12px; padding:12px 14px; cursor:pointer; } label.gidea:has(input:checked) { border-color:var(--blue); background:#eef5ff !important; } label.gidea input { width:22px; height:22px; margin:2px 0 0; flex:none; accent-color:var(--blue); } label.gidea b { font-size:17px; line-height:1.4; } label.gidea span { margin-top:4px; line-height:1.5; }
   .gtagx { display:inline-block; font-style:normal; font-size:12px; font-weight:600; background:#e8f1fe; color:#0f5fcb; border-radius:99px; padding:2px 10px; margin-bottom:4px; } .gidea .gtw { color:var(--ink); }
+  body { padding-bottom:84px; } #nextBar { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:40; display:flex; gap:12px; align-items:center; justify-content:space-between; width:min(560px, calc(100vw - 24px)); box-sizing:border-box; background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 12px 10px 16px; box-shadow:0 6px 24px rgba(16,42,83,.18); font-size:15px; font-weight:600; } #nextBar[hidden] { display:none; } #nextBar button { flex:none; margin:0; }
+  .aim { outline:4px solid #ff8a00 !important; outline-offset:4px; border-radius:12px; }
   .gmore { margin-top:12px; } #s0 .gmore > summary { list-style:disclosure-closed inside; font-weight:600; } #s0 .gmore[open] > summary { list-style:disclosure-open inside; } #pBox { margin-top:14px; border-top:1px solid var(--line); padding-top:4px; }
   #pSteps { list-style:none; padding:0 !important; margin:14px 0 0 !important; } #pSteps li { display:grid; grid-template-columns:26px 1fr; gap:8px; padding:7px 0; font-size:15px; border-bottom:1px solid #e9edf4; } #pSteps li i { font-style:normal; font-weight:700; text-align:center; color:var(--mut); } #pSteps li span { display:block; font-size:13px; color:var(--mut); }
   #pSteps li.ok i { color:var(--ok); } #pSteps li.bad i, #pSteps li.bad span { color:var(--bad); } #pSteps li.run i { color:var(--blue); } #pSteps li.run { font-weight:600; } #pSteps li.run span { font-weight:400; }
@@ -3862,7 +3864,9 @@ window.__F = (() => {
     return [F.system, '', `แนวเรื่อง: ${o.g.l}`, o.g.t, '', 'เรื่องที่ทำไปแล้ว ห้ามซ้ำ', usedList(), '', o.idea ? `คำใบ้จากผู้ใช้: ${o.idea}` : '',
 'งานตอนนี้: คิดแค่ไอเดีย 3 เรื่องที่ต่างกันจริงๆ ทั้งตัวเอก สถานที่ และกลไกหักมุม ยังไม่ต้องเขียนบท' + (o.g.k === 'any' ? ' แต่ละเรื่องต้องคนละแนวกัน' : ''),
       'ช่องแนว เลือกจากรายชื่อนี้เท่านั้น เขียนให้ตรงทุกตัวอักษร: ' + (o.g.k === 'any' ? F.genres.filter(x => x.k !== 'any').map(x => x.l).join(' / ') : o.g.l),
-      'ตอบ 3 บรรทัด ไม่ต้องมีคำอธิบายอื่น รูปแบบ', '[ไอเดีย] ชื่อคลิปแบบย้อนแย้ง ลงท้ายด้วย ? | แนว | เรื่องย่อ 2 ประโยคสั้นๆ อ่านแล้วอยากรู้ต่อ | จุดพลิกกับหลักฐาน 1 ประโยค'].join('\n');
+      'ตอบ 3 บรรทัด ไม่ต้องมีคำอธิบายอื่น รูปแบบ', '[ไอเดีย] ชื่อคลิปแบบย้อนแย้ง ลงท้ายด้วย ? | แนว | เรื่องย่อ | จุดพลิก',
+      'เรื่องย่อ: 2 ประโยค ประโยคละไม่เกิน 12 คำ ใครทำอะไรแปลก แล้วโดนว่ายังไง เขียนเหมือนเล่าให้เพื่อนฟัง ไม่ใส่ตัวเลขเกิน 1 ตัว ไม่ใส่ศัพท์เฉพาะ',
+      'จุดพลิก: 1 ประโยคไม่เกิน 18 คำ บอกว่าเกิดอะไรกับคนช่างว่า แล้วเห็นหลักฐานชิ้นไหน'].join('\n');
   }
 
   // ---- อ่านคำตอบ ----
@@ -4681,15 +4685,35 @@ window.__F = (() => {
     $('pVoice').textContent = voiceReady() ? 'เสียงพากย์: ' + (S.vsrc === 'eleven' ? 'ElevenLabs · ' + ($('eVoice').selectedOptions[0] || {}).textContent : 'Gemini · ' + $('vVoice').value) : 'เสียงพากย์: ยังไม่ได้ตั้งในข้อ 2 จะข้ามไปก่อน แล้วค่อยใส่ไฟล์เสียงเองได้';
     $('pBox').hidden = !(pk || r || P.run); $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = !pk; $('pGo').disabled = P.run || !pk; $('pStop').hidden = !P.run; const on = Object.keys(P.st).length > 0; $('pSteps').hidden = !on;
     $('pSteps').replaceChildren(...(on ? NAMES.map(([k, n]) => { const x = P.st[k] || { s: 'wait', t: '' }, li = el('li', x.s), d = el('div', '', n); if (x.t) d.appendChild(el('span', '', x.t)); li.append(el('i', '', { ok: '✓', bad: '!', run: '…', skip: '–', wait: '·' }[x.s]), d); return li; }) : []));
-    const full = !!r && voiceOk() && openOk() && !G.stale && scriptLines().length > 0 && !missing().length; $('pClip').hidden = P.run || !full; $('pMore').hidden = P.run || !r || full; $('pMore').classList.toggle('gmain', !pk);
+    const full = !!r && voiceOk() && openOk() && !G.stale && scriptLines().length > 0 && !missing().length; $('pClip').hidden = P.run || !full; $('pMore').hidden = P.run || !r || full; $('pMore').classList.toggle('gmain', !pk); paintBar();
   }
+  // ---- แถบบอกขั้นต่อไป ติดล่างจอ ซ่อนเองเมื่อปุ่มจริงอยู่ในจอแล้ว ----
+  const bar = el('div', ''), barT = el('span', ''), barB = el('button', 'gmain'); bar.id = 'nextBar'; barB.type = 'button'; bar.hidden = true; bar.append(barT, barB); document.body.appendChild(bar); let aim = null, seenAim = false;
+  const eye = new IntersectionObserver(l => { seenAim = l[l.length - 1].isIntersecting; bar.hidden = !aim || seenAim; }, { threshold: 0.9 });
+  function next() {
+    if (!window.__gen || document.querySelector('input[name=gmode]:checked')?.value === 'copy' || window.renderingNow) return null; const pk = window.__gen.picked(), r = story(), on = i => $(i) && !$(i).hidden;
+    if (!window.__gen.textKey()) return [window.__gen.usesMeta() ? 'gMKey' : 'gKey', 'ใส่คีย์ก่อน', 'ไปที่ช่องคีย์'];
+    if (P.run) return ['pSteps', 'กำลังทำให้อยู่ อย่าปิดหน้านี้', 'ดูความคืบหน้า'];
+    if ($('gIdeas').disabled) return null;
+    if (pk && pk.t !== S.made) return ['pGo', 'เลือกเรื่องแล้ว', 'ไปที่ปุ่มทำครบชุด'];
+    if (r && on('pClip')) return ['pClip', 'ครบทุกอย่างแล้ว', 'ไปที่ปุ่มสร้างคลิป'];
+    if (r && on('pMore')) return ['pMore', fresh() ? 'บทพร้อมแล้ว' : 'ยังขาดบางอย่าง', fresh() ? 'ไปที่ปุ่มทำครบชุด' : 'ไปที่ปุ่มทำต่อ'];
+    if (document.querySelector('label.gidea')) return ['gPick', 'มี 3 เรื่องรออยู่', 'ไปติ๊กเลือกเรื่อง'];
+    return ['gIdeas', 'เริ่มจากตรงนี้', 'ไปที่ปุ่มคิด 3 เรื่อง'];
+  }
+  function paintBar() {
+    const n = next(), e = n && $(n[0]); if (n && barB.textContent !== n[2]) barB.textContent = n[2]; if (n && barT.textContent !== 'ขั้นต่อไป: ' + n[1]) barT.textContent = 'ขั้นต่อไป: ' + n[1];
+    if (e === aim) { bar.hidden = !aim || seenAim; return; } if (aim) eye.unobserve(aim); aim = e || null; seenAim = false; if (aim) eye.observe(aim); else bar.hidden = true;
+  }
+  setInterval(paintBar, 700); // คีย์ที่เพิ่งพิมพ์ หรืองานที่เพิ่งเขียนเสร็จ ให้แถบตามทัน
+  barB.addEventListener('click', () => { if (!aim) return; const e = aim; $('s0').open = true; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('aim'); setTimeout(() => e.classList.remove('aim'), 4000); if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); });
   // เรียงเสียงก่อนภาพ: ถ้าเสียงมีปัญหาจะรู้ก่อนเสียค่าภาพ
   async function runAll(pick) {
     if (P.run || G.busy || window.renderingNow) return; P.run = true; P.stop = false; P.st = {}; NAMES.forEach(([k]) => { P.st[k] = { s: 'wait', t: '' }; }); say('pMsg', ''); keepAwake(true); let cur = 'story';
     const go = (k, t) => { if (P.stop) throw Object.assign(new Error('หยุดแล้ว กดทำต่อเฉพาะที่ขาดได้'), { halt: true }); cur = k; setP(k, 'run', t); };
     try {
       if (pick) {
-        go('story'); state.shots.clear(); state.open = null; state.voice = null; fileTag('openTag', 'ยังไม่ได้เลือก', false); fileTag('voiceTag', 'ยังไม่ได้เลือก', false); $('oPlay').hidden = true; $('vChk').replaceChildren(); await drawSheet(); refreshShotsInfo();
+        go('story'); S.made = pick.t; save(); state.shots.clear(); state.open = null; state.voice = null; fileTag('openTag', 'ยังไม่ได้เลือก', false); fileTag('voiceTag', 'ยังไม่ได้เลือก', false); $('oPlay').hidden = true; $('vChk').replaceChildren(); await drawSheet(); refreshShotsInfo();
         await window.__gen.writeStory(pick, t => setP('story', 'run', t)); await onStory.last;
       }
       if (!pick) { // ทำต่อจากบทที่มีอยู่ ล้างเฉพาะของที่เป็นของเรื่องเก่า
