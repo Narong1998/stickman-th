@@ -3753,8 +3753,8 @@ window.__F = (() => {
 [ชื่อคลิป] ชื่อแบบย้อนแย้ง ลงท้ายด้วย ?
 [เรื่องย่อ] 2-3 ประโยค ไม่เฉลยตอนจบ
 [แก่น] กลไกหักมุมและหลักฐาน ในประโยคเดียว
-[ตัวละคร] ชื่อเรียกตัวเอก | สีเสื้อ 1 สี กับของประจำตัว 1 อย่าง | อายุ รูปร่าง
-[ตัวละคร] ชื่อเรียกคนช่างว่า | สีเสื้อ 1 สี กับของประจำตัว 1 อย่าง | อายุ รูปร่าง
+[ตัวละคร] ชื่อเรียกตัวเอก | เสื้อสีเดียว กับของประจำตัวอย่างเดียว | อายุ รูปร่าง
+[ตัวละคร] ชื่อเรียกคนช่างว่า | เสื้อสีเดียว กับของประจำตัวอย่างเดียว | อายุ รูปร่าง
 (2 ตัวละคร เต็มที่ 3 ตัวละ 1 บรรทัด ทุกบรรทัดต้องขึ้นต้นด้วย [ตัวละคร] สีเสื้อต้องต่างกันชัด ทุกคนหัวกลมเกลี้ยง แยกกันด้วยเสื้อ หมวก หรือผ้าพาดคอเท่านั้น ห้ามพูดถึงผม)
 [ฉาก] ชื่อฉากหลัก | ฉากเรียบง่าย มีของไม่เกิน 4 อย่าง
 [ฉาก] ชื่อฉากรอง | ฉากเรียบง่าย มีของไม่เกิน 4 อย่าง
@@ -3908,7 +3908,7 @@ window.__F = (() => {
       delete x.ds;
     }
     // ภาพที่มีแต่มือ: บอกให้ตรงกัน ไม่งั้นคำสั่งขัดกันเอง
-    for (const x of Object.values(r.shots)) if (/^ไม่มีคน/.test(x.who) && /(?<!เครื่อง|ฝี|ถุง|ลาย)มือ(?!ถือ)|นิ้ว/.test(x.d || '')) x.hand = true;
+    for (const x of Object.values(r.shots)) if (/^ไม่มีคน/.test(x.who) && /(?<!เครื่อง|ฝี|ถุง|ลาย|ฝ่า|เ|ห)มือ(?!ถือ)|นิ้ว/.test(x.d || '')) x.hand = true;
     if (r.lines.filter(Boolean).length < 5) throw new Error('อ่านคำตอบไม่ได้ เช็กว่าก็อปมาครบทั้งกล่อง ตั้งแต่ [ชื่อคลิป] ถึงบรรทัดเลขสุดท้าย');
     return r;
   }
@@ -3988,7 +3988,7 @@ window.__F = (() => {
     const w = check(r);
     if (w.length) { const d = el('div', 'gwarn'); w.forEach(x => d.appendChild(el('div', '', x))); box.appendChild(d); }
     else box.appendChild(el('div', 'gok', `ครบ ${r.lines.length} บรรทัด ภาพตรงกับบททุกช็อต`));
-    const more = el('details', 'gmore'); more.open = S.mode === 'copy' || S.img === 'self'; more.appendChild(el('summary', '', 'พรอมต์ภาพ คลิปเปิด และแคปชัน (ก็อปไปทำเองได้)'));
+    const more = el('details', 'gmore'); more.open = S.mode === 'copy' || S.img === 'self'; { const sm = el('summary', '', 'พรอมต์ภาพ คลิปเปิด และแคปชัน (ก็อปไปทำเองได้)'); sm.id = 'gMoreS'; more.appendChild(sm); }
     compose(r).forEach((p, i) => {
       const c = el('div', 'gbox'), h = el('div', 'ghead'), b = el('button', '', 'ก็อป'); b.type = 'button'; b.addEventListener('click', () => copy(p.t, b));
       const tt = el('div', 'gh'); tt.appendChild(el('b', '', `${i + 1}. ${p.h}`)); if (p.note) tt.appendChild(el('span', '', p.note));
@@ -4685,7 +4685,7 @@ window.__F = (() => {
     $('pVoice').textContent = voiceReady() ? 'เสียงพากย์: ' + (S.vsrc === 'eleven' ? 'ElevenLabs · ' + ($('eVoice').selectedOptions[0] || {}).textContent : 'Gemini · ' + $('vVoice').value) : 'เสียงพากย์: ยังไม่ได้ตั้งในข้อ 2 จะข้ามไปก่อน แล้วค่อยใส่ไฟล์เสียงเองได้';
     $('pBox').hidden = !(pk || r || P.run); $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = !pk; $('pGo').disabled = P.run || !pk; $('pStop').hidden = !P.run; const on = Object.keys(P.st).length > 0; $('pSteps').hidden = !on;
     $('pSteps').replaceChildren(...(on ? NAMES.map(([k, n]) => { const x = P.st[k] || { s: 'wait', t: '' }, li = el('li', x.s), d = el('div', '', n); if (x.t) d.appendChild(el('span', '', x.t)); li.append(el('i', '', { ok: '✓', bad: '!', run: '…', skip: '–', wait: '·' }[x.s]), d); return li; }) : []));
-    const full = !!r && voiceOk() && openOk() && !G.stale && scriptLines().length > 0 && !missing().length; $('pClip').hidden = P.run || !full; $('pMore').hidden = P.run || !r || full; $('pMore').classList.toggle('gmain', !pk); paintBar();
+    const full = !!r && voiceOk() && openOk() && !G.stale && scriptLines().length > 0 && !missing().length; $('pClip').hidden = P.run || !full; $('pMore').hidden = P.run || !r || full || (selfImg() && voiceOk()); $('pMore').classList.toggle('gmain', !pk); paintBar();
   }
   // ---- แถบบอกขั้นต่อไป ติดล่างจอ ซ่อนเองเมื่อปุ่มจริงอยู่ในจอแล้ว ----
   const bar = el('div', ''), barT = el('span', ''), barB = el('button', 'gmain'); bar.id = 'nextBar'; barB.type = 'button'; bar.hidden = true; bar.append(barT, barB); document.body.appendChild(bar); let aim = null, seenAim = false;
@@ -4697,6 +4697,9 @@ window.__F = (() => {
     if ($('gIdeas').disabled) return null;
     if (pk && pk.t !== S.made) return ['pGo', 'เลือกเรื่องแล้ว', 'ไปที่ปุ่มทำครบชุด'];
     if (r && on('pClip')) return ['pClip', 'ครบทุกอย่างแล้ว', 'ไปที่ปุ่มสร้างคลิป'];
+    if (r && selfImg() && voiceOk() && !state.shots.size) return ['gMoreS', 'ก็อปพรอมต์ไปทำภาพในแอป Meta', 'ไปที่พรอมต์'];
+    if (r && selfImg() && voiceOk() && missing().length) return ['shotsTag', 'ใส่ภาพที่ยังขาด', 'ไปข้อ 4'];
+    if (r && selfImg() && voiceOk() && !openOk()) return ['openTag', 'ใส่คลิปเปิด', 'ไปข้อ 3'];
     if (r && on('pMore')) return ['pMore', fresh() ? 'บทพร้อมแล้ว' : 'ยังขาดบางอย่าง', fresh() ? 'ไปที่ปุ่มทำครบชุด' : 'ไปที่ปุ่มทำต่อ'];
     if (document.querySelector('label.gidea')) return ['gPick', 'มี 3 เรื่องรออยู่', 'ไปติ๊กเลือกเรื่อง'];
     return ['gIdeas', 'เริ่มจากตรงนี้', 'ไปที่ปุ่มคิด 3 เรื่อง'];
@@ -4705,7 +4708,7 @@ window.__F = (() => {
     const n = next(), e = n && $(n[0]); if (n && barB.textContent !== n[2]) barB.textContent = n[2]; if (n && barT.textContent !== 'ขั้นต่อไป: ' + n[1]) barT.textContent = 'ขั้นต่อไป: ' + n[1];
     if (e === aim) { bar.hidden = !aim || seenAim; return; } if (aim) eye.unobserve(aim); aim = e || null; seenAim = false; if (aim) eye.observe(aim); else bar.hidden = true;
   }
-  setInterval(paintBar, 700); // คีย์ที่เพิ่งพิมพ์ หรืองานที่เพิ่งเขียนเสร็จ ให้แถบตามทัน
+  let sig = ''; setInterval(() => { const q = [!!state.open, !!state.voice, state.shots.size, scriptLines().length].join(); if (q !== sig) { sig = q; paintP(); } else paintBar(); }, 700); // คีย์ที่เพิ่งพิมพ์ หรืองานที่เพิ่งเขียนเสร็จ ให้แถบตามทัน
   barB.addEventListener('click', () => { if (!aim) return; const e = aim; $('s0').open = true; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('aim'); setTimeout(() => e.classList.remove('aim'), 4000); if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); });
   // เรียงเสียงก่อนภาพ: ถ้าเสียงมีปัญหาจะรู้ก่อนเสียค่าภาพ
   async function runAll(pick) {
