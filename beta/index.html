@@ -160,6 +160,15 @@
   #cfg > summary h2::after { content:'แก้'; margin-left:auto; font-size:14px; font-weight:600; color:var(--blue); } #cfg[open] > summary h2::after { content:'ปิด'; }
   #cfg input[type=text], #cfg input[type=password], #cfg select { width:100%; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; font-size:16px; background:#fff; color:var(--ink); }
   #cfg .f { display:block; margin:12px 0 0; font-size:14px; color:var(--mut); } #cfg .f > * { margin-top:4px; }
+  .hbt { margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; } .hbt [hidden] { display:none !important; } #upd { background:#fff; color:var(--blue); border:none; font-weight:700; }
+  #newGo { background:rgba(255,255,255,.16); color:#fff; border:1px solid rgba(255,255,255,.55); font-weight:600; flex:none; } #newGo:hover { background:rgba(255,255,255,.28); }
+  #hist > summary { list-style:none; color:var(--ink); } #hist > summary::-webkit-details-marker { display:none; } #hist > summary h2 { margin:0; } #hist > summary h2::after { content:'เปิดดู'; margin-left:auto; font-size:14px; font-weight:600; color:var(--blue); } #hist[open] > summary h2::after { content:'ปิด'; }
+  .hrow { display:grid; grid-template-columns:45px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--line); } .hv { width:45px; aspect-ratio:9/16; border-radius:6px; background:#e4e8f0; overflow:hidden; } .hv img { width:100%; height:100%; object-fit:cover; display:block; } .hd b { display:block; font-size:15px; line-height:1.4; } .hd span { font-size:13px; color:var(--mut); } .hb { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; align-items:center; } .hb button { font-size:14px; padding:6px 12px; } @media (max-width:560px) { .hrow { grid-template-columns:45px 1fr; } .hb { grid-column:1 / -1; justify-content:flex-start; } }
+  .layers { border:1px solid var(--line); border-radius:12px; margin-bottom:14px; } .ly + .ly { border-top:1px solid var(--line); } .lyh { display:flex; align-items:center; gap:12px; padding:10px 14px; } .lyh .switch { margin:0; } .lyh > span { color:var(--mut); font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; min-width:0; } .lyh > button { font-size:14px; padding:6px 14px; } .lyb { padding:4px 14px 14px; } .lyb.hot { background:#eef5ff; } #s7 .lyb[hidden], #s7 #musicBody[hidden] { display:none !important; }
+  .song { display:grid; grid-template-columns:44px 1fr 34px; align-items:center; gap:10px; padding:6px 0; border-top:1px solid #edf0f5; } .song:first-child { border-top:0; } .song label { display:flex; align-items:center; gap:10px; cursor:pointer; min-width:0; } .song input { width:20px; height:20px; margin:0; flex:none; accent-color:var(--blue); } .st { flex:1; min-width:0; display:grid; grid-template-columns:1fr auto; gap:2px 10px; font-size:15px; } .st b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .st span { color:var(--mut); font-size:13px; } .song.on b { color:var(--blue); } .sbar { grid-column:1 / -1; height:3px; background:#e4e8f0; border-radius:9px; overflow:hidden; } .sbar i { display:block; height:100%; width:0; background:var(--blue); }
+  .s4 { grid-template-columns:repeat(4, 1fr); } @media (max-width:560px) { .s4 { grid-template-columns:1fr 1fr; } } .f2 { font-size:14px; color:var(--mut); margin-top:12px; }
+  .tw { position:relative; } .tw .th { width:100%; display:block; } .redo { position:absolute; right:4px; bottom:4px; width:34px; height:34px; padding:0; border-radius:50%; border:none; justify-content:center; background:rgba(255,255,255,.94); color:var(--blue); font-size:19px; font-weight:700; box-shadow:0 1px 5px rgba(0,0,0,.35); } .redo:hover { background:var(--blue); color:#fff; } .tw.ing::after { content:'กำลังวาด'; position:absolute; inset:0; display:grid; place-items:center; background:rgba(255,255,255,.78); color:var(--blue); font-size:13px; font-weight:700; border-radius:6px; } .tw.ing .redo { display:none; } .tw.new .th { outline:3px solid var(--ok); outline-offset:-3px; }
+  .splay { width:44px; height:44px; padding:0; border-radius:50%; justify-content:center; background:var(--blue); color:#fff; border:none; font-size:15px; } .splay:hover { background:#1466d6; } .sdel { width:34px; height:34px; padding:0; justify-content:center; background:none; border:none; color:var(--mut); font-size:20px; }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; } @media (max-width:560px) { .two { grid-template-columns:1fr; } }
   #wTitle { display:block; font-size:18px; line-height:1.4; margin-top:4px; }
   #pGo, #pMore, #gIdeas { font-size:17px; padding:12px 22px; }
@@ -176,7 +185,7 @@
 <header><div class="in"><div class="logo"><i></i></div><div>
   <h1>Stickman TH</h1>
   <p>เลือกเรื่อง กดทีเดียว ได้คลิปเลย</p>
-</div></div></header>
+</div><div class="hbt"><button id="upd" type="button" hidden>มีเวอร์ชันใหม่ กดอัปเดต</button><button id="newGo" type="button">เริ่มใหม่</button></div></div></header>
 <main>
   <section class="card" id="resumeBox" hidden>
     <h2>⏸️ งานค้าง</h2>
@@ -184,6 +193,14 @@
     <div class="row"><button id="resumeGo" type="button">ทำต่อ</button><button id="resumeDrop" type="button">ทิ้ง เริ่มใหม่</button></div>
   </section>
   <section class="card" id="inApp" hidden style="background:#fff8e8;border-color:#f3c46b"><b>เปิดอยู่ในแอปแชท</b><p class="hint" style="margin:4px 0 0">โหลดคลิปอาจไม่ได้ กดจุดสามจุดมุมขวาบน แล้วเลือกเปิดใน Chrome หรือ Safari (ต้องใส่คีย์ใหม่อีกครั้ง)</p></section>
+  <details class="card" id="hist">
+    <summary><h2>งานของฉัน <span id="hTag" class="tag opt">ยังไม่มี</span></h2></summary>
+    <p class="hint">เว็บเก็บให้เองทุกเรื่องในเครื่องนี้ ปิดแท็บก็ไม่หาย เก็บ 12 งานล่าสุด</p>
+    <div id="hMsg" class="gmsg" role="status" style="min-height:0"></div>
+    <p id="hNone" class="hint">ยังไม่มีงาน</p>
+    <div id="hList"></div>
+  </details>
+
   <details class="card" id="cfg">
     <summary><h2>ตั้งค่า <span id="cfgTag" class="tag bad">ยังไม่ครบ</span></h2></summary>
     <p class="hint">ใส่ครั้งเดียว เว็บจำไว้ในเครื่องนี้ อย่าส่งคีย์ให้ใครหรือแคปหน้าจอ</p>
@@ -194,6 +211,7 @@
     <div class="row" style="margin-top:10px"><button id="eLoad" type="button">โหลดรายชื่อเสียง</button></div>
     <label class="f">เสียงพากย์<select id="eVoice"></select></label>
     <div id="eMsg" class="gmsg" role="status"></div>
+    <label class="f">ตอนเขียนบท<select id="gEff"><option value="medium">คม (คิดนานกว่า)</option><option value="low">ไว</option></select></label>
     <label class="f">ชุดตัวเอกประจำเพจ<input id="gHero" type="text"></label>
   </details>
 
@@ -219,8 +237,9 @@
     <div id="made" hidden>
       <div class="mh"><b>ภาพทุกช็อต</b> <span id="shotsTag" class="tag bad">ยังไม่มีภาพ</span></div>
       <div id="sheet"></div>
-      <p class="hint" style="margin-top:8px">ภาพไหนเพี้ยน แตะภาพนั้นแล้วกดวาดใหม่ หรือพิมพ์บอกว่าอยากแก้อะไร</p>
+      <p class="hint" style="margin-top:8px">ภาพไหนเพี้ยนหรือไม่เข้าพวก กด ↻ วาดใหม่ได้ทันที ภาพละราว 0.4 บาท กดหลายภาพพร้อมกันได้ แตะที่ภาพเพื่อดูใหญ่ พิมพ์บอกจุดที่อยากแก้ หรือเอาภาพเดิมกลับ</p>
       <p id="shotMsg" class="hint"></p>
+      <div id="iNote" class="gmsg" role="status"></div>
       <details class="mk"><summary>บทกับเสียง</summary>
         <textarea id="script" placeholder="วางบทตรงนี้ บรรทัดละ 1 ประโยค"></textarea>
         <p class="hint">แก้บทได้ บรรทัดละ 1 ประโยค ห้ามเพิ่มหรือลดบรรทัด แก้แล้วกดพากย์ใหม่</p>
@@ -246,15 +265,9 @@
     <h2><span class="n">3</span> สร้างคลิป</h2>
     <p id="goHint" class="hint">ทำขั้นที่ 2 ให้ครบก่อน ปุ่มนี้จะกดได้เอง</p>
     <div class="row" style="margin-bottom:10px"><input id="outName" type="text" placeholder="ชื่อไฟล์คลิป เช่น กระป๋องสังกะสีของยาย v1"></div>
-    <div class="row"><button id="go" type="button">สร้างคลิป</button></div>
-    <div class="barw"><div id="bar"></div></div><div id="barLabel"></div>
-    <div id="log"></div>
-    <div id="result" hidden><video id="preview" controls playsinline></video>
-      <div class="row"><a id="dl" href="#">ดาวน์โหลด</a><button id="share" type="button" hidden>บันทึก / แชร์คลิป</button><a id="dlWav" href="#" hidden style="color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700">โหลดไฟล์เสียงแยก</a></div>
-      <p class="hint" style="margin-top:8px">iPhone: กด "บันทึก / แชร์คลิป" แล้วเลือก "บันทึกวิดีโอ" คลิปจะเข้าแอปรูปภาพ · Android: กดดาวน์โหลด คลิปจะอยู่ในโฟลเดอร์ Download</p></div>
-    <div id="capBox" class="gbox" hidden><div class="ghead"><div class="gh"><b>แคปชันโพสต์</b></div><button id="capCopy" type="button">ก็อป</button></div><pre id="capText"></pre></div>
-    <details class="mk"><summary>ปรับซับ</summary>
-    <label class="switch"><input id="subOn" type="checkbox"> ใส่ซับ (ไทยสีขาว + อังกฤษสีเหลือง ขึ้นทีละวรรคตามเสียง)</label>
+    <div class="mh" style="margin-bottom:8px"><b>เลเยอร์ในคลิป</b><span class="hint" style="margin:0">ติ๊กเอา ไม่ติ๊กไม่ใส่</span></div>
+    <div class="layers"><div class="ly"><div class="lyh"><label class="switch"><input id="subOn" type="checkbox"> <b>ซับ</b></label><span id="lySub"></span><button type="button" data-ly="lySubB">ปรับ</button></div><div id="lySubB" class="lyb" hidden><label class="switch" style="margin-bottom:12px"><input id="subEnOn" type="checkbox" checked> ใส่ภาษาอังกฤษด้วย</label>
+    
     <div id="subBody" class="subwrap" style="margin-top:12px">
       <div class="subctl">
         <div class="grid" style="margin-top:0">
@@ -285,19 +298,17 @@
         <div class="fbtns"><button id="subCenter" type="button">จัดกึ่งกลางแนวนอน</button><button id="subLock" type="button">🔓 ล็อค</button></div>
       </div>
     </div>
-  </details>
-    <details class="mk"><summary>ใส่เพลง <span id="musicTag" class="tag opt">ไม่ใส่ก็ได้</span></summary>
-    <p class="hint">เพลงจะวนให้เองจนจบคลิป เบาลงตอนมีเสียงพากย์ แล้วค่อยๆ จบ ใช้เพลงที่มีสิทธิ์ใช้เท่านั้น ไม่งั้นคลิปอาจโดนปิดเสียง</p>
-    <div class="row"><label class="btn">เลือกเพลง (mp3, wav, m4a)<input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a"></label></div>
-    <div id="musicBody" hidden>
+  </div></div><div class="ly"><div class="lyh"><label class="switch"><input id="musOn" type="checkbox"> <b>เพลง</b></label><span id="lyMus"></span><button type="button" data-ly="lyMusB">ปรับ</button></div><div id="lyMusB" class="lyb" hidden><p class="hint" id="songNone">ยังไม่มีเพลง กดเพิ่มเพลง หรือลากไฟล์เพลงมาวางตรงนี้ เลือกหลายไฟล์พร้อมกันได้ ใส่ครั้งเดียวเว็บจำไว้</p><div id="songs"></div>
+      <div class="row" style="margin-top:10px"><label class="btn">เพิ่มเพลง<input id="songFile" type="file" multiple accept="audio/*,video/mp4,.mp3,.m4a,.mp4,.wav"></label></div><div id="mMsg" class="gmsg" role="status"></div><div id="musicBody" hidden>
       <div class="rng">ความดังเพลง <input id="musicVol" type="range" min="0" max="100" step="5" value="50"><b id="musicVolV">พอดี</b></div>
-      <div class="rng"><label for="musicStart">เริ่มเพลงที่วินาที</label> <input id="musicStart" type="number" inputmode="numeric" min="0" value="0"></div>
-      <div class="row" style="margin-top:10px"><button id="musicTry" type="button">ฟังตัวอย่างกับเสียงพากย์</button><button id="musicDel" type="button">ลบเพลงออก</button></div>
+      <div class="row" style="margin-top:4px"><button id="volStd" type="button" style="font-size:14px;padding:6px 14px">ค่ามาตรฐาน</button><span class="hint" style="margin:0">เพลงเบาลงเองตอนมีเสียงพากย์ ไม่กลบเสียงพูด</span></div>
+      <div class="f2">ใช้เพลง<div class="seg s4"><label><input type="radio" name="mseg" value="0"> ทั้งเพลง</label><label><input type="radio" name="mseg" value="20"> 20 วิ</label><label><input type="radio" name="mseg" value="30"> 30 วิ</label><label><input type="radio" name="mseg" value="40"> 40 วิ</label></div></div>
+      <p class="hint" style="margin:6px 0 0">เพลงสั้นกว่าคลิป เว็บวนต่อให้เองจนจบ โดยหาจุดที่ทำนองใกล้กันที่สุดแล้วไขว้เสียง ท่อนจริงอาจต่างจากที่เลือกได้ราว 3 วิ</p>
+      <div class="rng"><label for="musicStart">เริ่มเพลงที่วินาที</label> <input id="musicStart" type="number" inputmode="numeric" min="0" value="0"></div><input id="musicSeg" type="hidden" value="0">
+      <div class="row" style="margin-top:10px"><button id="musicTry" type="button">ฟังคู่กับเสียงพากย์</button><button id="seamTry" type="button">ฟังรอยต่อ</button></div>
       <audio id="musicPrev" controls hidden></audio>
       <p id="musicMsg" class="hint" style="margin:8px 0 0"></p>
-    </div>
-  </details>
-    <details class="mk"><summary>ปุ่มกดติดตาม</summary><label class="switch" style="margin:6px 0 4px"><input id="followOn" type="checkbox" checked> ใส่ปุ่มกดติดตามเพจ 4 วินาทีท้ายคลิป (จบพร้อมคลิป)</label><div class="grid" id="followBox" style="margin:6px 0 10px">
+    </div></div></div><div class="ly"><div class="lyh"><label class="switch"><input id="followOn" type="checkbox" checked> <b>ปุ่มกดติดตาม</b></label><span id="lyFol"></span><button type="button" data-ly="lyFolB">ปรับ</button></div><div id="lyFolB" class="lyb" hidden><div class="grid" id="followBox" style="margin:6px 0 10px">
       <div class="fpages"><span>ปุ่มติดตามของเพจ</span>
         <label class="fpage"><input type="radio" name="fpage" value="suefa" checked><b>นิทานเสื้อฟ้า Stories</b></label>
         <label class="fpage"><input type="radio" name="fpage" value="dam"><b>Nana stories</b></label>
@@ -317,7 +328,14 @@
           <div class="fbtns"><button id="followCenter" type="button">จัดกึ่งกลาง</button><button id="followReset" type="button">ค่าเริ่มต้น</button><button id="followLock" type="button">🔓 ล็อค</button></div>
         </div>
       </div>
-    </div></details>
+    </div></div></div></div>
+    <div class="row"><button id="go" type="button">สร้างคลิป</button></div>
+    <div class="barw"><div id="bar"></div></div><div id="barLabel"></div>
+    <div id="log"></div>
+    <div id="result" hidden><video id="preview" controls playsinline></video>
+      <div class="row"><a id="dl" href="#">ดาวน์โหลด</a><button id="share" type="button" hidden>บันทึก / แชร์คลิป</button><a id="dlWav" href="#" hidden style="color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;font-weight:700">โหลดไฟล์เสียงแยก</a></div>
+      <p class="hint" style="margin-top:8px">iPhone: กด "บันทึก / แชร์คลิป" แล้วเลือก "บันทึกวิดีโอ" คลิปจะเข้าแอปรูปภาพ · Android: กดดาวน์โหลด คลิปจะอยู่ในโฟลเดอร์ Download</p></div>
+    <div id="capBox" class="gbox" hidden><div class="ghead"><div class="gh"><b>แคปชันโพสต์</b></div><button id="capCopy" type="button">ก็อป</button></div><pre id="capText"></pre></div>
     <details class="mk"><summary>ค่าละเอียด (ปกติไม่ต้องแก้)</summary>
       <div class="grid">
         <label>จับจังหวะเสียง
@@ -343,6 +361,7 @@
   </section>
 
   <div id="old" hidden>
+<input id="musicFile" type="file"><button id="musicDel" type="button">x</button><span id="musicTag" class="tag opt">ไม่ใส่ก็ได้</span>
   <details class="card" id="s0old" open>
     <summary><h2><span class="n">+</span> สร้างเรื่อง</h2></summary>
     <p class="hint">เลือกแนว แล้วได้บทพากย์กับพรอมต์ภาพครบทั้งเรื่อง ถ้ามีบทอยู่แล้ว ข้ามไปข้อ 1 ได้เลย</p>
@@ -495,9 +514,9 @@
     <div class="sdb">
       <div class="sdv"><button id="sdPrev" type="button" aria-label="ภาพก่อนหน้า">‹</button><div><img id="sdImg" alt=""><div id="sdEmpty">ยังไม่มีภาพ</div></div><button id="sdNext" type="button" aria-label="ภาพถัดไป">›</button></div>
       <p id="sdLine"></p>
-      <div class="row"><label class="btn gmain" id="sdPick">เปลี่ยนภาพ<input id="sdFile" type="file" accept="image/*"></label><button id="sdCopy" type="button">ก็อปพรอมต์ช็อตนี้</button><button id="sdDel" type="button">ลบภาพ</button></div>
+      <div class="row"><button id="sdRe" class="gmain" type="button"></button><button id="sdBack" type="button" hidden>เอาภาพเดิมกลับ</button><label class="btn" id="sdPick">ใส่ภาพเอง<input id="sdFile" type="file" accept="image/*"></label><button id="sdCopy" type="button" hidden>ก็อป</button><button id="sdDel" type="button">ลบภาพ</button></div>
       <textarea id="sdHow" placeholder="อยากแก้อะไร เช่น เอาคนข้างหลังออก หรือ เปลี่ยนเสื้อลุงเป็นสีฟ้า"></textarea>
-      <div class="row"><button id="sdEdit" type="button"></button><button id="sdRe" type="button"></button></div>
+      <div class="row"><button id="sdEdit" type="button"></button></div>
       <p id="sdAttach"></p><p id="sdMsg" role="status"></p>
     </div>
   </dialog>
@@ -2562,7 +2581,7 @@ async function drawSheet() {
     if (blob) { const cv = await thumbOf(blob); if (run !== sheetRun) return; if (cv.dataset.broken) c.classList.add('broken'); c.appendChild(cv); c.setAttribute('aria-label', 'ช็อต ' + k); }
     else { c.classList.add('miss'); c.setAttribute('aria-label', `ช็อต ${k} ยังไม่มีภาพ`); const p = document.createElement('i'); p.textContent = '+'; c.appendChild(p); }
     const lb = document.createElement('span'); lb.textContent = k; c.appendChild(lb);
-    tiles.push(c);
+    tiles.push(window.__tile ? window.__tile(c, k, !!blob) : c);
   }
   if (run === sheetRun) $('sheet').replaceChildren(...tiles);
 }
@@ -2594,7 +2613,7 @@ async function drawSheet() {
   $('sdFile').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f || busy()) return;
     try { (await createImageBitmap(f)).close(); } catch (err) { $('sdMsg').textContent = 'เปิดภาพนี้ไม่ได้ ลองไฟล์อื่น'; return; }
-    state.shots.set(cur, f); paint(); $('sdMsg').textContent = 'ใส่ภาพใหม่แล้ว'; refreshShotsInfo(); drawSheet();
+    state.shots.set(cur, f); if (window.__keep) window.__keep('shot', cur, f); paint(); $('sdMsg').textContent = 'ใส่ภาพใหม่แล้ว'; refreshShotsInfo(); drawSheet();
   });
   $('sdDel').addEventListener('click', () => { if (busy()) return; state.shots.delete(cur); refreshShotsInfo(); drawSheet(); if (sheetNums().includes(cur)) paint(); else close(); });
   $('sdCopy').addEventListener('click', e => { const p = window.__gen.shotPrompt(cur, scriptLines()[cur - 1]); if (p) window.__gen.copy(p.text, e.currentTarget); });
@@ -2752,30 +2771,64 @@ function trimSilence(m) {
   while (b - B > a && rmsOf(m, b - B, b) < 0.003) b -= B;
   return m.subarray(a, b);
 }
-// วนเพลงให้ยาวพอ เบาลงตอนมีเสียงพูด ดังขึ้นตอนเว้นช่วง เฟดเข้าออก
-function mixMusic(voice, music, level, startSec, fadeOut) {
-  let m = trimSilence(music); const st = Math.floor(Math.max(0, startSec || 0) * SR);
-  if (st && st < m.length - 5 * SR) { const h = m.subarray(st); m = h; }
-  if (m.length < SR) throw new Error('เพลงสั้นเกินไป หรือไฟล์ไม่มีเสียง');
-  const N = voice.length, vL = loudness(voice) || 0.1, mL = loudness(m) || 0.1;
-  const duck = vL / mL * Math.pow(10, (-28 + level * 0.2) / 20), lift = duck * Math.pow(10, 7 / 20);
-  const XF = Math.min(Math.round(1.5 * SR), Math.floor(m.length / 4)), hop = m.length - XF;
-  const out = new Float32Array(N), B = Math.round(0.02 * SR), thr = vL * 0.1;
-  let g = 0, talk = 0, peak = 0; const up = Math.min(1, 0.02 / 0.5), down = Math.min(1, 0.02 / 0.08), hold = Math.round(0.45 / 0.02);
+// ---------- วนเพลงแบบเนียน ----------
+// เทียบเสียงสองช่วงจากพลังงาน 24 ย่านความถี่ หาจุดวนที่ฟังต่อกันสนิทที่สุด
+function musicFeat(m, from, sec) {
+  const D = 4, FR = SR / D, N = 512, hop = 240, n = Math.min(Math.floor(sec * FR), Math.floor((m.length - from) / D)), F = Math.max(0, Math.floor((n - N) / hop)), K = 24, out = new Float32Array(F * K);
+  const re = new Float32Array(N), im = new Float32Array(N), win = Float32Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N)), edge = Array.from({ length: K + 1 }, (_, i) => Math.round(2 * Math.pow(120, i / K)));
+  for (let f = 0; f < F; f++) {
+    for (let i = 0; i < N; i++) { const p = from + (f * hop + i) * D; re[i] = (m[p] + m[p + 1] + m[p + 2] + m[p + 3]) / 4 * win[i]; im[i] = 0; }
+    for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { const t = re[i]; re[i] = re[j]; re[j] = t; } }
+    for (let L = 2; L <= N; L <<= 1) { const a = -2 * Math.PI / L, wr = Math.cos(a), wi = Math.sin(a), h = L >> 1; for (let i = 0; i < N; i += L) { let cr = 1, ci = 0; for (let k = 0; k < h; k++) { const x = i + k + h, tr = re[x] * cr - im[x] * ci, ti = re[x] * ci + im[x] * cr; re[x] = re[i + k] - tr; im[x] = im[i + k] - ti; re[i + k] += tr; im[i + k] += ti; const q = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = q; } } }
+    for (let k = 0; k < K; k++) { let e = 0, c = 0; for (let b = edge[k]; b < Math.max(edge[k] + 1, edge[k + 1]); b++) { e += re[b] * re[b] + im[b] * im[b]; c++; } out[f * K + k] = Math.log(1e-5 + e / c); }
+  }
+  return { F, K, v: out, fps: FR / hop };
+}
+// คืนท่อนที่จะวน (hop = ความยาวท่อน, XF = ช่วงไขว้เสียง) seg = 0 ใช้ทั้งเพลง
+function loopPlan(m, seg) {
+  const win = 2.5, B = Math.round(0.1 * SR), lv = loudness(m) || 0.1; let end = m.length; while (end > 8 * SR && rmsOf(m, end - 10 * B, end) < lv * 0.55) end -= B; // ตัดหางที่เฟดเบาลงทิ้ง
+  let st = 0; while (st < end * 0.2 && rmsOf(m, st, st + 5 * B) < lv * 0.45) st += B; // ข้ามหัวเพลงที่ค่อยๆ ดัง ใช้เฉพาะรอบวน
+  const XF0 = Math.round(Math.min(2, (end - st) / SR / 5) * SR), want = seg ? Math.min(seg * SR, end - st - XF0) : end - st - XF0, lo = seg ? Math.max(4 * SR, want - 3 * SR) : Math.max(4 * SR, want * 0.72), hi = seg ? Math.min(end - st - XF0, want + 3 * SR) : want;
+  if (hi - lo < 0.2 * SR) return { st, hop: Math.max(SR, Math.round(want)), XF: XF0, sim: 0 };
+  const A = musicFeat(m, st, win), span = (hi - lo) / SR + win, C = musicFeat(m, st + Math.round(lo), span); let best = -9, at = 0; const S = [];
+  for (let o = 0; o + A.F <= C.F; o++) { let ab = 0, aa = 0, cc = 0, ma = 0, mc = 0; const n = A.F * A.K; for (let i = 0; i < n; i++) { ma += A.v[i]; mc += C.v[o * C.K + i]; } ma /= n; mc /= n; for (let i = 0; i < n; i++) { const x = A.v[i] - ma, y = C.v[o * C.K + i] - mc; ab += x * y; aa += x * x; cc += y * y; } const r = ab / Math.sqrt(aa * cc + 1e-9) - Math.min(0.3, Math.abs(ma - mc) * 0.05); S.push(r); if (r > best) { best = r; at = o; } }
+  let hop = Math.round(lo + at / C.fps * SR); // เลื่อนละเอียดให้คลื่นเสียงตรงกัน
+  const R = Math.round(0.02 * SR), W = Math.round(0.35 * SR), p0 = st + Math.round(XF0 / 2) - (W >> 1); let bc = -9, bd = 0;
+  const corr = d => { let ab = 0, aa = 0, cc = 0; for (let i = 0; i < W; i += 6) { const x = m[p0 + i] || 0, y = m[p0 + hop + d + i] || 0; ab += x * y; aa += x * x; cc += y * y; } return ab / Math.sqrt(aa * cc + 1e-12); };
+  for (let d = -R; d <= R; d += 4) { const c = corr(d); if (c > bc) { bc = c; bd = d; } } const d0 = bd; for (let d = d0 - 4; d <= d0 + 4; d++) { const c = corr(d); if (c > bc) { bc = c; bd = d; } }
+  hop = Math.min(m.length - st - XF0 - 1, hop + bd); return { st, hop, XF: XF0, sim: best, c: Math.max(0, bc) };
+}
+// เกลี่ยความดังทั้งเพลงให้ใกล้กัน ท่อนเบาไม่หาย ท่อนดังไม่กลบเสียงพากย์
+function levelMusic(m) {
+  const H = Math.round(0.25 * SR), n = Math.ceil(m.length / H), e = new Float32Array(n), g = new Float32Array(n + 1), ref = loudness(m) || 0.1, R = 8, out = new Float32Array(m.length);
+  for (let i = 0; i < n; i++) e[i] = rmsOf(m, i * H, Math.min(m.length, (i + 1) * H)) ** 2;
+  for (let i = 0; i < n; i++) { let a = 0, c = 0; for (let k = Math.max(0, i - R); k <= Math.min(n - 1, i + R); k++) { a += e[k]; c++; } g[i] = Math.min(3.2, Math.max(0.35, Math.pow(ref / Math.max(Math.sqrt(a / c), ref * 0.05), 0.8))); } g[n] = g[n - 1];
+  for (let i = 0; i < n; i++) { const a = i * H, b = Math.min(m.length, a + H), d = (g[i + 1] - g[i]) / H; let q = g[i]; for (let k = a; k < b; k++) { out[k] = m[k] * q; q += d; } }
+  return out;
+}
+// ปูเพลงให้ยาว N: เล่นตั้งแต่ต้นท่อน ถึงจุดวนแล้วไขว้กลับไปต้นท่อน ความดังไม่กระโดด
+function musicBed(m, N, seg) {
+  const out = new Float32Array(N); if (!seg && m.length >= N) { out.set(m.subarray(0, N)); return { out, loops: 0, plan: null }; }
+  const L = loopPlan(m, seg), { st, hop, XF } = L, c = L.c || 0, base = seg ? st : 0, first = st - base + hop, GL = Math.min(hop, 6 * SR); out.set(m.subarray(base, base + Math.min(N, first)));
+  const t0 = rmsOf(m, Math.max(0, st + hop - 2 * SR), st + hop), t1 = rmsOf(m, st + (XF >> 1), st + (XF >> 1) + 2 * SR), q = Math.min(2.5, Math.max(0.4, t0 / (t1 || 1e-6))), body = new Float32Array(hop); // ต้นท่อนดังเท่าท้ายท่อน แล้วค่อยๆ กลับเข้าที่ใน 6 วิ
+  for (let p = 0; p < hop; p++) { let s = m[st + p]; if (p < GL) s *= 1 + (q - 1) * 0.5 * (1 + Math.cos(Math.PI * p / GL)); if (p < XF) { const w = p / XF * Math.PI / 2, a = Math.sin(w), b = Math.cos(w); s = (s * a + m[st + hop + p] * b) / Math.sqrt(1 + 2 * c * a * b); } body[p] = s; }
+  let loops = 0; for (let i = first; i < N; i += hop) { out.set(i + hop <= N ? body : body.subarray(0, N - i), i); loops++; }
+  return { out, loops, plan: L, first };
+}
+// เบาลงตอนมีเสียงพูด ดังขึ้นตอนเว้นช่วง เฟดเข้าออก ระดับ 50 = เพลงเบากว่าเสียงพากย์ 20 dB
+function mixMusic(voice, music, level, startSec, fadeOut, seg) {
+  let m = trimSilence(music); const st = Math.floor(Math.max(0, startSec || 0) * SR); if (st && st < m.length - 5 * SR) m = m.subarray(st);
+  if (m.length < SR) throw new Error('เพลงสั้นเกินไป หรือไฟล์ไม่มีเสียง'); m = levelMusic(m);
+  const N = voice.length, vL = loudness(voice) || 0.1, mL = loudness(m) || 0.1, bed = musicBed(m, N, seg || 0), b = bed.out; mixMusic.last = { loops: bed.loops, sec: bed.plan ? bed.plan.hop / SR : 0, first: bed.first };
+  const duck = vL / mL * Math.pow(10, (-30 + level * 0.2) / 20), lift = duck * Math.pow(10, 5 / 20), out = new Float32Array(N), B = Math.round(0.02 * SR), thr = vL * 0.1, FI = 0.6 * SR, FO = fadeOut * SR;
+  let g = 0, talk = 0, peak = 0; const up = 0.02 / 0.6, down = 0.02 / 0.08, hold = Math.round(0.6 / 0.02);
   for (let i0 = 0; i0 < N; i0 += B) {
-    const i1 = Math.min(N, i0 + B), ahead = Math.min(N, i0 + 5 * B); // มองล่วงหน้า 0.1 วิ ให้เพลงเบาก่อนเสียงขึ้น
-    if (rmsOf(voice, i0, ahead) > thr) talk = hold; else if (talk > 0) talk--;
-    const target = talk ? duck : lift, g1 = g + (target - g) * (i0 === 0 ? 1 : target < g ? down : up); if (i0 === 0) g = g1;
-    for (let i = i0; i < i1; i++) {
-      const p = i % hop, first = i < hop; let s = m[p];
-      if (p < XF && !first) { const w = p / XF; s = s * Math.sqrt(w) + m[hop + p] * Math.sqrt(1 - w); }
-      let k = g + (g1 - g) * (i - i0) / B; if (i < 0.6 * SR) k *= i / (0.6 * SR);
-      const left = N - i; if (left < fadeOut * SR) { const w = left / (fadeOut * SR); k *= w * w; }
-      const y = voice[i] + s * k; out[i] = y; const ay = y < 0 ? -y : y; if (ay > peak) peak = ay;
-    }
+    const i1 = Math.min(N, i0 + B), ahead = Math.min(N, i0 + 5 * B); if (rmsOf(voice, i0, ahead) > thr) talk = hold; else if (talk > 0) talk--; // มองล่วงหน้า 0.1 วิ ให้เพลงเบาก่อนเสียงขึ้น
+    const target = talk ? duck : lift, g1 = g + (target - g) * (i0 === 0 ? 1 : target < g ? down : up); if (i0 === 0) g = g1; const d = (g1 - g) / B; let k = g;
+    for (let i = i0; i < i1; i++) { let w = k; if (i < FI) w *= i / FI; if (N - i < FO) { const z = (N - i) / FO; w *= z * z; } const y = voice[i] + b[i] * w; out[i] = y; k += d; if (y > peak) peak = y; else if (-y > peak) peak = -y; }
     g = g1;
   }
-  if (peak > 0.98) { const q = 0.98 / peak; for (let i = 0; i < N; i++) out[i] *= q; }
+  if (peak > 0.98) { const z = 0.98 / peak; for (let i = 0; i < N; i++) out[i] *= z; }
   return out;
 }
 const MUSKEY = 'stickman-th-music';
@@ -2794,8 +2847,8 @@ $('musicTry').addEventListener('click', async () => {
   try {
     if (!state.voice) throw new Error('ยังไม่มีเสียงพากย์');
     const v = trimSilence(await decodeVoice(state.voice)), m = await decodeVoice(state.music), n = Math.min(v.length, 20 * SR), pad = new Float32Array(n + 3 * SR); pad.set(v.subarray(0, n));
-    const a = $('musicPrev'); if (a.src) URL.revokeObjectURL(a.src); a.src = URL.createObjectURL(wavBlob(mixMusic(pad, m, num('musicVol'), num('musicStart'), 2.5))); a.hidden = false;
-    $('musicMsg').textContent = 'กดเล่นฟังได้เลย ดังหรือเบาไปก็เลื่อนแล้วกดฟังใหม่'; a.play().catch(() => {});
+    const a = $('musicPrev'); if (a.src) URL.revokeObjectURL(a.src); a.src = URL.createObjectURL(wavBlob(mixMusic(pad, m, num('musicVol'), num('musicStart'), 2.5, num('musicSeg')))); a.hidden = false;
+    $('musicMsg').textContent = 'กำลังเล่นคู่กับเสียงพากย์ เลื่อนความดังได้เลย เสียงจะเปลี่ยนตาม'; a.play().catch(() => {});
   } catch (e) { $('musicMsg').textContent = e.message || String(e); }
   b.disabled = false;
 });
@@ -3123,7 +3176,7 @@ const JOBDB = (() => {
     clearChunks: () => tx('chunks', 'readwrite', s => s.clear()),
   };
 })();
-const FIELDS = ['script', 'subTh', 'subEn', 'subMode', 'subPos', 'subSize', 'outName', 'followPage', 'followName', 'followSub', 'followY', 'followSz', 'syncMode', 'openLines', 'minLen', 'zoom', 'pauseB', 'pauseW', 'tail', 'quality', 'musicVol', 'musicStart'];
+const FIELDS = ['script', 'subTh', 'subEn', 'subMode', 'subPos', 'subSize', 'outName', 'followPage', 'followName', 'followSub', 'followY', 'followSz', 'syncMode', 'openLines', 'minLen', 'zoom', 'pauseB', 'pauseW', 'tail', 'quality', 'musicVol', 'musicStart', 'musicSeg'];
 async function saveInputs() {
   const vals = {}; FIELDS.forEach(id => (vals[id] = $(id).value));
   vals.subOn = $('subOn').checked; vals.subX = subState.x; vals.followOn = $('followOn').checked; vals.followX = followState.x;
@@ -3383,7 +3436,7 @@ async function prepare(soft) {
   }
   if (state.music) {
     progress(0.055, 'ใส่เพลง'); await sleep(0);
-    try { plan.audio = mixMusic(plan.audio, await decodeVoice(state.music), num('musicVol'), num('musicStart'), 2.5); log(`ใส่เพลง ${state.music.name} วนจนจบ และเบาลงตอนพากย์`, 'good'); }
+    try { plan.audio = mixMusic(plan.audio, await decodeVoice(state.music), num('musicVol'), num('musicStart'), 2.5, num('musicSeg')); log(`ใส่เพลง ${state.music.name}` + (mixMusic.last.loops ? ` วนท่อนละ ${mixMusic.last.sec.toFixed(0)} วิ ต่อเนียน ${mixMusic.last.loops} รอบ` : ' ยาวพอ ไม่ต้องวน') + ' และเบาลงตอนพากย์', 'good'); }
     catch (e) { throw new Error('ใส่เพลงไม่ได้: ' + (e.message || e) + ' ลองไฟล์ mp3 อื่น หรือกดลบเพลงออก'); }
   }
   plan.follow = followSettings();
@@ -3412,7 +3465,7 @@ async function runJob(resumeJob) {
     state.result = URL.createObjectURL(blob);
     state.file = new File([blob], name, { type: 'video/mp4' });
     $('dl').href = state.result; $('dl').download = name; $('dl').textContent = `ดาวน์โหลด ${name}`;
-    $('preview').src = state.result; $('result').hidden = false;
+    $('preview').src = state.result; $('result').hidden = false; if (window.__onClip) window.__onClip(state.file);
     const canShare = !!(navigator.canShare && navigator.canShare({ files: [state.file] }));
     $('share').hidden = !canShare;
     if (out.wav) {
@@ -3493,7 +3546,7 @@ function subLinesTH(lines) {
   return lines.map(l => chunkThai(l, mode));
 }
 function subLinesEN(n, counts) {
-  const raw = $('subEn').value.split(/\r?\n/).map(s => s.trim()), L = raw.length === n ? raw : raw.filter(Boolean); // จำนวนบรรทัดเท่าบท: บรรทัดว่างแปลว่าไม่มีซับช็อตนั้น
+  const raw = ($('subEnOn') && !$('subEnOn').checked ? '' : $('subEn').value).split(/\r?\n/).map(s => s.trim()), L = raw.length === n ? raw : raw.filter(Boolean); // จำนวนบรรทัดเท่าบท: บรรทัดว่างแปลว่าไม่มีซับช็อตนั้น
   return Array.from({ length: n }, (_, i) => {
     const line = L[i] || '', k = counts[i];
     if (!line) return Array(k).fill('');
@@ -3743,18 +3796,17 @@ async function refreshSubPreview() {
 // ---- ค่าเพลงที่จำไว้ ----
 try { localStorage.removeItem('stickman-th-tab'); const m = JSON.parse(localStorage.getItem(MUSKEY) || 'null'); if (m) { $('musicVol').value = m.v; $('musicStart').value = m.s; } } catch (e) {}
 musicVals();
-JOBDB.get('music').then(m => { if (m && !state.music) setMusic(new File([toBlob(m)], m.name || 'เพลง', { type: m.type || '' }), true); }).catch(() => {});
 </script>
 <script>// ---------- สูตรเรื่อง Stickman TH (แก้ข้อความตรงนี้ได้เลย) ----------
 window.__F = (() => {
   const S2 = 'ภาพการ์ตูน 2 มิติ แนวตั้ง 9:16 เส้นขอบสีดำ ลงสีเรียบ ฉากเรียบง่าย โทนสีอุ่น',
     B2 = 'ตัวละคร stickman หัวกลมใหญ่สีครีม หัวเกลี้ยง ตาจุดดำ 2 จุด ปากเส้นเดียว ไม่มีจมูก ไม่มีหู แขนขาดำ มือกลมดำ',
-    N2 = 'ไม่มีตัวหนังสือ ไม่มีตัวเลข';
+    N2 = 'ไม่มีตัวหนังสือ ไม่มีตัวเลข ไม่มีกรอบคำพูด';
   const G = (k, l, m, t) => ({ k, l, m, t });
   return {
     system: `คุณเป็นนักเขียนนิทานสอนใจภาษาไทยสำหรับคลิปแนวตั้ง เล่าด้วยผู้บรรยายคนเดียว ภาพเป็นตัวการ์ตูนหัวกลม คนดูหลักอายุ 25-44 ปี
 กฎการเขียนบท
-- 1 บรรทัด = 1 ประโยค = 1 ภาพ อ่านออกเสียงบรรทัดละ 2-5 วินาที เว้นวรรคตรงช่วงหายใจ
+- 1 บรรทัด = 1 ประโยค = 1 ภาพ อ่านออกเสียงบรรทัดละ 2-5 วินาที ทุกบรรทัดที่ยาวเกิน 20 ตัวอักษรต้องเว้นวรรค 1-2 ที่ตรงที่คนหยุดหายใจ เพราะซับตัดตามวรรคนี้
 - 3 บรรทัดแรกคือฮุก จบภายใน 8-10 วินาที: ใครอยู่ในสถานการณ์ไหน แล้ว "แต่กลับ" ทำสิ่งที่สวนทาง ห้ามบอกเหตุผล ห้ามเริ่มด้วยกาลครั้งหนึ่ง ห้ามทักทาย
 - ตัวละครไม่มีชื่อ เรียกตามบทบาท เช่น ลุงขายผัก แม่ ลูกชาย เจ้าของร้าน
 - บทพูดเป็นภาษาบ้านๆ เป็นธรรมชาติเหมือนคนจริงพูด และแยกบรรทัดจากบทบรรยาย ไม่ต้องใส่เครื่องหมายคำพูด
@@ -3851,8 +3903,8 @@ window.__F = (() => {
 [เฟรมแรก] ตัวละคร | ชื่อฉาก | ภาพเดียวที่เห็นความย้อนแย้งของบรรทัดที่ 1
 [วิดีโอเปิด] ตัวละครขยับเล็กๆ 1 อย่าง | ฉากขยับเล็กๆ 1 อย่าง
 [แฮชแท็ก] แฮชแท็กเดียวที่ตรงกับเรื่อง
-[1] ประโยคบทบรรทัดที่ 1
-[2] ประโยคบทบรรทัดที่ 2 || ตัวละคร | ชื่อฉาก | ภาพที่เห็น
+[1] วรรคหน้าของประโยค วรรคหลังของประโยค
+[2] วรรคหน้าของประโยค วรรคหลังของประโยค || ตัวละคร | ชื่อฉาก | ภาพที่เห็น
 ทำแบบเดียวกันจนถึง [{n}] ต้องครบทุกเลข ห้ามข้าม ห้ามรวมบรรทัด
 กฎของภาพ ต้องง่ายที่สุด เพราะ AI วาดภาพเพี้ยนง่าย
 - 1 ภาพ = 1 การกระทำ เขียนไม่เกิน 15 คำ บอกแค่ ใคร ทำอะไร กับของอะไร กลางวันหรือกลางคืน
@@ -3889,7 +3941,7 @@ window.__F = (() => {
   let F = null, story = null, ctl = null, stopped = false;
   // แม่แบบพรอมต์ดินปั้น ใช้ช่องเดียวกับแม่แบบ 2D
   const CL = 'ภาพปั้นดินน้ำมัน (claymation) แนวตั้ง 9:16 ฉากเรียบง่าย ของน้อยชิ้น แสงนุ่ม โทนสีอุ่น ไม่มีเส้นขอบดำ',
-    CB = 'ตัวละครดินปั้นหัวกลมใหญ่สีครีม หัวเกลี้ยง ตาจุดดำ 2 จุด ปากเส้นเดียว ไม่มีจมูก ไม่มีหู แขนขาดำ มือกลมดำ', CN = 'ไม่มีตัวหนังสือ ไม่มีตัวเลข';
+    CB = 'ตัวละครดินปั้นหัวกลมใหญ่สีครีม หัวเกลี้ยง ตาจุดดำ 2 จุด ปากเส้นเดียว ไม่มีจมูก ไม่มีหู แขนขาดำ มือกลมดำ', CN = 'ไม่มีตัวหนังสือ ไม่มีตัวเลข ไม่มีกรอบคำพูด';
   const CLAY = {
     char: `${CL}\n${CB}\nคนเดียว เต็มตัว ยืนหันหน้าเข้ากล้อง พื้นหลังขาวล้วน {desc}\n${CN}`,
     scene: `${CL}\nฉากเปล่า ไม่มีคน {desc}\n${CN}`,
@@ -4065,7 +4117,7 @@ window.__F = (() => {
   }
   function useScript(r) {
     $('script').value = r.lines.filter(Boolean).join('\n'); $('script').dispatchEvent(new Event('input'));
-    if (r.en.filter(Boolean).length) { $('subEn').value = r.lines.map((_, i) => r.en[i] || '').join('\n'); $('subOn').checked = true; ['subEn', 'subOn'].forEach(id => { $(id).dispatchEvent(new Event('input')); $(id).dispatchEvent(new Event('change')); }); }
+    if (r.en.filter(Boolean).length) { $('subEn').value = r.lines.map((_, i) => r.en[i] || '').join('\n'); ['subEn'].forEach(id => { $(id).dispatchEvent(new Event('input')); $(id).dispatchEvent(new Event('change')); }); }
     else $('subEn').value = '';
     if (!$('outName').value.trim() || $('outName').value === useScript.auto) $('outName').value = useScript.auto = r.title.replace(/[?？\\/:*"<>|]/g, '').trim();
     if (typeof setFollowPage === 'function' && $('followPage').value !== S.page) { setFollowPage(S.page, true); if (window.__folSave) window.__folSave(); }
@@ -4103,13 +4155,13 @@ window.__F = (() => {
   }
 
   // ---- เรียก Meta (แบบเดียวกับ OpenAI Chat Completions) ----
-  async function askMeta(prompt, onText) {
+  async function askMeta(prompt, onText, eff) {
     const key = $('gMKey').value.trim(); if (!key) throw new Error('ยังไม่ได้ใส่คีย์ Meta');
     window.__ai.setMKey(key); stopped = false; let txt = '', fin = '', timer, slow = false; ctl = new AbortController(); const c = ctl;
     const arm = () => { clearTimeout(timer); timer = setTimeout(() => { slow = true; c.abort(); }, window.__metaWait || 240000); };
     try {
       arm(); if (onText) onText('');
-      const res = await fetch('https://api.meta.ai/v1/chat/completions', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model: 'muse-spark-1.3', messages: [{ role: 'user', content: prompt }], reasoning_effort: 'medium', max_completion_tokens: 40000, stream: true }) });
+      const res = await fetch('https://api.meta.ai/v1/chat/completions', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream', Authorization: 'Bearer ' + key }, body: JSON.stringify({ model: 'muse-spark-1.3', messages: [{ role: 'user', content: prompt }], reasoning_effort: eff || S.eff || 'medium', max_completion_tokens: 40000, stream: true }) });
       if (!res.ok) throw window.__ai.metaErr(res.status, await res.text());
       const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '';
       const eat = l => { if (!l.startsWith('data:')) return; const d = l.slice(5).trim(); if (d === '[DONE]') return; let j; try { j = JSON.parse(d); } catch (e) { return; } if (j.error) throw new Error('Meta หยุดกลางทาง ' + (j.error.message || '').slice(0, 120)); const k = (j.choices || [])[0]; arm(); if (!k) return; fin = k.finish_reason || fin; if (k.delta && k.delta.content) txt += k.delta.content; };
@@ -4121,8 +4173,8 @@ window.__F = (() => {
     } finally { clearTimeout(timer); }
   }
   // ---- เรียก Gemini ----
-  async function ask(prompt, onText) {
-    if (S.wr === 'meta') return askMeta(prompt, onText);
+  async function ask(prompt, onText, eff) {
+    if (S.wr === 'meta') return askMeta(prompt, onText, eff);
     const key = $('gKey').value.trim(); if (!key) throw new Error('ยังไม่ได้ใส่คีย์ Gemini');
     S.key = key; save(); if (window.__voiceKey) window.__voiceKey(key); stopped = false; let last = '';
     for (const [m, lv] of MODELS) for (const think of [true, false]) {
@@ -4166,7 +4218,7 @@ window.__F = (() => {
     const r = parse(raw); return () => { S.raw = raw; S.rawLen = +n; $('gPaste').value = raw; S.pickI = -1; useScript(r); show(r, true); cards(); msg('บทเสร็จแล้ว อ่านดูก่อน ถ้าชอบกดปุ่มสีฟ้าให้ทำต่อครบชุด', 'good'); };
   }));
   $('gIdeas').addEventListener('click', () => busy(async () => {
-    const raw = await ask(buildIdeas(), null), gk = $('gGenre').value;
+    const raw = await ask(buildIdeas(), null, 'low'), gk = $('gGenre').value;
     const L = raw.split('\n').map(l => l.match(/\[\s*ไอเดีย[^\]]*\]\s*(.+)/)).filter(Boolean).map(m => m[1].split('|').map(clean)).filter(x => x[0]).slice(0, 3);
     if (!L.length) throw new Error('อ่านไอเดียไม่ได้ ลองกดใหม่');
     return () => {
@@ -4185,10 +4237,11 @@ window.__F = (() => {
     $('pBox').hidden = !(S.ideas[S.pickI] || story); if (window.__ai) window.__ai.paint();
   }
   // เขียนเรื่องที่เลือก ถ้ามาไม่ครบ ลองใหม่ให้เอง 1 ครั้ง
-  async function writeStory(pick, note) {
+  $('gEff').value = S.eff || 'medium'; $('gEff').addEventListener('change', e => { S.eff = e.target.value; save(); });
+  async function writeStory(pick, note, early) {
     const n = +$('gLen').value; let r = null, raw = '';
     for (let k = 0; k < 2; k++) {
-      raw = await ask(buildPrompt(pick), t => { const c = (t.match(/^\W*\[\s*\d+\s*\]/gm) || []).length; note(c ? `บรรทัด ${c}/${n}` : 'กำลังวางเรื่อง'); live(t); });
+      let sent = false; raw = await ask(buildPrompt(pick), t => { if (early && !sent && /^\W*\[\s*2\s*\]/m.test(t)) { sent = true; try { early(parse(t.slice(0, t.search(/^\W*\[\s*1\s*\]/m)) + [1, 2, 3, 4, 5].map(i => `[${i}] ก`).join('\n'))); } catch (e) {} } const c = (t.match(/^\W*\[\s*\d+\s*\]/gm) || []).length; note(c ? `บรรทัด ${c}/${n}` : 'กำลังวางเรื่อง'); live(t); });
       try { r = parse(raw); } catch (e) { r = null; if (k) throw e; continue; }
       const m = r.lines.length, holes = r.lines.filter(x => !x).length + Array.from({ length: Math.max(0, m - 1) }, (_, i) => r.shots[i + 2]).filter(x => !x || !x.d).length;
       if (m >= n * 0.85 && holes < 3 && r.chars.length && r.scenes.length && r.first) break;
@@ -4217,7 +4270,7 @@ window.__F = (() => {
     const none = /^ไม่มีคน/.test(s.who);
     return { attach: attach(story, s), text: fill(none ? noOne(s) : tpl().first, { who: tagWho(s.who, story.chars), desc: s.d }) };
   }
-  window.__gen = { noOne, picked: () => S.ideas[S.pickI] || null, writeStory, needs, imgMode: v => { if (v) { S.img = v; save(); const d = document.querySelector('.gmore'); if (d) d.open = v === 'self'; } return S.img || 'web'; }, usesMeta: () => S.wr === 'meta', textKey: () => (S.wr === 'meta' ? $('gMKey') : $('gKey')).value.trim(), len: () => +$('gLen').value, story: () => (F ? story : null), useScript, tpl, tagWho, fill, parse, compose, check, buildPrompt, shotPrompt, copy, getKey: () => S.key, setKey: k => { S.key = k; $('gKey').value = k; save(); } };
+  window.__gen = { pack: () => ({ raw: S.raw, rawLen: S.rawLen, page: S.page, style: isClay() ? 'clay' : '2d' }), clear: () => { S.raw = ''; S.ideas = []; S.pickI = -1; S.idea = ''; story = null; $('gIdea').value = ''; $('gPaste').value = ''; $('gOut').innerHTML = ''; save(); cards(); msg(''); }, load: e => { if (F.pages[e.page]) { S.page = e.page; document.querySelectorAll('input[name=gpage]').forEach(r => { r.checked = r.value === S.page; }); $('gHero').value = S.hero[S.page] || F.pages[S.page].hero; } S.style[S.page] = e.style; showStyle(); S.raw = e.raw; S.rawLen = e.rawLen; $('gPaste').value = e.raw; const r = parse(e.raw); useScript(r); show(r, false); save(); }, noOne, picked: () => S.ideas[S.pickI] || null, writeStory, needs, imgMode: v => { if (v) { S.img = v; save(); const d = document.querySelector('.gmore'); if (d) d.open = v === 'self'; } return S.img || 'web'; }, usesMeta: () => S.wr === 'meta', textKey: () => (S.wr === 'meta' ? $('gMKey') : $('gKey')).value.trim(), len: () => +$('gLen').value, story: () => (F ? story : null), useScript, tpl, tagWho, fill, parse, compose, check, buildPrompt, shotPrompt, copy, getKey: () => S.key, setKey: k => { S.key = k; $('gKey').value = k; save(); } };
 })();
 </script>
 <script>// ---------- พากย์ในเว็บ (Gemini TTS) + โคลนเสียงตัวเอง ----------
@@ -4398,7 +4451,7 @@ window.__F = (() => {
 (function () {
   const API = 'https://generativelanguage.googleapis.com/v1beta/', LS = 'stk_ai_v1', THB = 33;
   // ราคาต่อภาพ (USD) เผื่อค่าส่งภาพอ้างอิงแล้ว
-  const PRICE = { '1K': 0.04, '2K': 0.057 }, isMeta = () => S.prov === 'meta', unit = () => (isMeta() ? 0.0107 : PRICE[S.size]), CLIP = () => (isMeta() ? 0.514 : 0.43) /* Meta รวม VAT 7% */, MURL = 'https://api.meta.ai/v1/', POOL = window.__aiPool || 4, WAIT = window.__aiWait || 150000;
+  const PRICE = { '1K': 0.04, '2K': 0.057 }, isMeta = () => S.prov === 'meta', unit = () => (isMeta() ? 0.0107 : PRICE[S.size]), CLIP = () => (isMeta() ? 0.514 : 0.43) /* Meta รวม VAT 7% */, MURL = 'https://api.meta.ai/v1/', POOL = window.__aiPool || 8, WAIT = window.__aiWait || 150000;
   let S = { prov: 'meta', mKey: '', job: null, size: '1K', eVoice: '', eModel: 'eleven_v4', eKey: '', eList: [], vsrc: 'eleven' };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(LS) || '{}')); } catch (e) {}
   S.prov = 'meta'; S.vsrc = 'eleven'; S.eModel = 'eleven_v4'; // หน้าใหม่ใช้ Meta กับ ElevenLabs ทางเดียว
@@ -4435,7 +4488,8 @@ window.__F = (() => {
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
     const j = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.92)); return b64(new Uint8Array(await j.arrayBuffer()));
   }
-  const imgPart = async b => ({ inlineData: { mimeType: 'image/jpeg', data: await small(b) } });
+  const packed = new WeakMap(); // ภาพอ้างอิงเดิมใช้ซ้ำทุกช็อต ย่อครั้งเดียวพอ
+  const imgPart = b => { if (!packed.has(b)) packed.set(b, small(b, 768).then(data => ({ inlineData: { mimeType: 'image/jpeg', data } }))); return packed.get(b); };
   function apiErr(status, text) {
     let m = ''; try { const j = JSON.parse(text); m = ((Array.isArray(j) ? j[0] : j).error || {}).message || ''; } catch (e) {}
     const E = (t, o) => Object.assign(new Error(t), o);
@@ -4466,7 +4520,7 @@ window.__F = (() => {
     if (status === 402 || /billing|payment|insufficient|credit|balance/i.test(a)) return E('บัญชี Meta ยังจ่ายเงินไม่ได้ เปิด dev.meta.ai แล้วเช็กการชำระเงินก่อน ภาพที่ได้แล้วไม่หาย', { final: true });
     if (/policy|safety|moderation|blocked/i.test(a)) return E('Meta ไม่ยอมทำภาพนี้ (ติดกฎเนื้อหา)');
     if (status === 403) return E('Meta ไม่ให้คีย์นี้ใช้งาน อาจเป็นเรื่องประเทศหรือสิทธิ์ของคีย์ ' + m.slice(0, 120), { final: true });
-    if (status === 429) return E('กดถี่เกินไป', { again: 15 });
+    if (status === 429) { G.cap = Math.max(2, Math.floor((G.cap || POOL) / 2)); return E('Meta ให้ช้าลง', { again: 6 }); }
     if (status >= 500) return E(`Meta ขัดข้อง (${status})`, { again: 6 });
     return E(`Meta ตอบผิดพลาด (${status}) ` + m.slice(0, 160));
   }
@@ -4514,8 +4568,8 @@ window.__F = (() => {
   }
 
   // ---- ประกอบพรอมต์พร้อมภาพอ้างอิง ----
-  async function withRefs(text, s, r) {
-    const parts = [], n = window.__gen.needs(r, s), add = async (x, t) => { if (G.refs.get(x.n)) parts.push({ text: ` ${t}` }, await imgPart(G.refs.get(x.n))); };
+  async function withRefs(text, s, r, refs = G.refs) {
+    const parts = [], n = window.__gen.needs(r, s), add = async (x, t) => { if (refs.get(x.n)) parts.push({ text: ` ${t}` }, await imgPart(refs.get(x.n))); };
     for (const c of n.chars) await add(c, `${c.n} หน้าตาและชุดต้องเหมือนภาพนี้`);
     for (const x of n.scenes) await add(x, `ฉาก ${x.n}`);
     if (n.prop) await add(n.prop, n.prop.n);
@@ -4524,7 +4578,7 @@ window.__F = (() => {
   const refItems = r => r.chars.map(c => ({ n: c.n, kind: 'char', c })).concat(r.scenes.map(s => ({ n: s.n, kind: 'scene', c: s })), r.prop ? [{ n: r.prop.n, kind: 'prop', c: r.prop }] : []);
   const T = () => window.__gen.tpl(), fill = (t, o) => window.__gen.fill(t, o);
   const makeRef = it => genImage([{ text: it.kind === 'char' ? fill(T().char, { desc: `${it.c.d} ใส่ ${it.c.tag}` }) : it.kind === 'prop' ? fill(T().prop, { desc: `${it.c.n} ${it.c.d}` }) : fill(T().scene, { desc: it.c.d }) }]);
-  async function makeFirst(r, easy) { const f = !r.first || easy ? plain(r, r.first || { who: r.chars[0].n, sc: (r.scenes[0] || {}).n, d: '' }) : r.first; return genImage(await withRefs(fill(/^ไม่มีคน/.test(f.who) ? T().shot0 : T().first, { who: window.__gen.tagWho(f.who, r.chars), desc: f.d }), f, r)); }
+  async function makeFirst(r, easy, refs) { const f = !r.first || easy ? plain(r, r.first || { who: r.chars[0].n, sc: (r.scenes[0] || {}).n, d: '' }) : r.first; return genImage(await withRefs(fill(/^ไม่มีคน/.test(f.who) ? T().shot0 : T().first, { who: window.__gen.tagWho(f.who, r.chars), desc: f.d }), f, r, refs)); }
   // Meta ไม่ยอมวาดภาพไหน รอบสุดท้ายใช้คำสั่งง่ายสุดแทน
   function plain(r, s) { const c = window.__gen.needs(r, s).chars[0]; return c ? { who: c.n, sc: s.sc, d: `ครึ่งตัว ${c.n} ยืนหันหน้าเข้ากล้อง` } : { who: 'ไม่มีคน', sc: s.sc || (r.scenes[0] || {}).n || '', d: r.prop ? `ของใกล้ๆ ${r.prop.n} วางอยู่` : 'ฉากเปล่า ไม่มีคน' }; }
   async function makeShot(r, n, easy) {
@@ -4533,32 +4587,102 @@ window.__F = (() => {
     return genImage(await withRefs(fill(none ? window.__gen.noOne(s) : T().first, { who: window.__gen.tagWho(s.who, r.chars), desc: s.d }), s, r));
   }
 
-  // ---- เก็บภาพที่จ่ายเงินแล้วไว้ในเครื่อง รีโหลดหน้าก็ไม่หาย ----
+  // ---- งานของฉัน: เก็บทุกเรื่องไว้ในเครื่อง ปิดแท็บก็ไม่หาย ----
+  const HK = 'ai:hist', HMAX = 12, kk = (id, k) => `ai:${id}:${k}`, isApple = /iP(hone|ad|od)/.test(navigator.userAgent);
   const pack = async b => ({ buf: await b.arrayBuffer(), type: b.type || 'image/png' });
-  const idx = () => JOBDB.get('ai:index').catch(() => null);
-  let chain = Promise.resolve();
-  function keep(kind, name, blob) {
-    chain = chain.then(async () => {
-      let ix = await idx();
-      if (!ix || ix.id !== G.id) { if (ix) for (const k of ix.keys) await JOBDB.del('ai:' + k).catch(() => {}); ix = { id: G.id, keys: [] }; }
-      const k = `${kind}:${name}`; await JOBDB.set('ai:' + k, await pack(blob), 30000);
-      if (!ix.keys.includes(k)) ix.keys.push(k); await JOBDB.set('ai:index', ix);
-    }).catch(() => say('iMsg', 'เครื่องนี้เก็บภาพไว้ให้ไม่ได้ กดโหลดภาพทั้งหมดเก็บไว้ก่อนปิดหน้าเว็บ', 'err'));
-    return chain;
+  const hist = async () => (await JOBDB.get(HK).catch(() => null)) || [];
+  let chain = Promise.resolve(), H = [];
+  // ภาพจาก Meta ใหญ่ภาพละ 2-3 MB ย่อขนาดไฟล์ก่อนเก็บ ความละเอียดเท่าเดิม
+  async function slim(b) {
+    if (b.size < 700000) return b;
+    try { const m = await createImageBitmap(b), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; c.getContext('2d').drawImage(m, 0, 0); m.close(); const o = await new Promise(r => c.toBlob(r, 'image/webp', 0.93)); return o && o.size < b.size ? o : b; } catch (e) { return b; }
+  }
+  async function dropJob(e) { for (const k of e.keys) await JOBDB.del(kk(e.id, k)).catch(() => {}); }
+  let waiting = 0, mods = [], ft = 0; const full = e => { console.warn('keep', e); say('hMsg', 'เครื่องนี้เก็บงานเพิ่มไม่ได้ ลบงานเก่าบางอันก่อน', 'err'); };
+  const inChain = f => { waiting++; return (chain = chain.then(f).catch(full).then(() => { waiting--; })); };
+  addEventListener('beforeunload', e => { if (waiting || mods.length || P.run || window.renderingNow) { e.preventDefault(); e.returnValue = ''; } }); // กำลังทำหรือกำลังเก็บงาน ถามก่อนปิด
+  // แก้รายการงานทีเดียวหลายอย่าง ไม่เขียนดิสก์ถี่
+  const flush = () => { clearTimeout(ft); ft = 0; if (!mods.length) return chain; const m = mods; mods = []; return inChain(async () => {
+    const h = await hist(); for (const q of m) { let e = h.find(x => x.id === q.id); if (!e) { if (!q.base) continue; e = { ...q.base, keys: [] }; h.unshift(e); } if (q.fn) await q.fn(e); e.t = q.t; }
+    h.sort((a, b) => b.t - a.t); while (h.length > HMAX) await dropJob(h.pop()); await JOBDB.set(HK, h); H = h; paintH();
+  }); };
+  function touch(id, fn) { const r = story(); mods.push({ id, fn, t: Date.now(), base: r && id === G.id ? { id, title: r.title, n: r.lines.length, ...window.__gen.pack() } : null }); if (!ft) ft = setTimeout(flush, 200); }
+  async function keep(kind, name, blob) {
+    const id = G.id, k = `${kind}:${name}`, r = story(); if (!id || !r) return; const base = { id, title: r.title, n: r.lines.length, ...window.__gen.pack() }; waiting++;
+    try {
+      await JOBDB.set(kk(id, k), await pack(/^(shot|ref|first)$/.test(kind) ? await slim(blob) : blob), 60000);
+      mods.push({ id, t: Date.now(), base, fn: async e => {
+        if (/^(voice|open|first|clip)$/.test(kind)) for (const o of e.keys.filter(x => x.startsWith(kind + ':') && x !== k)) { await JOBDB.del(kk(id, o)); e.keys = e.keys.filter(x => x !== o); }
+        if (kind === 'shot' && e.keys.includes('clip:1')) e.old = true; if (kind === 'clip') { e.old = false; e.clip = blob.name || 'คลิป.mp4'; } if (/^(first|shot)$/.test(kind)) thumbs.delete(id + k); if (!e.keys.includes(k)) e.keys.push(k);
+      } }); if (!ft) ft = setTimeout(flush, 200);
+    } catch (e) { full(e); } waiting--;
+  }
+  window.__keep = keep;
+  // ของที่เก็บแบบเก่า (เก็บได้ทีละเรื่อง) ย้ายเข้ารายการใหม่
+  async function migrate(id) {
+    const ix = await JOBDB.get('ai:index').catch(() => null); if (!ix || ix.id !== id) return; const h = await hist(), r = story(); if (h.some(x => x.id === id)) return JOBDB.del('ai:index');
+    for (const k of ix.keys) { const b = await JOBDB.get('ai:' + k, 20000).catch(() => null); if (b) await JOBDB.set(kk(id, k), b, 60000); await JOBDB.del('ai:' + k).catch(() => {}); }
+    h.unshift({ id, title: r.title, n: r.lines.length, keys: ix.keys, t: Date.now(), ...window.__gen.pack() }); await JOBDB.set(HK, h); await JOBDB.del('ai:index');
   }
   async function restore(id) {
-    const ix = await idx(); if (!ix || ix.id !== id) return 0; let n = 0;
-    for (const k of ix.keys) {
-      const b = await JOBDB.get('ai:' + k, 20000).catch(() => null); if (!b || G.id !== id) continue;
+    await migrate(id).catch(() => {}); const e = (await hist()).find(x => x.id === id); if (!e || G.id !== id) return 0; let n = 0;
+    if (e.script && e.script.split('\n').length === e.n) { $('script').value = e.script; $('script').dispatchEvent(new Event('input')); }
+    const rank = k => (/^shot/.test(k) ? 2 : /^clip/.test(k) ? 3 : 1);
+    for (const k of e.keys.slice().sort((a, b) => rank(a) - rank(b))) {
+      const b = await JOBDB.get(kk(id, k), 20000).catch(() => null); if (G.id !== id) return n; if (!b) continue;
       const blob = new Blob([b.buf], { type: b.type }), [kind, ...rest] = k.split(':'), name = rest.join(':');
       if (kind === 'ref') G.refs.set(name, blob); else if (kind === 'first') G.first = blob;
       else if (kind === 'shot' && !state.shots.has(+name)) { state.shots.set(+name, blob); n++; }
       else if (kind === 'voice' && !state.voice) { state.voice = new File([blob], name, { type: b.type }); fileTag('voiceTag', name, true); }
       else if (kind === 'open' && !state.open) showOpen(blob);
+      else if (kind === 'clip' && !e.old) showClip(new File([blob], e.clip || 'คลิป.mp4', { type: 'video/mp4' }));
     }
     if (n) { await drawSheet(); refreshShotsInfo(); }
     return n;
   }
+  // ---- คลิปที่ทำเสร็จ ----
+  function showClip(f) { if (state.result) URL.revokeObjectURL(state.result); state.result = URL.createObjectURL(f); state.file = f; $('dl').href = state.result; $('dl').download = f.name; $('dl').textContent = `ดาวน์โหลด ${f.name}`; $('preview').src = state.result; $('result').hidden = false; $('dlWav').hidden = true; $('share').hidden = !(navigator.canShare && navigator.canShare({ files: [f] })); }
+  const saveAs = (b, name) => { const a = el('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+  window.__onClip = f => { keep('clip', '1', f); if (!isApple) $('dl').click(); }; // เสร็จแล้วโหลดลงเครื่องให้เลย และเก็บไว้ในงานของฉันด้วย
+  // ---- รายการงาน ----
+  const when = t => new Date(t).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const free = () => { if (P.run || G.busy || ing.size || window.renderingNow || $('gIdeas').disabled) { say('hMsg', 'กำลังทำงานอยู่ กดหยุดหรือรอให้เสร็จก่อน', 'err'); $('hist').open = true; $('hist').scrollIntoView({ behavior: 'smooth' }); return false; } say('hMsg', ''); return true; };
+  const thumbs = new Map();
+  async function thumb(e, im) {
+    const k = e.keys.find(x => x.startsWith('first:')) || e.keys.find(x => x.startsWith('shot:')); if (!k) return; const id = e.id + k;
+    if (!thumbs.has(id)) { const b = await JOBDB.get(kk(e.id, k), 20000).catch(() => null); if (!b) return; const m = await createImageBitmap(new Blob([b.buf], { type: b.type })), c = document.createElement('canvas'); c.width = 90; c.height = 160; const s = Math.max(90 / m.width, 160 / m.height); c.getContext('2d').drawImage(m, 45 - m.width * s / 2, 80 - m.height * s / 2, m.width * s, m.height * s); m.close(); thumbs.set(id, c.toDataURL('image/jpeg', 0.8)); }
+    im.src = thumbs.get(id); im.hidden = false;
+  }
+  function paintH() {
+    $('hTag').textContent = H.length ? `${H.length} งาน` : 'ยังไม่มี'; $('hNone').hidden = !!H.length;
+    $('hList').replaceChildren(...H.map(e => {
+      const c = el('div', 'hrow' + (e.id === G.id ? ' now' : '')), v = el('div', 'hv'), im = el('img'), d = el('div', 'hd'), b = el('div', 'hb'), n = e.keys.filter(k => k.startsWith('shot:')).length, has = e.keys.includes('clip:1'); im.alt = ''; im.hidden = true; v.appendChild(im); thumb(e, im).catch(() => {});
+      d.append(el('b', '', e.title || 'ไม่มีชื่อ'), el('span', '', `${when(e.t)} · ภาพ ${n}/${Math.max(0, e.n - 1)}${e.keys.some(k => k.startsWith('voice:')) ? ' · มีเสียง' : ''}${has ? (e.old ? ' · แก้ภาพหลังทำคลิป' : ' · มีคลิปแล้ว') : ''}`));
+      const bt = (t, f, cls) => { const x = el('button', cls || '', t); x.type = 'button'; x.addEventListener('click', f); b.appendChild(x); return x; };
+      if (e.id === G.id) b.appendChild(el('span', 'tag ok', 'เปิดอยู่')); else bt('เปิด', () => openJob(e.id));
+      if (has) bt('โหลดคลิป', async () => { const x = await JOBDB.get(kk(e.id, 'clip:1'), 30000).catch(() => null); if (x) saveAs(new Blob([x.buf], { type: 'video/mp4' }), e.clip || 'คลิป.mp4'); else say('hMsg', 'ไม่เจอไฟล์คลิป เปิดงานแล้วสร้างใหม่ได้', 'err'); });
+      const del = bt('ลบ', async () => { if (e.id === G.id && !free()) return; if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'ลบเลย'; setTimeout(() => { del.classList.remove('sure'); del.textContent = 'ลบ'; }, 4000); return; } await inChain(async () => { const h = await hist(), i = h.findIndex(x => x.id === e.id); if (i >= 0) { await dropJob(h[i]); h.splice(i, 1); await JOBDB.set(HK, h); H = h; } }); if (e.id === G.id) clearAll(); paintH(); });
+      c.append(v, d, b); return c;
+    }));
+  }
+  // ล้างหน้างาน คีย์ เสียง เพจ สไตล์ และคลังเพลงยังอยู่
+  function clearAll() {
+    prev.clear(); fresh2.clear(); say('iNote', ''); G.id = ''; G.refs = new Map(); G.first = null; G.stale = false; G.prev = {}; P.st = {}; P.t = ''; S.made = ''; save();
+    state.shots.clear(); state.open = state.voice = state.file = null; if (state.result) URL.revokeObjectURL(state.result); state.result = null; window.__done = null;
+    fileTag('voiceTag', 'ยังไม่ได้เลือก', false); fileTag('openTag', 'ยังไม่ได้เลือก', false); ['preview', 'oPlay', 'ePlay'].forEach(i => { $(i).removeAttribute('src'); $(i).load(); }); $('ePlay')._f = null; $('oPlay').hidden = true;
+    $('result').hidden = true; $('log').innerHTML = ''; progress(0, ''); $('vChk').replaceChildren(); ['script', 'subEn', 'subTh'].forEach(i => { $(i).value = ''; $(i).dispatchEvent(new Event('input')); }); $('outName').value = ''; ['pMsg', 'iMsg', 'oMsg', 'eMsg2'].forEach(i => say(i, ''));
+    window.__gen.clear(); drawSheet(); refreshShotsInfo(); paint(); paintH();
+  }
+  async function openJob(id) {
+    if (!free()) return; await flush(); const e = (await hist()).find(x => x.id === id); if (!e) return; clearAll(); window.__gen.load(e); S.made = e.title; save(); await onStory.last; paint(); paintH(); $('hist').open = false; $('w2').scrollIntoView({ behavior: 'smooth' });
+  }
+  $('newGo').addEventListener('click', async () => { if (!free()) return; await flush(); clearAll(); $('s0').scrollIntoView({ behavior: 'smooth' }); });
+  // แก้บทเองแล้วปิดแท็บ บทที่แก้ต้องอยู่
+  let st = 0; $('script').addEventListener('input', () => { clearTimeout(st); const id = G.id; if (id) st = setTimeout(() => { const v = scriptLines(); if (id === G.id && v.length && story() && v.length === story().lines.length && v.some((x, i) => x !== story().lines[i])) touch(id, e => { e.script = v.join('\n'); }); }, 900); });
+  hist().then(h => { H = h; paintH(); });
+  // เบราว์เซอร์จำหน้าเก่าไว้ได้ราว 10 นาที มีของใหม่ให้กดอัปเดตเอง ไม่รีเฟรชทับงานที่ทำอยู่
+  async function checkNew() { if (!/^http/.test(location.protocol)) return; try { const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }), t = Date.parse(r.headers.get('last-modified') || ''); if (t && t - Date.parse(document.lastModified) > 20000) $('upd').hidden = false; } catch (e) {} }
+  $('upd').addEventListener('click', async () => { if (!free()) return; $('upd').textContent = 'กำลังอัปเดต'; await flush(); await fetch(location.href, { cache: 'reload' }).catch(() => {}); location.reload(); }); setTimeout(checkNew, 4000); setInterval(checkNew, 300000);
 
   // ---- หน้าจอภาพ ----
   const missing = () => { const n = scriptLines().length, o = []; for (let i = openLines() + 1; i <= n; i++) if (!state.shots.has(i)) o.push(i); return o; };
@@ -4567,7 +4691,7 @@ window.__F = (() => {
   function ready() {
     const r = story(); if (!r) { say('iMsg', 'สร้างเรื่องจากหัวข้อบนสุดก่อน เว็บถึงจะรู้ว่าต้องวาดอะไร', 'err'); return null; }
     if (scriptLines().length !== r.lines.length) { say('iMsg', `บทถูกแก้จนเหลือ ${scriptLines().length} บรรทัด แต่ภาพมี ${r.lines.length} บรรทัด ต้องเท่ากัน`, 'err'); return null; }
-    if (window.renderingNow || G.busy || P.run) return null;
+    if (window.renderingNow || G.busy || P.run || ing.size) return null;
     try { pkey(); } catch (e) { say('iMsg', e.message, 'err'); return null; } return r;
   }
   const urls = new Map();
@@ -4593,8 +4717,9 @@ window.__F = (() => {
     if (G.busy || !items.length) return { stop: null, done: 0, bad: [] }; G.busy = true; G.stopped = false; const s0 = G.spent, bad = []; let done = 0, stop = null; const q = items.slice();
     $('iStop').hidden = false; paint(); if (!window.renderingNow) keepAwake(true);
     const tell = () => say('iMsg', `กำลังวาด${label} ${done}/${items.length}` + (bad.length ? ` · พลาด ${bad.length}` : '') + ` · ใช้ไปราว ${baht(G.spent - s0)} บาท`); tell();
-    await Promise.all(Array.from({ length: Math.min(POOL, items.length) }, async () => {
+    await Promise.all(Array.from({ length: Math.min(POOL, items.length) }, async (_, me) => {
       while (q.length && !stop && !G.stopped) {
+        if (me >= (G.cap || POOL)) { await nap(200); continue; } // Meta บอกให้ช้าลง ลดจำนวนที่ทำพร้อมกัน
         const it = q.shift();
         try { const b = await make(it); await put(it, b); done++; } catch (e) { if (e.final) { stop = e; break; } bad.push([it, e.message]); }
         tell();
@@ -4651,11 +4776,11 @@ window.__F = (() => {
     const r = await fetch(`${API}files/${id}:download?alt=media`, { headers: h }); if (!r.ok) throw apiErr(r.status, await r.text()); return r.blob();
   }
   async function metaWait(id) {
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 225; i++) {
       let v; try { v = await mcall('videos/' + id); } catch (e) { if (e.final || !e.again) throw e; await pause(10); continue; }
       if (v.status === 'completed') { const b = await mcall(`videos/${id}/content`, null, 180000); S.job = null; save(); return new Blob([b], { type: 'video/mp4' }); }
       if (v.status === 'failed') { S.job = null; save(); const x = v.error || {}; throw new Error(/policy/i.test(x.code || '') ? 'Meta ไม่ยอมทำคลิปนี้ (ติดกฎเนื้อหา) ลองเปลี่ยนเฟรมแรก' : 'Meta ทำคลิปไม่สำเร็จ ' + (x.message || '').slice(0, 120)); }
-      await pause(10);
+      await pause(4);
     }
     throw Object.assign(new Error('Meta ใช้เวลานานเกินไป กดทำต่อทีหลังได้ เว็บจะไปเอาคลิปเดิมมาให้ ไม่ต้องจ่ายซ้ำ'), { slow: true });
   }
@@ -4683,16 +4808,24 @@ window.__F = (() => {
 
   // ---- แก้ทีละช็อตในหน้าต่างภาพ ----
   const cur = () => +(/\d+/.exec($('sdTitle').textContent) || [0])[0];
-  async function oneShot(fn) {
-    const n = cur(), msg = t => { if (cur() === n) $('sdMsg').textContent = t; }; if (window.renderingNow || G.busy || P.run) return msg('กำลังทำงานอื่นอยู่ รอให้เสร็จก่อน');
-    G.busy = true; G.stopped = false; msg('กำลังวาด รอสักครู่'); ['sdRe', 'sdEdit'].forEach(i => { $(i).disabled = true; });
-    try { const b = await fn(n); await putShot(n, b); if (cur() === n) { $('sdImg').src = urlOf(b); $('sdImg').hidden = false; $('sdEmpty').hidden = true; $('sdDel').hidden = false; $('sdHow').value = ''; } msg('ได้ภาพใหม่แล้ว'); } catch (e) { msg(e.message); }
-    ['sdRe', 'sdEdit'].forEach(i => { $(i).disabled = false; }); G.busy = false; paint();
+  const ing = new Set(), prev = new Map(), fresh2 = new Set(); let slots = 0;
+  window.__tile = (c, k, has) => { const w = el('div', 'tw' + (ing.has(k) ? ' ing' : fresh2.has(k) ? ' new' : '')), b = el('button', 'redo', '↻'); b.type = 'button'; b.dataset.n = k; b.title = 'วาดภาพนี้ใหม่'; b.setAttribute('aria-label', `วาดช็อต ${k} ใหม่`); b.addEventListener('click', () => redraw(k)); w.append(c, b); return w; };
+  async function redraw(n, fn) {
+    const msg = t => { if (cur() === n) $('sdMsg').textContent = t; }, r = story(); if (ing.has(n)) return;
+    if (window.renderingNow || P.run) { msg('กำลังทำงานอื่นอยู่ รอให้เสร็จก่อน'); return say('iNote', 'กำลังทำงานอื่นอยู่ รอให้เสร็จก่อน', 'err'); } if (!r || !r.shots[n]) return msg('ช็อตนี้ไม่มีคำสั่งภาพในเว็บ พิมพ์ในช่องว่าอยากแก้อะไรแทน');
+    try { pkey(); } catch (e) { msg(e.message); return say('iNote', e.message, 'err'); }
+    const id = G.id; ing.add(n); fresh2.delete(n); G.stopped = false; msg('กำลังวาด รอสักครู่'); say('iNote', `กำลังวาดใหม่ ${ing.size} ภาพ`); drawSheet(); paintP(); while (slots >= 6) await nap(150); slots++;
+    try { const b = await (fn ? fn(n) : makeShot(r, n)); if (G.id === id) { if (state.shots.has(n)) prev.set(n, state.shots.get(n)); await putShot(n, b); fresh2.add(n); if (cur() === n && $('shotDlg').open) { showShot(b); $('sdHow').value = ''; } msg('ได้ภาพใหม่แล้ว ไม่ชอบกดเอาภาพเดิมกลับได้'); } ing.delete(n); say('iNote', ing.size ? `กำลังวาดใหม่ ${ing.size} ภาพ` : 'ได้ภาพใหม่แล้ว (กรอบเขียว) กดสร้างคลิปอีกครั้งเพื่อใช้ภาพใหม่', 'good'); }
+    catch (e) { ing.delete(n); msg(e.message); say('iNote', `ช็อต ${n}: ${e.message}`, 'err'); }
+    slots--; drawSheet(); paint();
   }
+  function showShot(b) { $('sdImg').src = urlOf(b); $('sdImg').hidden = false; $('sdEmpty').hidden = true; $('sdDel').hidden = false; $('sdBack').hidden = !prev.has(cur()); }
+  $('sdBack').addEventListener('click', async () => { const n = cur(), o = prev.get(n); if (!o || ing.has(n)) return; prev.set(n, state.shots.get(n)); await putShot(n, o); showShot(o); $('sdMsg').textContent = 'เอาภาพเดิมกลับมาแล้ว กดอีกครั้งเพื่อสลับ'; });
+  new MutationObserver(() => { $('sdBack').hidden = !prev.has(cur()); }).observe($('sdTitle'), { childList: true, characterData: true, subtree: true });
   const canKey = () => { try { pkey(); return true; } catch (e) { $('sdMsg').textContent = e.message; return false; } };
-  paid($('sdRe'), () => `วาดใหม่ · ราว ${baht(cost(1))} บาท`, () => { const r = story(); if (!canKey()) return ''; if (!r || !r.shots[cur()] || r.lines.length !== scriptLines().length) { $('sdMsg').textContent = 'ช็อตนี้ไม่มีพรอมต์ในเว็บ ใช้ช่อง "อยากแก้อะไร" แทน'; return ''; } return 'กดอีกครั้งเพื่อยืนยัน'; }, () => oneShot(n => makeShot(story(), n)));
+  { const b = $('sdRe'); b._reset = () => { b.textContent = `วาดใหม่ · ราว ${baht(cost(1))} บาท`; }; b.addEventListener('click', () => redraw(cur())); b._reset(); }
   paid($('sdEdit'), () => `แก้ตามที่พิมพ์ · ราว ${baht(cost(1))} บาท`, () => { if (!canKey()) return ''; if (!state.shots.get(cur())) { $('sdMsg').textContent = 'ช็อตนี้ยังไม่มีภาพให้แก้'; return ''; } if (!$('sdHow').value.trim()) { $('sdMsg').textContent = 'พิมพ์ก่อนว่าอยากแก้อะไร'; return ''; } return 'กดอีกครั้งเพื่อยืนยัน'; },
-    () => oneShot(async n => {
+    () => redraw(cur(), async n => {
       const r = story(), s = r && r.shots[n], parts = [{ text: 'ภาพที่ต้องแก้:' }, await imgPart(state.shots.get(n))];
       if (s) for (const c of window.__gen.needs(r, s).chars) if (G.refs.get(c.n)) parts.push({ text: `หน้าตาที่ถูกต้องของ "${c.n}":` }, await imgPart(G.refs.get(c.n)));
       parts.push({ text: `แก้ภาพแรกตามนี้เท่านั้น: ${$('sdHow').value.trim()}\nส่วนอื่นของภาพ มุมกล้อง สไตล์ และสี ต้องเหมือนเดิมทุกอย่าง เต็มเฟรมแนวตั้ง 9:16 ห้ามมีตัวหนังสือหรือตัวเลขในภาพ` }); return genImage(parts);
@@ -4785,7 +4918,7 @@ window.__F = (() => {
     const old = pk && !P.run && (state.shots.size || state.open || state.voice); $('pVoice').textContent = P.run ? 'อย่าปิดหน้านี้ ถ้าหลุดไป กลับมากดทำต่อได้ ของที่ได้แล้วไม่หายและไม่เสียเงินซ้ำ' : old ? 'ภาพ เสียง และคลิปเปิดของเรื่องเดิมจะถูกแทนที่' : full ? 'ครบทุกอย่างแล้ว' : 'กดครั้งเดียว เว็บทำเรียงให้เองจนครบ'; $('pVoice').hidden = !title;
     $('pGo')._reset(); $('pMore')._reset(); $('pGo').hidden = P.run || !pk; $('pMore').hidden = P.run || !!pk || !r || full; $('pMore').classList.add('gmain'); $('pStop').hidden = !P.run; ['gIdeas'].forEach(i => { if (P.run) $(i).disabled = true; });
     $('pSteps').hidden = !on; $('pSteps').replaceChildren(...(on ? NAMES.map(([k, n]) => { const x = P.st[k] || { s: 'wait', t: '' }, li = el('li', x.s), d = el('div', '', n); if (x.t) d.appendChild(el('span', '', x.t)); li.append(el('i', '', { ok: '✓', bad: '!', run: '…', wait: '·' }[x.s]), d); return li; }) : []));
-    $('made').hidden = !r; if (!window.renderingNow) { $('go').disabled = !full || P.run; $('goHint').hidden = full && !P.run; }
+    $('made').hidden = !r; if (!window.renderingNow) { $('go').disabled = !full || P.run || ing.size > 0; $('goHint').hidden = full && !P.run && !ing.size; $('goHint').textContent = ing.size ? 'รอภาพที่กำลังวาดใหม่ให้เสร็จก่อน' : 'ทำขั้นที่ 2 ให้ครบก่อน ปุ่มนี้จะกดได้เอง'; }
     const cap = r && window.__gen.compose(r).find(x => x.h === 'แคปชันโพสต์'); $('capBox').hidden = !cap; if (cap) $('capText').textContent = cap.t;
     if (state.voice && $('ePlay')._f !== state.voice) { $('ePlay')._f = state.voice; const u = URL.createObjectURL(state.voice); $('ePlay').src = u; $('eSave').href = u; $('eSave').download = state.voice.name; } $('eOut').hidden = !state.voice;
     paintBar();
@@ -4815,58 +4948,71 @@ window.__F = (() => {
   function goTo(e) { const d = e.closest('details'); if (d) d.open = true; e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('aim'); setTimeout(() => e.classList.remove('aim'), 4000); if (e.tagName === 'INPUT') e.focus({ preventScroll: true }); }
   barB.addEventListener('click', () => { if (aim) goTo(aim); });
 
-  // ---- ทำจริง ----
+  // ---- ทำจริง: อะไรไม่ต้องรอกัน ทำพร้อมกันหมด ----
+  // ระหว่างที่บทยังเขียนไม่จบ เริ่มวาดตัวละคร ฉาก และเฟรมแรกไปก่อน
+  const pre = { key: '', refs: new Map(), first: null, refsP: null, firstP: null };
+  const headKey = r => JSON.stringify([r.chars.filter(c => !(r.extra || []).includes(c.n)), r.scenes, r.prop, r.first]);
+  function early(r0) {
+    const key = headKey(r0), refs = new Map(); Object.assign(pre, { key, refs, first: null });
+    pre.refsP = Promise.all(refItems(r0).map(async it => { try { refs.set(it.n, await makeRef(it)); if (pre.key === key) setP('ref', 'run', `ได้ ${refs.size} จาก ${refItems(r0).length} ภาพ`); } catch (e) {} }));
+    pre.firstP = pre.refsP.then(async () => { if (P.stop || refs.size < refItems(r0).length) return; try { const b = await makeFirst(r0, false, refs); if (pre.key === key) pre.first = b; } catch (e) {} });
+  }
   async function runAll(pick) {
-    if (P.run || G.busy || window.renderingNow) return; P.run = true; P.stop = false; P.t = pick ? pick.t : ''; P.st = {}; NAMES.forEach(([k]) => { P.st[k] = { s: 'wait', t: '' }; }); say('pMsg', ''); keepAwake(true); let cur = 'story';
-    const go = (k, t) => { if (P.stop) throw new Error('หยุดแล้ว กดทำต่อได้'); cur = k; setP(k, 'run', t); };
+    if (P.run || G.busy || window.renderingNow) return; P.run = true; P.stop = false; G.stopped = false; G.cap = 0; pre.key = ''; P.t = pick ? pick.t : ''; P.st = {}; NAMES.forEach(([k]) => { P.st[k] = { s: 'wait', t: '' }; }); say('pMsg', ''); keepAwake(true);
+    const t0 = Date.now(), errs = [], tasks = [], halt = () => { if (P.stop) throw new Error('หยุดแล้ว กดทำต่อได้'); }, go = (k, t) => { halt(); setP(k, 'run', t); };
+    const task = (k, f) => { const p = f().catch(e => { errs.push(e); setP(k, 'bad', e.message); }); tasks.push(p); return p; };
     const dropOpen = () => { state.open = null; fileTag('openTag', 'ยังไม่ได้เลือก', false); $('oPlay').hidden = true; }, dropVoice = () => { state.voice = null; fileTag('voiceTag', 'ยังไม่ได้เลือก', false); $('vChk').replaceChildren(); };
     // ทำซ้ำเฉพาะที่ขาด รอบสุดท้ายใช้คำสั่งง่ายสุด
     const rounds = async (k, miss, make, put, label, max) => {
       for (let i = 0; i < max && miss().length; i++) {
         const all = miss(); go(k, `เหลือ ${all.length} ภาพ`); const w = await work(all, x => make(x, i === 2), async (x, b) => { await put(x, b); setP(k, 'run', `เหลือ ${miss().length} ภาพ`); }, label);
-        if (w.stop) throw w.stop; if (P.stop) throw new Error('หยุดแล้ว กดทำต่อได้'); if (!w.done && w.bad.length > 3) throw new Error(w.bad[0][1]); // พลาดทุกภาพ แปลว่าไม่ใช่ปัญหาของภาพ
+        if (w.stop) throw w.stop; halt(); if (!w.done && w.bad.length > 3) throw new Error(w.bad[0][1]); // พลาดทุกภาพ แปลว่าไม่ใช่ปัญหาของภาพ
         P.why = w.bad.length ? w.bad[0][1] : '';
       }
       return miss();
     };
-    try {
+    const addRef = (n, b) => { G.refs.set(n, b); keep('ref', n, b); };
+    const doVoice = async () => { // เสียง แล้วเช็กกับบท
+      if (!state.voice) { go('voice', 'กำลังพากย์'); const m = await elevenMake(); if (!state.voice) throw new Error(m || 'พากย์ไม่สำเร็จ'); }
+      setP('voice', 'run', 'กำลังเช็กกับบท'); const c = await voiceCheck(); setP('voice', 'ok', c ? `ยาว ${fmtTime(c.total)} นาที` + (c.warn.length ? ` · ควรฟังประโยคที่ ${c.warn.slice(0, 6).join(', ')}` : '') : 'ได้เสียงแล้ว แต่จับจังหวะกับบทไม่ได้ ลองกดพากย์ใหม่ในหัวข้อบทกับเสียง');
+    };
+    const doOpen = async r => { // เฟรมแรก แล้วทำคลิป ถ้าทำไม่ได้ใช้ภาพนิ่งซูมช้าๆ
+      if (openOk()) return setP('open', 'ok'); go('open', 'กำลังวาดเฟรมแรก'); let job = null, why = '', tk = 0;
+      if (!G.first && pre.key && pre.key === headKey(r)) { await pre.firstP; if (pre.first) { G.first = pre.first; keep('first', '1', G.first); } }
+      for (let i = 0; i < 3 && !G.first; i++) { halt(); try { G.first = await makeFirst(r, i === 2); keep('first', '1', G.first); } catch (e) { if (e.final || i === 2) throw e; } }
+      paint(); const t1 = Date.now(); tk = setInterval(() => { if (P.st.open.s === 'run') setP('open', 'run', `Meta กำลังทำคลิป ${Math.round((Date.now() - t1) / 1000)} วิ`); }, 1000);
+      try { for (let i = 0; i < 2 && !openOk(); i++) { halt(); try { job = S.job && S.job.sid === G.id ? S.job.id : await clipStart(r); setOpen(await metaWait(job)); } catch (e) { if (e.final || e.slow) throw e; why = e.message; } } } finally { clearInterval(tk); }
+      if (openOk()) setP('open', 'ok', 'ได้คลิป 6 วินาที'); else { setOpen(G.first); setP('open', 'ok', `Meta ทำคลิปไม่ได้ (${why}) ใช้ภาพเฟรมแรกซูมช้าๆ แทน ลองทำใหม่ได้ในหัวข้อคลิปเปิด`); }
+    };
+    const doShots = async r => {
+      const sm = await rounds('shot', missing, (n, easy) => makeShot(r, n, easy), putShot, 'ภาพ', 3);
+      if (sm.length) throw new Error(`ขาดช็อต ${sm.join(', ')} (${P.why}) แตะช่องว่างเพื่อแก้ หรือกดทำต่อ`); setP('shot', 'ok', `${r.lines.length - openLines()} ภาพ`);
+    };
+    await task('story', async () => {
       if (pick) {
         go('story', 'กำลังวางเรื่อง'); state.shots.clear(); G.stale = false; dropOpen(); dropVoice(); await drawSheet(); refreshShotsInfo();
-        await window.__gen.writeStory(pick, t => setP('story', 'run', t)); S.made = pick.t; save(); await onStory.last;
+        await window.__gen.writeStory(pick, t => setP('story', 'run', t), early); S.made = pick.t; save(); await onStory.last;
       } else { // ทำต่อจากเรื่องที่มีอยู่ ล้างเฉพาะของเรื่องเก่า
         if (G.stale) { state.shots.clear(); G.stale = false; await drawSheet(); refreshShotsInfo(); } if (state.open && !openOk()) dropOpen(); if (state.voice && !voiceOk()) dropVoice();
       }
       const r = story(); if (!r) throw new Error('ยังไม่มีเรื่อง'); const sl = scriptLines(); if (sl.length !== r.lines.length || sl.filter((x, i) => x !== r.lines[i]).length > sl.length / 2) window.__gen.useScript(r); // แก้บางบรรทัดได้ แต่บทคนละเรื่องต้องเปลี่ยนให้ตรงภาพ
       setP('story', 'ok', `${r.lines.length} บรรทัด`);
-      // เสียงมาก่อนภาพ ถ้าเสียงมีปัญหาจะรู้ก่อนเสียค่าภาพ
-      if (!state.voice) { go('voice', 'กำลังพากย์'); const m = await elevenMake(); if (!state.voice) throw new Error(m || 'พากย์ไม่สำเร็จ'); }
-      go('voice', 'กำลังเช็กกับบท'); const c = await voiceCheck(); setP('voice', 'ok', c ? `ยาว ${fmtTime(c.total)} นาที` + (c.warn.length ? ` · ควรฟังประโยคที่ ${c.warn.slice(0, 6).join(', ')}` : '') : 'ได้เสียงแล้ว แต่จับจังหวะกับบทไม่ได้ ลองกดพากย์ใหม่ในหัวข้อบทกับเสียง');
-      const rm = await rounds('ref', refMiss, x => makeRef(x), (it, b) => { G.refs.set(it.n, b); keep('ref', it.n, b); }, 'ภาพอ้างอิง', 3);
-      if (rm.length) throw new Error(`วาดไม่สำเร็จ: ${rm.map(x => x.n).join(', ')} (${P.why})`);
-      setP('ref', 'ok', `${refItems(r).length} ภาพ`);
-      // เฟรมแรก แล้วสั่งคลิปทิ้งไว้ ระหว่างรอวาดช็อตอื่นต่อ
-      let job = null, clipWhy = '';
-      if (!openOk()) {
-        go('open', 'กำลังวาดเฟรมแรก'); G.busy = true; G.stopped = false;
-        try {
-          for (let i = 0; i < 3 && !G.first; i++) try { G.first = await makeFirst(r, i === 2); keep('first', '1', G.first); } catch (e) { if (e.final || i === 2) throw e; }
-          paint(); setP('open', 'run', 'Meta กำลังทำคลิป ระหว่างนี้วาดภาพต่อ');
-          for (let i = 0; i < 2 && !job; i++) try { job = S.job && S.job.sid === G.id ? S.job.id : await clipStart(r); } catch (e) { if (e.final) throw e; clipWhy = e.message; }
-        } finally { G.busy = false; } paint();
-      } else setP('open', 'ok');
-      const sm = await rounds('shot', missing, (n, easy) => makeShot(r, n, easy), putShot, 'ภาพ', 3);
-      setP('shot', sm.length ? 'bad' : 'ok', sm.length ? `ขาดช็อต ${sm.join(', ')} (${P.why}) แตะช่องว่างเพื่อแก้ หรือกดทำต่อ` : `${r.lines.length - openLines()} ภาพ`);
-      if (!openOk()) {
-        go('open', 'รอคลิปจาก Meta'); G.busy = true; G.stopped = false; const t0 = Date.now(), tk = setInterval(() => setP('open', 'run', `รอคลิปจาก Meta ${Math.round((Date.now() - t0) / 1000)} วิ`), 1000);
-        try { for (let i = 0; i < 2 && !openOk(); i++) try { if (!job) job = await clipStart(r); setOpen(await metaWait(job)); } catch (e) { if (e.final || e.slow) throw e; job = null; clipWhy = e.message; } } finally { clearInterval(tk); G.busy = false; }
-        if (openOk()) setP('open', 'ok', 'ได้คลิป 6 วินาที'); else { setOpen(G.first); setP('open', 'ok', `Meta ทำคลิปไม่ได้ (${clipWhy}) ใช้ภาพเฟรมแรกซูมช้าๆ แทน ลองทำใหม่ได้ในหัวข้อคลิปเปิด`); }
-      }
-    } catch (e) { setP(cur, 'bad', e.message); say('pMsg', e.message, 'err'); P.run = false; $('gIdeas').disabled = false; keepAwake(false); paint(); return; }
-    P.run = false; $('gIdeas').disabled = false; keepAwake(false); paint();
-    if (isFull()) { say('pMsg', 'ครบทุกอย่างแล้ว กดสร้างคลิปได้เลย', 'good'); goTo($('go')); } else say('pMsg', 'ยังขาดบางอย่าง ดูรายการด้านล่าง แล้วกดทำต่อ', 'err');
+    });
+    const r = !errs.length && story();
+    if (r) {
+      task('voice', doVoice);
+      await task('ref', async () => {
+        if (pre.key && pre.key === headKey(r)) { go('ref', P.st.ref.t); await pre.refsP; for (const [n, b] of pre.refs) if (!G.refs.has(n)) addRef(n, b); paint(); }
+        const rm = await rounds('ref', refMiss, x => makeRef(x), (it, b) => addRef(it.n, b), 'ภาพอ้างอิง', 3); if (rm.length) throw new Error(`วาดไม่สำเร็จ: ${rm.map(x => x.n).join(', ')} (${P.why})`);
+        setP('ref', 'ok', `${refItems(r).length} ภาพ`);
+      });
+      if (!refMiss().length && !P.stop) { task('open', () => doOpen(r)); task('shot', () => doShots(r)); }
+    }
+    await Promise.all(tasks); P.run = false; $('gIdeas').disabled = false; keepAwake(false); paint(); const sec = Math.round((Date.now() - t0) / 1000);
+    if (isFull()) { say('pMsg', `ครบทุกอย่างแล้ว ใช้เวลา ${sec >= 60 ? Math.floor(sec / 60) + ' นาที ' : ''}${sec % 60} วิ เลือกซับแล้วกดสร้างคลิปได้เลย`, 'good'); goTo($('go')); } else say('pMsg', P.stop ? 'หยุดแล้ว กดทำต่อได้' : (errs[0] && errs[0].message) || 'ยังขาดบางอย่าง ดูรายการด้านล่าง แล้วกดทำต่อ', 'err');
   }
   function start(pick) {
-    if (P.run || G.busy || window.renderingNow || $('gIdeas').disabled) return;
+    if (P.run || G.busy || ing.size || window.renderingNow || $('gIdeas').disabled) return;
     if (!hasKey()) { say('pMsg', 'ใส่คีย์ Meta ในตั้งค่าก่อน', 'err'); return goTo($('gMKey')); }
     if (!voiceReady()) { say('pMsg', 'ตั้งเสียงพากย์ในตั้งค่าก่อน', 'err'); return goTo($('eKey').value.trim() ? $('eLoad') : $('eKey')); }
     setMKey($('gMKey').value.trim()); $('cfg').open = false; runAll(pick);
@@ -4875,16 +5021,65 @@ window.__F = (() => {
   once($('pMore'), () => 'ทำเรื่องนี้ต่อให้ครบ' + (left() > 0 ? ` · ราว ${baht(left())} บาท` : ''), () => start(null));
   $('pStop').addEventListener('click', () => { P.stop = true; G.stopped = true; G.ctls.forEach(c => c.abort()); $('gStop').click(); say('pMsg', 'กำลังหยุด'); });
   if (!hasKey() || !voiceReady()) $('cfg').open = true;
+  // ---- คลังเพลง: ใส่ครั้งเดียว เก็บในเครื่องนี้ กดฟังได้ทันที ----
+  const songs = []; let playing = null; // {id, name, file, url, au}
+  const songName = n => n.replace(/\.[^.]+$/, '').replace(/^[0-9a-f]{8}-/, '').replace(/_\d+$/, '').replace(/_/g, ' ').trim();
+  function addSongObj(id, name, file) { const url = URL.createObjectURL(file), au = new Audio(); au.preload = 'auto'; au.src = url; const o = { id, name, file, url, au }; au.addEventListener('loadedmetadata', paintM); au.addEventListener('ended', () => stopM()); au.addEventListener('timeupdate', () => { const p = document.querySelector(`.song[data-id="${id}"] .sbar i`); if (p) p.style.width = (au.currentTime / (au.duration || 1) * 100) + '%'; }); songs.push(o); return o; }
+  function stopM() { if (playing) { playing.au.pause(); playing.au.currentTime = 0; playing = null; } paintM(); }
+  function playM(o) { const same = playing === o; stopM(); if (same) return; document.querySelectorAll('audio, video').forEach(x => x.pause()); playing = o; auVol(); $('musicPrev')._on = ''; o.au.currentTime = Math.min(+$('musicStart').value || 0, Math.max(0, (o.au.duration || 1e9) - 5)); o.au.play().catch(() => { say('mMsg', 'เปิดเพลงนี้ไม่ได้ ลองไฟล์อื่น', 'err'); playing = null; paintM(); }); paintM(); }
+  const pickM = () => songs.find(x => x.id === S.song);
+  function useM() { const o = S.mus && pickM(); setMusic(o ? new File([o.file], o.name, { type: o.file.type }) : null, true); $('musicBody').hidden = !o; $('lyMus').textContent = !songs.length ? 'ยังไม่มีเพลงในคลัง' : o ? o.name : 'ไม่ใส่'; $('musOn').checked = !!S.mus; }
+  function paintM() {
+    $('songs').replaceChildren(...songs.map(o => {
+      const r = el('div', 'song' + (o.id === S.song && S.mus ? ' on' : '')), p = el('button', 'splay', playing === o ? '❚❚' : '▶'), l = el('label', ''), i = el('input'), t = el('div', 'st'), d = o.au.duration, bar = el('div', 'sbar'), x = el('button', 'sdel', '×');
+      r.dataset.id = o.id; p.type = x.type = 'button'; p.setAttribute('aria-label', (playing === o ? 'หยุด ' : 'ฟัง ') + o.name); x.setAttribute('aria-label', 'เอาออกจากคลัง ' + o.name); i.type = 'radio'; i.name = 'song'; i.checked = o.id === S.song && !!S.mus; i.addEventListener('change', () => { S.song = o.id; S.mus = true; save(); useM(); paintM(); });
+      bar.appendChild(el('i')); t.append(el('b', '', o.name), el('span', '', d && isFinite(d) ? `${Math.floor(d / 60)}:${String(Math.floor(d % 60)).padStart(2, '0')}` : ''), bar); l.append(i, t); p.addEventListener('click', () => playM(o));
+      x.addEventListener('click', async () => { if (playing === o) stopM(); songs.splice(songs.indexOf(o), 1); URL.revokeObjectURL(o.url); if (S.song === o.id) { S.song = ''; S.mus = false; save(); } await JOBDB.del('song:' + o.id).catch(() => {}); await JOBDB.set('songs', songs.map(q => ({ id: q.id, name: q.name }))).catch(() => {}); useM(); paintM(); });
+      r.append(p, l, x); return r;
+    }));
+    $('songNone').hidden = !!songs.length;
+  }
+  async function addSongs(files) {
+    let n = 0; for (const f of files) {
+      if (!/^(audio|video)\//.test(f.type) && !/\.(mp3|m4a|mp4|wav|aac|ogg)$/i.test(f.name)) continue; const name = songName(f.name); if (songs.some(o => o.name === name && o.file.size === f.size)) continue;
+      const id = Date.now().toString(36) + n, buf = await f.arrayBuffer(), type = /mp4|m4a/i.test(f.name) ? 'audio/mp4' : f.type || 'audio/mpeg'; addSongObj(id, name, new Blob([buf], { type })); n++;
+      try { await JOBDB.set('song:' + id, { buf, type }, 30000); } catch (e) { say('mMsg', 'เก็บเพลงในเครื่องไม่ได้ ใช้ได้เฉพาะรอบนี้', 'err'); }
+    }
+    await JOBDB.set('songs', songs.map(q => ({ id: q.id, name: q.name }))).catch(() => {}); say('mMsg', n ? `เพิ่มแล้ว ${n} เพลง` : 'เพลงพวกนี้มีในคลังแล้ว หรือไม่ใช่ไฟล์เสียง', n ? 'good' : ''); useM(); paintM();
+  }
+  const auVol = () => { const v = Math.min(1, Math.pow(10, (-30 + (+$('musicVol').value) * 0.2) / 20) * 3.4); songs.forEach(o => { o.au.volume = v; }); };
+  let pv = 0; const again = () => { auVol(); const a = $('musicPrev'), was = a._on; clearTimeout(pv); if (was) pv = setTimeout(() => $(was).click(), 350); };
+  ['musicVol', 'musicStart'].forEach(i => $(i).addEventListener('input', again)); $('volStd').addEventListener('click', () => { $('musicVol').value = 50; $('musicVol').dispatchEvent(new Event('input')); });
+  document.querySelectorAll('input[name=mseg]').forEach(x => { x.checked = +x.value === (S.seg || 0); x.addEventListener('change', () => { S.seg = +x.value; save(); $('musicSeg').value = S.seg; again(); }); }); $('musicSeg').value = S.seg || 0;
+  $('musicTry').addEventListener('click', () => { stopM(); $('musicPrev')._on = 'musicTry'; }); ['pause', 'ended'].forEach(k => $('musicPrev').addEventListener(k, () => { setTimeout(() => { if ($('musicPrev').paused) $('musicPrev')._on = ''; }, 900); }));
+  $('seamTry').addEventListener('click', async () => {
+    const b = $('seamTry'); stopM(); $('musicPrev')._on = 'seamTry'; b.disabled = true; $('musicMsg').textContent = 'กำลังหารอยต่อ...';
+    try {
+      let m = trimSilence(await decodeVoice(state.music)); const st = Math.floor(num('musicStart') * SR); if (st && st < m.length - 5 * SR) m = m.subarray(st); m = levelMusic(m); const N = state.voice ? (await decodeVoice(state.voice)).length : 90 * SR;
+      if (!num('musicSeg') && m.length >= N) { $('musicMsg').textContent = 'เพลงนี้ยาวกว่าคลิป ไม่ต้องวน'; $('musicPrev')._on = ''; return; }
+      const o = musicBed(m, Math.floor(m.length * 2.2), num('musicSeg')), x = o.out.slice(Math.max(0, o.first - 5 * SR), o.first + 7 * SR), g = Math.pow(10, (-30 + num('musicVol') * 0.2) / 20) * 3.4; for (let i = 0; i < x.length; i++) x[i] *= Math.min(1, g);
+      const a = $('musicPrev'); if (a.src) URL.revokeObjectURL(a.src); a.src = URL.createObjectURL(wavBlob(x)); a.hidden = false; $('musicMsg').textContent = `วนท่อนละ ${(o.plan.hop / SR).toFixed(0)} วิ รอยต่ออยู่ราววินาทีที่ 5 ของตัวอย่างนี้`; a.play().catch(() => {});
+    } catch (e) { $('musicMsg').textContent = e.message || String(e); } finally { b.disabled = false; }
+  });
+  $('songFile').addEventListener('change', async e => { const f = [...e.target.files]; e.target.value = ''; await addSongs(f); });
+  ['dragover', 'dragleave', 'drop'].forEach(k => $('lyMusB').addEventListener(k, e => { e.preventDefault(); $('lyMusB').classList.toggle('hot', k === 'dragover'); if (k === 'drop') addSongs([...e.dataTransfer.files]); }));
+  $('musOn').addEventListener('change', () => { S.mus = $('musOn').checked; if (S.mus && !pickM() && songs[0]) S.song = songs[0].id; if (S.mus && !songs.length) { S.mus = false; openLy('lyMusB', true); say('mMsg', 'เพิ่มเพลงเข้าคลังก่อน'); } else if (S.mus) openLy('lyMusB', true); save(); useM(); paintM(); });
+  (async () => { const L = (await JOBDB.get('songs').catch(() => null)) || []; for (const o of L) { const b = await JOBDB.get('song:' + o.id, 20000).catch(() => null); if (b) addSongObj(o.id, o.name, new Blob([b.buf], { type: b.type })); } useM(); paintM(); })();
+  // ---- เลเยอร์: ติ๊กเอา ไม่ติ๊กไม่ใส่ ----
+  function openLy(id, on) { const b = $(id), show = on === undefined ? b.hidden : on; b.hidden = !show; document.querySelector(`[data-ly="${id}"]`).textContent = show ? 'ปิด' : 'ปรับ'; }
+  document.querySelectorAll('[data-ly]').forEach(b => b.addEventListener('click', () => openLy(b.dataset.ly)));
+  const lyTxt = () => { $('lySub').textContent = !$('subOn').checked ? 'ไม่ใส่' : $('subEnOn').checked ? 'ไทย + อังกฤษ' : 'ไทยอย่างเดียว'; $('lyFol').textContent = $('followOn').checked ? $('followName').value : 'ไม่ใส่'; };
+  $('subOn').checked = !!S.sub; $('subEnOn').checked = S.subEn !== false; $('subOn').dispatchEvent(new Event('change')); ['subOn', 'subEnOn', 'followOn', 'followName'].forEach(i => { $(i).addEventListener('change', () => { S.sub = $('subOn').checked; S.subEn = $('subEnOn').checked; save(); lyTxt(); }); }); $('subEnOn').addEventListener('change', () => $('subOn').dispatchEvent(new Event('change'))); document.querySelectorAll('input[name=fpage], input[name=gpage]').forEach(x => x.addEventListener('change', () => setTimeout(lyTxt, 0))); lyTxt();
 
   // ---- เรื่องเปลี่ยน ----
   function onStory() { return (onStory.last = onStory2()); }
   async function onStory2() {
     const r = story(); if (!r) return paint(); const id = idOf(r); if (id === G.id) return paint();
-    G.id = id; G.refs = new Map(); G.first = null; $('oPlay').hidden = true; say('oMsg', ''); say('iMsg', '');
+    G.id = id; G.refs = new Map(); G.first = null; if (!P.run) $('result').hidden = !state.result; $('oPlay').hidden = true; say('oMsg', ''); say('iMsg', '');
     if (!P.run) { P.st = {}; say('pMsg', ''); }
     G.stale = state.shots.size > 0; G.prev = { open: state.open, voice: state.voice }; // ของเรื่องก่อนหน้า ห้ามเอามาปนกับเรื่องใหม่
     if (!scriptLines().length) window.__gen.useScript(r); // เปิดหน้าใหม่: เอาบทกับซับกลับมาคู่กับภาพ
-    const n = await restore(id); if (G.id !== id) return;
+    const n = await restore(id); if (G.id !== id) return; touch(id); paintH();
     if (n) say('iMsg', `เอาภาพที่วาดไว้กลับมาให้แล้ว ${n} ภาพ`, 'good'); paint();
     if (S.job && S.job.sid === id && !state.open && !G.busy && !P.run && $('mKey').value.trim()) clipJob(() => metaWait(S.job.id));
   }
